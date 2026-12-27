@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" data-release="1.0.86ac42e7"><head>
+<html lang="ru" data-release="1.0.2802bad4"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#214b49">
@@ -2495,31 +2495,6 @@ function Landscape(A,state){
 function Tent(A,light,signs){
   const {c,group,poly,oval,box,flower}=A
   const edge='#693c31',milk='#fff2ca',amber='#f1a94d'
-  function ground(extra,sky,t){
-    const y0=-extra,h=640+2*extra
-    box(0,y0,360,h,0,'#83ba71')
-    oval(180,353,182,193,'#9cc870')
-    poly([154,426,200,426,252,640+extra,136,640+extra],'#e9c384')
-    for(let i=0;i<360;i++){
-      const x=(i*67.32)%360,y=i*193%1200-280
-      if(y>420&&x>142&&x<215+(y-420)*.18)continue
-      poly([x-3,y-3,x,y,x+3,y-4],null,'#47764b55',1.6)
-      if(i%7===0)flower(x,y,.8,i%2?milk:'#ffc3a0')
-    }
-    for(const d of [-1,1])for(let i=0;i<19;i++){
-      const x=180+d*(139+25*Math.sin(i*12)),y=i*58-200
-      if(y>150&&y<490)continue
-      oval(x,y,48,36,'#357154');oval(x-3,y-12,44,32,'#559850')
-      oval(x-10,y-21,31,20,'#78b659')
-      for(let j=0;j<4;j++)flower(x-24+j*12,y-15+Math.sin(j*4+i)*9,.82,j%2?'#ffbaa0':milk)
-    }
-    light.tint(sky,0,y0,360,h)
-    box(0,y0,360,h,0,'#172d3855')
-    if(sky.dark)for(let i=0;i<55;i++){
-      const x=i*157%360,y=i*229%1100-225+Math.sin(t+i)*4
-      oval(x,y,1.8,1.8,'rgba(255,244,154,'+sky.dark*(.55+.45*Math.sin(i+t))+')')
-    }
-  }
   function sleepingBag(){
     group(121,369,1,()=>{
       c.rotate(-.07)
@@ -2539,8 +2514,7 @@ function Tent(A,light,signs){
       flower(-8,18,1.35,milk)
     })
   }
-  function draw(t,extra,sky,hit){
-    ground(extra,sky,t)
+  function draw(sky,hit){
     oval(180,433,148,34,'#442d304a')
     for(let d of [-1,1]){
       const x=180+d*121
@@ -2721,13 +2695,14 @@ function drawResident(r,x,y,t){
   if(happy)label('♥',x+21,y-38-48*age,18,'#e75462')
   signs.resident(x,y-(i===0?66:54),i,state.pals[i].quest!==World.day(Date.now()),t)
 }
-function hit(x,y,w,h,key,id=0,tx=x,ty=y+20){spots.push({x,y,w,h,key,id,tx,ty})}
-function island(t,now){
+function registerHit(x,y,w,h,key,id=0,tx=x,ty=y+20){spots.push({x,y,w,h,key,id,tx,ty})}
+function island(t,now,view,background){
+const hit=background?()=>{}:registerHit
 const season=Math.floor((new Date(now).getMonth()+1)%12/3)
-land.base(camera.x,camera.y-extra,season,640+extra*2)
+land.base(view.x,view.y-extra,season,640+extra*2)
 layers=[]
 function add(x,y,paint,occlusion=68){
-  if(x>camera.x-115&&x<camera.x+475&&y>camera.y-45-extra&&y<camera.y+875+extra)
+  if(x>view.x-115&&x<view.x+475&&y>view.y-45-extra&&y<view.y+875+extra)
     layers.push({x,y,paint,occlusion})
 }
 land.objects(add,t,sky)
@@ -2761,7 +2736,7 @@ function item(x,y,id,key=id){
 if(state.projects.trail)for(const [x,y] of Town.trail)item(x,y,'lamp',null)
 item(89,292,'table');item(267,385,'board')
 for(const v of state.objects)item(v.x,v.y,v.id,v.id==='table'?'table':v.id==='well'?'pump':null)
-if(state.home){
+if(!background&&state.home){
   const {x,y}=state.home
   add(x,y,()=>art.house(x,y,state))
   hit(x,y-40,105,95,'home',0,x,y+20)
@@ -2778,6 +2753,7 @@ hit(106,159,110,120,'hall',0,108,222)
 add(258,202,()=>stand(258,202))
 hit(258,174,88,79,'shop',0,256,217)
 function aim(v,group,i,h){
+  if(background)return
   const {x,y}=v
   const [tx,ty]=[[0,30],[30,0],[-30,0],[0,-30]].map(([a,b])=>[x+a,y+b])
     .filter(p=>Island.walkable(...p)).sort(([a,b],[u,w])=>Math.hypot(player.x-a,player.y-b)-Math.hypot(player.x-u,player.y-w))[0]||[x,y]
@@ -2785,9 +2761,8 @@ function aim(v,group,i,h){
 }
 state.woods.forEach((v,i)=>{
   const {x,y}=v
-  if(Math.abs(x-player.x)>300||Math.abs(y-player.y)>540+extra)return
   add(x,y,()=>land.plant(v,now,t,season))
-  aim(v,'woods',i,v.stump?18:62)
+  if(!background&&Math.abs(x-player.x)<=300&&Math.abs(y-player.y)<=540+extra)aim(v,'woods',i,v.stump?18:62)
 })
 state.rocks.forEach((v,i)=>{
   add(v.x,v.y,()=>fruit(v.x,v.y-7,10,v.next>now?.75:1.55))
@@ -2819,19 +2794,20 @@ for(const r of people){
   if(r.home)continue
   const {x,y,i}=r
   add(x,y,()=>drawResident(r,x,y,t))
+  if(background)continue
   const side=player.x<x?-1:1
   const [tx,ty]=[[x+side*35,y+8],[x-side*35,y+8],[x,y+34],[x,y-33]].find(p=>Island.walkable(...p))||[x,y]
   hit(x,y-31,52,88,'friend',i,tx,ty)
 }
-if(target){
+if(!background&&target){
   for(let i=1;i<path.length;i+=3)oval(...path[i],2.7,2.7,'#fff9ce','#a27959',.8)
   oval(target.tx,target.ty,10,5,null,'#fffdd8',2)
 }
 const spot=preview(),work=!target&&!spot&&workTarget()
 if(work&&state.hand)oval(work.x,work.y,19,10,'#fff6b04d','#fff3b1',2)
-layers.push({x:player.x,y:player.y,hero:true,paint:()=>hero(t)})
+if(!background)layers.push({x:player.x,y:player.y,hero:true,paint:()=>hero(t)})
 for(const layer of layers.sort((a,b)=>a.y-b.y)){
-  if(!layer.hero&&layer.x!==well[0]&&layer.y>=player.y&&layer.y-player.y<layer.occlusion&&Math.abs(layer.x-player.x)<56)c.globalAlpha=.48
+  if(!background&&!layer.hero&&layer.x!==well[0]&&layer.y>=player.y&&layer.y-player.y<layer.occlusion&&Math.abs(layer.x-player.x)<56)c.globalAlpha=.48
   
   layer.paint()
   c.globalAlpha=1
@@ -2849,8 +2825,7 @@ if(spot){
 }
 const inTent=()=>room&&!building&&host<0&&state.level===0
 const tent=Tent(A,lighting,signs)
-function interior(t){
-if(inTent())return tent.draw(t,extra,sky,hit)
+function interior(t,hit){
 box(0,-extra,360,640+extra*2,0,'#855640')
 for(let y=-extra;y<640+extra;y+=33){
   box(0,y,360,32,1,'#98674c')
@@ -2946,6 +2921,18 @@ function move(dt,run,axis){
     if(a.key&&!['plot','well'].includes(a.key))run(a.key,a.id)
   }
 }
+function exterior(t,now,view,background=false){
+  c.save();c.translate(-view.x,-view.y)
+  island(t,now,view,background)
+  lighting.outside(sky,view.x,view.y-extra,640+extra*2,t)
+  if(sky.light){
+    if(!background&&state.home)lighting.glow(state.home.x,state.home.y-28,68,sky.light)
+    if(state.projects.trail)for(const [x,y] of Town.trail)lighting.glow(x,y-41,81,sky.light)
+    for(const o of state.objects)if(o.id==='lamp')lighting.glow(o.x,o.y-40,75,sky.light)
+  }
+  if(!background&&line)drawLine(t)
+  c.restore()
+}
 function draw(ms,run,axis=[0,0]){
   let dt=Math.min(.06,(ms-last)/1000);last=ms
   const t=ms/1000,now=Date.now()
@@ -2962,23 +2949,20 @@ function draw(ms,run,axis=[0,0]){
   spots=[]
   move(dt,run,axis)
   if(room){
-    interior(t)
+    if(inTent()){
+      // Keep the outside view fixed at the door while the player moves indoors.
+      const door=doorstep()
+      exterior(t,now,{x:door.x-180,y:door.y-324},true)
+      box(0,-extra,360,640+extra*2,0,'#192b412e')
+      tent.draw(sky,registerHit)
+    }else interior(t,registerHit)
     hero(t)
     return building?Life.jobs[building].title:host>=0?'В гостях':inTent()?'Палатка':'Дома'
   }
   const follow=1-Math.exp(-dt*12)
   camera.x+=(player.x-180-camera.x)*follow
   camera.y+=(player.y-324-camera.y)*follow
-  c.save();c.translate(-camera.x,-camera.y)
-  island(t,now)
-  lighting.outside(sky,camera.x,camera.y-extra,640+extra*2,t)
-  if(sky.light){
-    if(state.home)lighting.glow(state.home.x,state.home.y-28,68,sky.light)
-    if(state.projects.trail)for(const [x,y] of Town.trail)lighting.glow(x,y-41,81,sky.light)
-    for(const o of state.objects)if(o.id==='lamp')lighting.glow(o.x,o.y-40,75,sky.light)
-  }
-  if(line)drawLine(t)
-  c.restore()
+  exterior(t,now,camera)
   return waypoint?'→ '+waypoint:Island.district(player.x,player.y)
 }
 function drawLine(t){
