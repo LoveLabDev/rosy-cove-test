@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" data-release="1.0.4b093fe2"><head>
+<html lang="ru" data-release="1.0.689e5cbb"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#214b49">
@@ -3286,7 +3286,9 @@ function Angler(scene,onCatch){
   document.addEventListener('visibilitychange',()=>{if(document.hidden)up()})
   // The reel uses pointer events only. Suppress Safari's native tap gestures
   // here without blocking clicks on the exit button or scrolling in menus.
-  control.addEventListener('touchstart',e=>e.preventDefault(),{passive:false})
+  const suppressTap=e=>{if(e.cancelable)e.preventDefault()}
+  control.addEventListener('touchstart',suppressTap,{passive:false})
+  control.addEventListener('touchend',suppressTap,{passive:false})
   root.oncontextmenu=up
   root.querySelector('#leave').onclick=()=>{up();finish()}
   window.addEventListener('keydown',e=>{
