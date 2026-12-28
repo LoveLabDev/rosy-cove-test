@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" data-release="1.0.7ddf8814"><head>
+<html lang="ru" data-release="1.0.aa0e525f"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#214b49">
@@ -1207,7 +1207,15 @@ if(i===5){box(-28,-61,56,61,3,'#c28755',ink);for(let a=0;a<2;a++)for(let b=0;b<6
 })}
 let extra
 function extraArt(){return extra??=IslandArt(api)}
-const api={branchPoint,heldItem,drawWell,c,group,oval,box,poly,label,flower,actor,fruit,tree,cottage,stand,furniture,hair,skin,shirts,roofs}
+function soil(x,y,wet){
+  box(x-18,y-17,36,37,8,'#79422f')
+  box(x-18,y-19,36,36,8,wet?'#925338':'#b76c45')
+  for(const a of [-9,0,9]){
+    box(x-12,y+a-2,24,4,2,'#64382066')
+    box(x-10,y+a+2,20,1,1,'#edac7059')
+  }
+}
+const api={soil,branchPoint,heldItem,drawWell,c,group,oval,box,poly,label,flower,actor,fruit,tree,cottage,stand,furniture,hair,skin,shirts,roofs}
 return api
 }
 
@@ -1236,7 +1244,9 @@ const Island=(()=>{
   const river=y=>435+42*Math.sin(y/113)
   const bridges=[-140,245,565]
   const houses=[[694,115,2],[859,278,3],[610,394,1]]
-  const fences=[[-60,326,5],[21,486,7],[254,335,5],[580,143,4],[741,143,4],[792,250,2],[489,411,4],[-478,188,5],[-285,188,5],[-369,600,4]]
+  const millFields=[[-514,64],[-259,64],[-514,276],[-259,276]]
+  const inField=(x,y)=>millFields.some(([a,b])=>x>=a-12&&x<=a+132&&y>=b-12&&y<=b+80)
+  const fences=[[-60,326,5],[21,486,7],[254,335,5],[580,143,4],[741,143,4],[792,250,2],[489,411,4],[-476,172,5],[-279,172,5],[-369,600,4]]
   const lamps=[[34,-108],[264,-108],[315,214],[33,214],[550,215],[736,273],[638,478],[-223,220],[264,603],[190,788],[492,-180],[547,605]]
   const benches=[[45,-158],[255,-158],[758,371],[-409,-103],[318,610]]
   const stall=[258,180,43,26]
@@ -1381,7 +1391,7 @@ const Island=(()=>{
         for(let i=Math.floor((x-w+1700)/10)+1;i<(x+w+1700)/10;i++)grid[j*W+i]=0
     }
   }
-  sync([...grove,...orchards].map(([x,y])=>[x,y-5,13,12]))
+  sync([...grove,...orchards].filter(([x,y])=>!inField(x,y)).map(([x,y])=>[x,y-5,13,12]))
   function route(x,y,tx,ty){
     const from=Math.round((y+1400)/10)*W+Math.round((x+1700)/10)
     const prev=new Int32Array(grid.length).fill(-1),q=[from]
@@ -1408,7 +1418,7 @@ const Island=(()=>{
   function district(x,y){
     return places.reduce((p,a)=>Math.hypot(x-a[1],y-a[2])<Math.hypot(x-p[1],y-p[2])?a:p)[0]
   }
-  return {atCounter,sync,get revision(){return revision},terrain,blocks,orchards,roadDistance,falls,castPoint,posts,lamps,benches,fences,places,shore,river,bridges,houses,roads,grove,inside,water,walkable,route,district}
+  return {millFields,inField,atCounter,sync,get revision(){return revision},terrain,blocks,orchards,roadDistance,falls,castPoint,posts,lamps,benches,fences,places,shore,river,bridges,houses,roads,grove,inside,water,walkable,route,district}
 })()
 if(typeof module!=='undefined')module.exports=Island
 
@@ -1613,6 +1623,9 @@ function init(s,existing=false){
     const [x,y]=N.sites[s.bugs.length];s.bugs.push({x,y})
   }
   while(s.stock.length<W.furniture.length)s.stock.push(0)
+  s.fallen??=[]
+  // Remove only wild trees and old stumps, never player saplings.
+  s.woods=s.woods.filter(v=>v.born!=null||!I.inField(v.x,v.y))
   F.init(s);fitRoom(s)
   sync(s)
   return s
@@ -1692,7 +1705,7 @@ function spot(s,at,dir){
     trail.some(([a,b])=>touches(a,b,10,10))||I.places.some(([,a,b])=>touches(a,b,16,16)))reason='Общая территория'
   if(s.home&&id!=='home'&&touches(s.home.x,s.home.y-30,68,id==='path'?40:54)||
     s.beds.some(([a,b])=>touches(a,b,19,19))||s.objects.some(o=>touches(o.x,o.y,...footprint(o.id)))||
-    [...s.rocks,...s.woods].some(o=>touches(o.x,o.y,16,17)))reason='Место занято'
+    s.fallen.some(p=>touches(p.x,p.y,10,10))||[...s.rocks,...s.woods].some(o=>touches(o.x,o.y,16,17)))reason='Место занято'
   return {x,y,id,reason}
 }
 function build(s,at,dir,t=Date.now()){
@@ -1724,6 +1737,65 @@ function remaining(v,t){
   if(v.stump||v.next>t||(v.born!=null&&t-v.born<1800000))return 0
   return v.left??capacity[v.id]??1
 }
+// One fruit moves from a crown to a persistent ground slot per elapsed hour.
+const hour=3600000
+function removeFruit(v,t){
+  const left=remaining(v,t)-1
+  if(left>0)v.left=left
+  else{
+    delete v.left
+    v.next=t+(capacity[v.id]?(v.born!=null?3:6)*hour:dayMs)
+  }
+}
+function fruitCount(s,t){
+  return s.woods.reduce((n,v)=>n+(capacity[v.id]?remaining(v,t):0),0)
+}
+function landing(s,v){
+  for(const [a,b] of [[-21,17],[22,16],[0,30],[-34,2],[34,2],[-25,34],[26,33]]){
+    const x=Math.round((v.x+a)/10)*10,y=Math.round((v.y+b)/10)*10
+    if(!I.walkable(x,y)||s.fallen.some(p=>Math.hypot(p.x-x,p.y-y)<20))continue
+    if(s.beds.some(([u,w])=>Math.abs(u-x)<20&&Math.abs(w-y)<20))continue
+    return {x,y}
+  }
+}
+function windfall(s,t,random=Math.random){
+  const trees=s.woods.filter(v=>capacity[v.id]&&remaining(v,t)>0)
+  // After transferring one fruit, four still on trees must back every one on the ground.
+  if(fruitCount(s,t)<4*s.fallen.length+5)return false
+  while(trees.length){
+    const [v]=trees.splice(Math.floor(random()*trees.length),1)
+    const p=landing(s,v)
+    if(!p)continue
+    const index=remaining(v,t)-1
+    removeFruit(v,t)
+    s.fallen.push({...p,item:species[v.id][1],time:t,fromX:v.x,fromY:v.y,index})
+    return true
+  }
+  return false
+}
+function fruitTime(s,now){
+  s.fruitClock??=s.lastSeen??now
+  const hours=Math.floor((now-s.fruitClock)/hour)
+  if(hours<1){recover(s,now);return}
+  // Even a long absence cannot fill more slots than 20% of a full island.
+  const limit=Math.floor(s.woods.reduce((n,v)=>n+(capacity[v.id]||0),0)/5)
+  const end=s.fruitClock+hours*hour
+  for(let i=Math.min(hours,limit+24);i>0&&s.fallen.length<limit;i--){
+    const t=end-(i-1)*hour
+    recover(s,t)
+    windfall(s,t)
+  }
+  recover(s,now)
+  s.fruitClock=end
+}
+function pickup(s,p,at){
+  const i=s.fallen.indexOf(p)
+  if(i<0||!at||Math.hypot(at.x-p.x,at.y-p.y)>34)return ''
+  s.fallen.splice(i,1)
+  grant(s,p.item,1)
+  if(!s.hand||W.exhausted(s))s.hand={type:'item',id:p.item}
+  return W.items[p.item]+' +1'
+}
 function work(s,o,t=Date.now()){
   if(W.exhausted(s))return W.hungry
   const tool=s.hand?.type==='tool'?s.hand.id:s.hand?'busy':''
@@ -1750,7 +1822,10 @@ function work(s,o,t=Date.now()){
       if(tool==='shovel'){W.exert(s,'shovel');remove();grant(s,v.id,1);return 'Саженец в рюкзаке'}
       return label+' · растёт'
     }
+    const reserved=n=>n>0&&capacity[v.id]&&s.fallen.length&&fruitCount(s,t)-n<4*s.fallen.length
+    const collectFirst='Сначала подбери упавший фрукт'
     if(tool==='axe'){
+      if(v.hits>=2&&reserved(remaining(v,t)))return collectFirst
       if(!W.exert(s,'axe'))return 'Перекуси перед рубкой'
       v.hits=(v.hits||0)+1
       if(v.hits<3)return label+' · '+v.hits+'/3'
@@ -1762,10 +1837,9 @@ function work(s,o,t=Date.now()){
       const minutes=Math.ceil((v.next-t)/60000)
       return label+' · ещё '+(minutes<60?minutes+' мин':Math.floor(minutes/60)+' ч'+(minutes%60?' '+minutes%60+' мин':''))
     }
+    if(reserved(1))return collectFirst
     if(!W.exert(s,'shake'))return W.hungry
-    const left=remaining(v,t)-1
-    if(left>0)v.left=left
-    else{delete v.left;v.next=t+(capacity[v.id]?(v.born!=null?3:6)*3600000:dayMs)}
+    removeFruit(v,t)
     grant(s,fruit,1)
     return W.items[fruit]+' +1'
   }
@@ -1780,7 +1854,7 @@ function work(s,o,t=Date.now()){
   }
   return idle
 }
-return {recover,remaining,capacity,saplings,rooms,tools,kits,species,houses,upgrades,craft,mill,projects,orders,trail,init,sync,afford,available,pay,trade,spot,build,work,name}
+return {fruitTime,fruitCount,windfall,pickup,recover,remaining,capacity,saplings,rooms,tools,kits,species,houses,upgrades,craft,mill,projects,orders,trail,init,sync,afford,available,pay,trade,spot,build,work,name}
 })()
 if(typeof module!=='undefined')module.exports=Town
 
@@ -2331,7 +2405,7 @@ const Life=(()=>{
   const careRate=s=>[20,35,55,80,110][s.level]??20
   const dayMs=86400000
   function settle(s,now){
-    T.recover(s,now)
+    T.fruitTime(s,now)
     for(const f of [...s.pals,...Object.values(s.staff)])B.refresh(f,now)
     const elapsed=Math.max(0,now-(s.lastSeen??now))
     if(s.lastSeen>now)return 0
@@ -2356,6 +2430,17 @@ const Life=(()=>{
     return food[i]&&i>=23&&i<=30&&s?.pals[1].story?.length===10?Math.round(food[i]*1.25):food[i]
   }
   const satiety=s=>s.fullness>=99.5?100:W.exhausted(s)?0:Math.max(1,Math.floor(s.fullness))
+  const relief={price:12,energy:20}
+  function needsMeal(s){
+    return W.exhausted(s)&&s.coins<W.sale(s,3)&&!s.bag.some((n,id)=>n&&food[id])
+  }
+  function soup(s,now=Date.now()){
+    if(!needsMeal(s)||!shift('hall',now).open||s.soupDay===W.day(now))return ''
+    s.soupDay=W.day(now)
+    s.coins-=relief.price
+    s.fullness=relief.energy
+    return 'Вот, поешь, пока горячая. Если завтра будет трудно, приходи ещё.'
+  }
   function eat(s,i){
     if(!food[i]||!s.bag[i])return 'Нечего съесть'
     if(satiety(s)===100)return 'Сытость уже полная'
@@ -2383,7 +2468,7 @@ const Life=(()=>{
     if(i===26)uses.push('Киоск Лины')
     return uses.concat('Подарок',(s?W.sale(s,i):W.prices[i])+' мон.').join(' · ')
   }
-  return {satiety,careRate,nutrition,help,staffRequest,staff,remember,previous,jobs,nearShop,duty,shift,food,dishes,butterflies,init,settle,tick,eat,cook,useOf}
+  return {soup,needsMeal,relief,satiety,careRate,nutrition,help,staffRequest,staff,remember,previous,jobs,nearShop,duty,shift,food,dishes,butterflies,init,settle,tick,eat,cook,useOf}
 })()
 if(typeof module!=='undefined')module.exports=Life
 
@@ -2628,11 +2713,19 @@ function speak(key,line){
     const el=document.createElement('canvas')
     el.width=270;el.height=290;el.className='portrait';body.append(el)
     Painter(el).actor(135,257,0,job.look,0,3.8)
-    note(line||job.line).className='speech'
+    const offerSoup=key==='hall'&&Life.needsMeal(s)
+    note(line||(offerSoup?'Ох, совсем без сил? У нас можно пообедать в долг. Приходи с восьми утра до восьми вечера.':job.line)).className='speech'
     const [title,fn]={
       atelier:['Примерить',()=>boutique()],shop:['Торговать',()=>shop()],hall:['Мой дом',()=>townHall()],
       mill:['Мои заказы',()=>recipes(true)],beacon:['Поставки',()=>shipping()]
     }[key]
+    if(offerSoup){
+      if(s.soupDay===day(Date.now()))note('Сегодняшняя порция уже выдана. Приходи завтра с 08:00.')
+      else btn(row('Горячая похлёбка · +'+Life.relief.energy+'%','Раз в день. Счёт может уйти в минус.'),'В долг · '+Life.relief.price,()=>{
+        if(!staffAvailable('hall'))return closedWork('hall')
+        const line=Life.soup(s);save();speak('hall',line)
+      })
+    }
     if(key==='shop'||!World.exhausted(s))btn(row(),title,fn)
     const relation=s.staff[key],done=relation?.gift===day(Date.now())
     bondCard(relation||{});storyCard(relation||{},key,true)
@@ -2796,7 +2889,14 @@ function meal(){
       },Life.satiety(s)===100)
       buttons.set(id,button)
     }
-    if(!buttons.size)note('Еды с собой нет. Фрукты продаёт Лёва в лавке с 07:00 до 22:00.')
+    if(!buttons.size){
+      const p=scene.position()
+      const nearest=s.fallen.slice().sort((a,b)=>p?Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y):0)[0]
+      if(nearest)note('Поблизости от места «'+Island.district(nearest.x,nearest.y)+'» лежит фрукт. Его можно подобрать даже без сил.')
+      else note('Заглядывай под плодовые деревья. Иногда спелые фрукты падают сами.')
+      if(Life.needsMeal(s))note(s.soupDay===day(Date.now())?'Следующая порция похлёбки будет завтра с 08:00.':'Мира в ратуше выдаёт похлёбку в долг с 08:00 до 20:00.')
+      else note('Фрукты продаёт Лёва в лавке с 07:00 до 22:00.')
+    }
   },'bag')
 }
 function kitchen(){
@@ -3382,6 +3482,49 @@ function Landscape(A,state,lighting,signs){
   let season=-1,version
   const coast=shore.concat([shore[0]]).flat()
   const stream=Array.from({length:148},(_,i)=>[river(i*10-500),i*10-500]).flat()
+  // Continue the channel through the foam outside the land clip. Match the
+  // shoreline separately on each side so sloping banks open into the sea.
+  const mouths=[-1,1].map(dir=>{
+    const edge=dx=>{
+      let y=dir*300
+      while(Island.inside(river(y)+dx,y))y+=dir
+      return y
+    }
+    return {dir,left:edge(-28),right:edge(28)}
+  })
+  function estuary(P,{dir,left,right},atlas=false){
+    const banks=(side,edge,width)=>{
+      const points=[]
+      for(let d=-36;d<=96;d+=3){
+        const y=edge+dir*d
+        const flare=Math.max(0,d+22)
+        points.push([river(y)+side*(width+flare*flare*.0045),y])
+      }
+      return points
+    }
+    const band=(w,fill)=>{
+      const a=banks(-1,left,w),b=banks(1,right,w)
+      P.poly([...a,...b.reverse()].flat(),fill)
+    }
+    if(atlas)return band(30,'#70d0d5')
+    const gradient=g.createLinearGradient(0,(left+right)/2-36*dir,0,(left+right)/2+90*dir)
+    gradient.addColorStop(0,'#52c3d0')
+    gradient.addColorStop(.66,'#52c3d0')
+    gradient.addColorStop(1,'#52c3d000')
+    band(30,gradient)
+    for(const side of [-1,1]){
+      const edge=side<0?left:right
+      const rim=g.createLinearGradient(0,edge-26*dir,0,edge+65*dir)
+      rim.addColorStop(0,'#8de4dd00')
+      rim.addColorStop(.28,'#9eeae0')
+      rim.addColorStop(1,'#75dbd700')
+      P.poly(banks(side,edge,30).flat(),null,rim,8)
+    }
+    for(let i=0;i<8;i++){
+      const y=(left+right)/2+dir*(i*9-6),x=river(y)+Math.sin(i*17)*17
+      P.box(x-5,y,8+i%4*2,1.8,1,'#aff6eeab')
+    }
+  }
   function bake(s){
     season=s;version=bridges.length+Number(!!state.projects.trail)
     let seed=97
@@ -3430,6 +3573,7 @@ function Landscape(A,state,lighting,signs){
       if(i%3===0)B.flower(x,y-3,1.1,'#ffc4db')
     }
     g.restore()
+    for(const mouth of mouths)estuary(B,mouth)
     for(const y of bridges){
       let x=Math.round(river(y))
       for(let j=-5;j<=5;j++)B.box(x+j*10-5,y-24,10,48,2,'#d79659',ink,1)
@@ -3444,18 +3588,6 @@ function Landscape(A,state,lighting,signs){
     for(let i=0;i<13;i++)B.box(191,798+i*10,58,10,2,'#ce8b52',ink,1)
     for(let x of [193,247])for(let y of [805,860,917]){
       B.box(x-4,y-8,8,15,2,'#945436',ink);B.oval(x,y-8,5,4,cream,ink)
-    }
-    for(let x of [-514,-259])for(let y of [64,276]){
-      B.box(x,y,122,76,9,'#b7793e')
-      for(let j=0;j<5;j++)for(let k=0;k<12;k++){
-        let a=x+k*10+6,b=y+j*14+12
-        B.poly([a-4,b-6,a,b,a+4,b-7],null,'#879238',3)
-        B.oval(a,b-9,3,7,rand()>.5?'#ffe177':'#ffbf43')
-      }
-    }
-    for(let [x,y,n] of Island.fences){
-      for(let d of [0,-9])B.box(x,y+d,n*19,5,2,'#dfa36a',ink,1)
-      for(let j=0;j<=n;j++)B.box(x+j*19-3,y-15,7,24,3,cream,'#a26848',1)
     }
     for(let i=0;i<54;i++){
       let x=600+rand()*274,y=664+rand()*76
@@ -3570,7 +3702,47 @@ function Landscape(A,state,lighting,signs){
     }
     poly(cord,null,ink,1.3)
   }
-  function objects(add,t,sky,now){
+  function fence(x,y,n){
+    group(x,y,1,()=>{
+      const w=n*19
+      oval(w/2,1,w/2+8,4,'#64472835')
+      for(const h of [-17,-8]){
+        box(0,h,w,6,2,'#ac6442',ink,1.3)
+        box(1,h+1,w-2,3,1,'#e6a364')
+        for(let i=0;i<n;i++)box(19*i+6,h+2,6,1,1,'#bd794f')
+      }
+      for(let i=0;i<=n;i++){
+        const a=i*19,b=-23+(i%3===2?1:0)
+        box(a-4,b,8,-b+2,3,'#d99259',ink,1.25)
+        box(a-3,b+1,5,-b-1,2,'#ffe0a6')
+        box(a-3,b+1,6,4,2,cream)
+        for(const h of [-14,-5])oval(a,h,1.2,1.2,'#8e553b')
+      }
+    })
+  }
+  function millGarden(add,t,view){
+    for(const [x,y,n] of Island.fences)add(x+n*9.5,y,()=>fence(x,y,n),0)
+    // Public beds share the farm artwork, but never register a harvest target.
+    for(const [left,top] of Island.millFields){
+      if(left>view.x+380||left<view.x-145||top>view.y+view.height+40||top<view.y-95)continue
+      for(let row=0;row<2;row++)for(let col=0;col<3;col++){
+        const x=left+20+col*40,y=top+20+row*40
+        A.soil(x,y,true)
+        add(x,y+14,()=>{
+          const wave=Math.sin(t*1.6+x*.06+y*.04)
+          group(x,y+12,1,()=>{
+            c.rotate(wave*.045)
+            for(const d of [-1,1]){
+              poly([0,0,d*13,-11,d*9,-3],d<0?'#889744':'#b4b849','#766336',1)
+            }
+            A.fruit(0,-12,7,1.55)
+          })
+        },0)
+      }
+    }
+  }
+  function objects(add,t,sky,now,view){
+    millGarden(add,t,view)
     add(150,-249,()=>garland(47,-249,206,t))
     add(699,198,()=>garland(633,198,125,t))
     for(const [i,[x,y]] of Island.lamps.entries())add(x,y,()=>{
@@ -3709,6 +3881,7 @@ function Landscape(A,state,lighting,signs){
     P.box(-2000,-1700,3500,3100,0,'#70d0d5')
     P.poly(coast,'#a3d972','#ffe2a1',39)
     P.poly(stream,null,'#70d0d5',62)
+    for(const mouth of mouths)estuary(P,mouth,true)
     P.oval(-309,-248,119,80,'#70d0d5')
     for(const r of roads)P.poly(r,null,cream,mini?30:16)
     for(let y of bridges)P.box(river(y)-52,y-16,104,32,3,'#b78150')
@@ -3980,10 +4153,18 @@ function doorstep(){
 }
 function position(){return room||target?null:player}
 function canVisit(key){
-  return ['home','exit','shop','hall','mill','beacon','atelier','visit','friend','staff'].includes(key)
+  return ['fallen','home','exit','shop','hall','mill','beacon','atelier','visit','friend','staff'].includes(key)
 }
 function nearby(){
   if(target)return {key:'walking'}
+  if(!room){
+    let best,d=34
+    for(const p of state.fallen){
+      const dist=Math.hypot(p.x-player.x,p.y-player.y)
+      if(dist<=d){best=p;d=dist}
+    }
+    if(best)return {key:'fallen',id:best}
+  }
   if(!room&&Island.atCounter(player))return {key:'shop'}
   if(World.exhausted(state))return nearestSpot(true)||{key:'hungry'}
   if(!room&&placing())return {key:'build'}
@@ -4002,7 +4183,7 @@ function nearby(){
 }
 function nearestSpot(tired){
   const distance=a=>a.key==='friend'?Math.max(0,Math.hypot(player.x-a.x,player.y-a.y-31)-18):Math.hypot(player.x-a.tx,player.y-a.ty)
-  return spots.filter(a=>!['plot','well','post','focus'].includes(a.key)&&(!tired||canVisit(a.key))&&distance(a)<34)
+  return spots.filter(a=>!['plot','well','post','focus','fallen'].includes(a.key)&&(!tired||canVisit(a.key))&&distance(a)<34)
     .sort((a,b)=>distance(a)-distance(b))[0]
 }
 const drops=[]
@@ -4107,7 +4288,7 @@ function add(x,y,paint,occlusion=68){
   if(x>view.x-115&&x<view.x+475&&y>view.y-45-extra&&y<view.y+875+extra)
     layers.push({x,y,paint,occlusion})
 }
-land.objects(add,t,sky,now)
+land.objects(add,t,sky,now,{x:view.x,y:view.y-extra,height:640+extra*2})
 const [fx,fy]=Island.falls
 if(Math.abs(view.x+180-fx)<320&&Math.abs(view.y+320-fy)<485+extra){
   // Sort at the foot of the cliff, not at the front of the pool.
@@ -4203,6 +4384,27 @@ state.woods.forEach((v,i)=>{
   })
   if(!background&&Math.abs(x-player.x)<=300&&Math.abs(y-player.y)<=540+extra)aim(v,'woods',i,v.stump?18:62)
 })
+for(const p of state.fallen){
+  const {x,y,item}=p
+  if(Math.abs(x-view.x-180)>265||Math.abs(y-view.y-320)>450+extra)continue
+  add(x,y,()=>{
+    const u=Math.max(0,Math.min(1,(now-p.time)/750))
+    let a=x,b=y-8
+    if(u<1){
+      const tree=state.woods.find(v=>v.x===p.fromX&&v.y===p.fromY)
+      if(tree){
+        const [sx,sy]=A.branchPoint(tree,p.index,t,season)
+        const f=Math.min(1,u/.7)
+        a=sx+(x-sx)*u;b=sy+(b-sy)*f*f-6*Math.sin(Math.PI*Math.max(0,u-.7)/.3)
+      }
+    }
+    oval(x,y,10,3.8,'#51382847')
+    fruit(a,b,item,1.05)
+    const glint=Math.sin(2.6*t+x)
+    if(u===1&&glint>0)A.group(x+9,y-16,glint,()=>poly([0,-4,1,-1,4,0,1,1,0,4,-1,1,-4,0,-1,-1],'#fff4ad'))
+  },0)
+  hit(x,y-8,28,30,'fallen',p,x,y)
+}
 state.rocks.forEach((v,i)=>{
   add(v.x,v.y,()=>fruit(v.x,v.y-7,10,v.next>now?.75:1.55))
   if(Math.abs(v.x-player.x)<255&&Math.abs(v.y-player.y)<475+extra)aim(v,'rocks',i,19)
@@ -4218,8 +4420,7 @@ state.bugs.forEach((v,i)=>{
 if(state.hand?.id==='hammer')state.objects.forEach((v,i)=>aim(v,'objects',i,v.id==='path'?5:30))
 art.square(people.some(r=>r.kind==='exercise'))
 plots.forEach(([x,y],i)=>{
-const p=state.plots[i];box(x-18,y-19,36,36,8,p?.wet?'#885437':'#ad643e')
-for(let a of [-9,0,9])box(x-12,y+a-2,24,3,2,'#64382040')
+const p=state.plots[i];A.soil(x,y,p?.wet)
 if(p&&World.cell(position(),plots)!==i){
   if(p.end<=now)fruit(x,y,World.produce(p.id),1.55)
   else{
@@ -4419,7 +4620,7 @@ function tap(x,y){
   if(!room){x+=camera.x;y+=camera.y}
   const a=spots.filter(p=>Math.abs(p.x-x)<=p.w/2&&Math.abs(p.y-y)<=p.h/2)
     .sort((a,b)=>Math.hypot(x-a.x,y-a.y)-Math.hypot(x-b.x,y-b.y))[0]
-  if(a?.key!=='shop'&&!room&&placing()&&!target&&Math.hypot(x-player.x,y-player.y)<(state.hand.id==='home'?106:62)){
+  if(a?.key!=='shop'&&a?.key!=='fallen'&&!room&&placing()&&!target&&Math.hypot(x-player.x,y-player.y)<(state.hand.id==='home'?106:62)){
     face(x-player.x,y-player.y);return
   }
   if(!room&&state.hand?.id==='shovel'&&a?.key==='plot'){
@@ -4431,7 +4632,7 @@ function tap(x,y){
     const v=state.objects.find(o=>o.x===a.tx&&o.y===a.ty-21)
     if(v)return travel({...a,key:'focus',id:{v}})
   }
-  if(a?.key==='shop'&&Life.nearShop(player)){
+  if((a?.key==='shop'&&Life.nearShop(player))||(a?.key==='fallen'&&Math.hypot(a.x-player.x,a.ty-player.y)<=34)){
     cancel();target={...a,goalX:player.x,goalY:player.y};return
   }
   if(a?.key==='post')go(Island.places[a.id])
@@ -5046,9 +5247,13 @@ function backpack(tab=['item','kit'].indexOf(s.hand?.type)+1){
 const idle=['',()=>toast('Нет доступных действий')]
 function actionAtFeet(){
   const near=scene.nearby()
+  if(near?.key==='walking')return ['Стоп',scene.cancel]
+  if(s.hand?.type==='item'&&World.fruits.includes(s.hand.id)&&Life.satiety(s)<100){
+    return ['Съесть',()=>save(Life.eat(s,s.hand.id))]
+  }
   if(!near)return idle
   if(near.key==='hungry')return ['Перекус',meal]
-  if(near.key==='walking')return ['Стоп',scene.cancel]
+  if(near.key==='fallen')return ['Подобрать',()=>actions.fallen(near.id)]
   if(near.key==='build'){
     const id=s.hand.id
     return [id==='hoe'?'Вскопать':Town.species[id]?'Посадить':'Поставить',building]
@@ -5269,6 +5474,10 @@ for(let [key,name,n] of [['wall','Обои',3],['floor','Пол',3],['roof','К�
 note('Нажми на мебель или на свободное место в комнате, чтобы сделать перестановку.')
 },'home')}
 const actions={
+  fallen:p=>{
+    const msg=Town.pickup(s,p,scene.position())
+    if(msg){scene.react('pick',p.item);save(msg)}
+  },
   hungry:()=>toast(World.hungry),
   atelier:()=>enterWork('atelier'),
   hall:()=>enterWork('hall'),mill:()=>enterWork('mill'),beacon:()=>enterWork('beacon'),shop:()=>enterWork('shop'),
@@ -5368,8 +5577,8 @@ function updateLife(){
   const now=Date.now(),seconds=(now-lastTick)/1000
   if(seconds>0&&seconds<5&&!document.hidden&&modal.hidden)Life.tick(s,seconds)
   lastTick=now
-  const days=Life.settle(s,now)
-  if(days||now-lastWrite>=30000){
+  const count=s.fallen.length,days=Life.settle(s,now)
+  if(count!==s.fallen.length||days||now-lastWrite>=30000){
     lastWrite=now
     save(days?'Уход за '+days+' сут. · −'+s.care.amount+' мон.':null)
   }
