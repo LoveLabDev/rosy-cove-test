@@ -1,6 +1,6 @@
 'use strict'
 const prefix='rosy-cove-'+self.registration.scope+'-'
-const cacheId=prefix+'1.0.b2bd526b'
+const cacheId=prefix+'1.0.5ea113f7'
 const root=new URL('./',self.location.href)
 const files=['./','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png']
 self.addEventListener('install',event=>event.waitUntil((async()=>{
@@ -10,7 +10,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
       const url=new URL(file,root)
       const res=await fetch(url,{cache:'no-store'})
       if(!res.ok||res.redirected)throw Error('Missing '+file)
-      if(file==='./'&&!(await res.clone().text()).includes('data-release="1.0.b2bd526b"'))throw Error('Release mismatch')
+      if(file==='./'&&!(await res.clone().text()).includes('data-release="1.0.5ea113f7"'))throw Error('Release mismatch')
       await cache.put(url,res)
     }))
   }catch(e){await caches.delete(cacheId);throw e}
