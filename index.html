@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" data-release="1.0.6b65b70d"><head>
+<html lang="ru" data-release="1.0.b2bd526b"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#214b49">
@@ -56,7 +56,9 @@ nav svg{filter:drop-shadow(0 .45cqw #6f382c55)}
 #bag svg{transform:translateY(-1.3cqw) rotate(7deg) scale(1.09)}
 #book{bottom:0;right:26.6cqw}
 #quick{bottom:16.5cqw;right:23.6cqw}
-#book.ready:after{content:'!';position:absolute;right:-1cqw;top:-1cqw;background:#e86444;color:white;border:2px solid #fff3cc;width:5cqw;line-height:5cqw;font-size:4cqw;border-radius:50%}
+.tabs button.ready{position:relative}
+.tabs button.ready:after{top:-1.9cqw;z-index:1;text-shadow:none;font-weight:700;pointer-events:none;box-shadow:0 .4cqw #a75538}
+#book.ready:after,.tabs button.ready:after{content:'!';position:absolute;right:-1cqw;top:-1cqw;background:#e86444;color:white;border:2px solid #fff3cc;width:5cqw;line-height:5cqw;font-size:4cqw;border-radius:50%}
 #toast{position:absolute;bottom:23%;max-width:92%;width:max-content;left:50%;transform:translateX(-50%);border-radius:9cqw;background:#4f352def;border:.45cqw solid #ffe4a9;color:#fff4cf;font-size:3.6cqw;pointer-events:none;z-index:3;text-align:center;padding:2cqw 4cqw;box-shadow:0 .7cqw #54362e40}
 #toast:empty{display:none}
 section{background:#1b222e70;display:flex;align-items:center;justify-content:center;padding:max(7cqw,env(safe-area-inset-top)) 0 max(3cqw,env(safe-area-inset-bottom));z-index:2;backdrop-filter:blur(2px)}
@@ -2462,11 +2464,25 @@ function staffGift(key){
     btn(row(),'Назад',()=>speak(key))
   })
 }
+function journalRewards(){
+  const harvest=s.harvest>=3&&!s.claimed
+  const today=harvest||[...s.pals,...Object.values(s.staff)].some(f=>f.pending?.length)
+  const count=Nature.entries.filter(e=>Nature.count(s,e)).length
+  const prize=Nature.awards[s.prizes]
+  return {today,harvest,count,prize,album:!!prize&&count>=prize[0]}
+}
 function journal(page=0,bugs=false){
   openPanel('Дневник',()=>{
     const pages=['Сегодня','Соседи','Альбом']
     if(typeof OfflineGame!=='undefined')pages.push('Об острове')
-    tabs(pages,page,journal)
+    const rewards=journalRewards()
+    const bar=tabs(pages,page,journal)
+    for(const [index,ready] of [[0,rewards.today],[2,rewards.album]]){
+      if(!ready)continue
+      const tab=bar.children[index]
+      tab.classList.add('ready')
+      tab.setAttribute('aria-label',pages[index]+' · есть награда')
+    }
     if(page===3)return OfflineGame.panel()
     if(page===0){
       const cover=row(s.title,new Date().toLocaleDateString('ru',{weekday:'long',day:'numeric',month:'long'}))
@@ -2476,7 +2492,7 @@ function journal(page=0,bugs=false){
         if(f.pending?.length)btn(row('Подарок · '+name,'10 дней вместе'),'Выбрать',()=>chooseGift(f))
       }
       if(!s.claimed){
-        btn(illustrated('item',0,'Первый урожай · '+Math.min(3,s.harvest)+'/3','Шкаф и 20 монет'),'Забрать',()=>{close();act('reward')},s.harvest<3)
+        btn(illustrated('item',0,'Первый урожай · '+Math.min(3,s.harvest)+'/3','Шкаф и 20 монет'),'Забрать',()=>{close();act('reward')},!rewards.harvest)
       }
       if(s.job){
         const left=s.job.end-Date.now()
@@ -2514,10 +2530,9 @@ function journal(page=0,bugs=false){
       }
       note('Разговор, просьба и удачный подарок каждый день в течение 10 дней дадут подарок на выбор. Серия у каждого своя. Пропущенный день сбрасывает серию, за каждые 24 часа без общения теряется 1 ♥.')
     }else{
-      const n=Nature.entries.filter(e=>Nature.count(s,e)).length
-      const prize=Nature.awards[s.prizes]
+      const {count:n,prize}=rewards
       const title=row('Находки · '+n+'/40',prize?'За '+prize[0]+' видов · '+prize[1]+' мон.':'Коллекция собрана!')
-      if(prize&&n>=prize[0])btn(title,'Забрать',()=>{const coins=Nature.claim(s);save('Награда · +'+coins+' мон.');journal(2,bugs)})
+      if(rewards.album)btn(title,'Забрать',()=>{const coins=Nature.claim(s);save('Награда · +'+coins+' мон.');journal(2,bugs)})
       meter(n/Nature.entries.length)
       const list=bugs?Nature.insects:Nature.fishes
       const total=arr=>arr.filter(e=>Nature.count(s,e)).length
@@ -4684,7 +4699,8 @@ if(s.hand){
   hand.replaceChildren(sprite(type,id),count)
   hand.ariaLabel='В руке · '+handName(type,id)+' '+count.textContent
 }
-$('#book').classList.toggle('ready',s.harvest>=3&&!s.claimed||[...s.pals,...Object.values(s.staff)].some(f=>f.pending?.length)||Nature.awards[s.prizes]?.[0]<=Nature.entries.filter(e=>Nature.count(s,e)).length)
+const rewards=journalRewards()
+$('#book').classList.toggle('ready',rewards.today||rewards.album)
 }
 function close(){if(creating&&!modal.hidden)return;modal.hidden=true;toast('')}
 function openPanel(title,fn,art=''){
@@ -4725,6 +4741,7 @@ function illustrated(type,i,title,sub){
 function tabs(names,active,select){
   const r=row();r.className='tabs'
   names.forEach((v,i)=>btn(r,v,()=>select(i),i===active))
+  return r
 }
 function meter(ratio){
   const bar=document.createElement('div')
