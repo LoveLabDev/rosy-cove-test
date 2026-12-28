@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" data-release="1.0.be68e889"><head>
+<html lang="ru" data-release="1.0.7cee6a02"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#214b49">
@@ -819,7 +819,7 @@ function poly(points,f,l,w){c.beginPath();for(let i=0;i<points.length;i+=2)c.lin
 function label(str,x,y,size=11,color=ink){c.font='bold '+size+'px Rubik, system-ui';c.fillStyle=color;c.textAlign='center';c.fillText(str,x,y)}
 function shadow(x,y,r){oval(x,y,r,r*.32,'#49382736')}
 function flower(x,y,s,f=milk){group(x,y,s,()=>{for(let a=0;a<6;a++)oval(3*Math.cos(a*1.047),3*Math.sin(a*1.047),2,2,f);oval(0,0,2,2,'#ffb639')})}
-function actor(x,y,k,look,time,s=1,walk=false,happy=false,dir=[0,1],stretch=0){
+function actor(x,y,k,look,time,s=1,walk=false,happy=false,dir=[0,1],stretch=0,handsBusy=false){
 group(x,y,s,()=>{
 shadow(0,0,17)
 let [h,b,d,hat,sex=0,cut=0]=look,body=[skin[b],milk,'#cc8852','#8199b3'][k],cloth=k?['', '#f59391','#78b18d','#efb853'][k]:shirts[d],step=walk?Math.sin(time*13)*3:0
@@ -835,7 +835,7 @@ if(!k){
 }
 for(let a of [-1,1])oval(a*6,-3+a*step,4,4,k?body:'#824536',ink)
 group(0,-Math.abs(step)+Math.sin(time*3+k)*.65,1,()=>{
-for(let a of [-1,1])oval(a*(11+stretch*7),-11-a*step-stretch*15,4,5,body,ink)
+if(!handsBusy)for(let a of [-1,1])oval(a*(11+stretch*7),-11-a*step-stretch*15,4,5,body,ink)
 box(-11,-22,22,17,6,cloth,ink);poly([-6,-18,0,-10,6,-18],milk);oval(0,-10,1.6,1.6,'#f9d35b')
 if(!k){
   if(d>=11){
@@ -1117,7 +1117,6 @@ for(let j=0;j<4;j++){let w=49-j*8,v=-44-j*11;poly([-w,v,-w+10,v-16,w-10,v-16,w,v
 box(-18,-92,36,7,3,roofs[color],ink);oval(0,-61,11,11,milk,ink);flower(0,-61,1.6,roofs[color]);box(-17,-3,34,6,2,'#e1aa78',ink)
 })}
 function counterSign(){
-  oval(0,-25,35,3,'#43241f88')
   for(const d of [-1,1]){
     const a=20*d
     poly([a,-44,a+6*d,-28,a+10*d,-28,a+4*d,-44],'#a65e37',ink,1.2)
@@ -1150,6 +1149,15 @@ function stand(x,y,v,t){group(x,y,1,()=>{
   const stock=v.stock||0,n=Math.floor(stock),f=stock-n
   const working=v.phase==='pack'||v.phase==='setup'
   const lift=Math.sin(f*Math.PI),slot=n*17-34
+  const handling=v.phase==='sign'
+  const u=handling?v.progress:1
+  const p=Math.min(1,u/.76),raise=Math.sin(p*Math.PI)
+  if(handling){
+    const crouch=Math.sin(Math.PI*Math.min(1,u*2))
+    const turning=u>.76
+    actor(v.x-x,-16+6*crouch-14*Math.sin(Math.min(1,u/.62)*Math.PI/2)*Math.min(1,(1-u)/.2),
+      0,Life.jobs.shop.look,t,.95,turning,false,turning?[v.opening?1:-1,0]:[0,1],0,true)
+  }
   if(v.phase==='walk')actor(v.x-x,v.y-y,0,Life.jobs.shop.look,t,.95,true,false,v.dir)
   else if(v.phase==='open'||working){
     const lean=working?Math.sin(stock*Math.PI/5)*(stock-2.5)*12:0
@@ -1169,7 +1177,22 @@ function stand(x,y,v,t){group(x,y,1,()=>{
       fruit(u,h,World.fruits[i],.9)
     }
   }
-  if(v.phase==='home'||v.phase==='walk')counterSign()
+  if(handling||v.phase==='home'||v.phase==='walk'){
+    oval(0,-25,35,3,'rgba(67,36,31,'+(.55*p*p)+')')
+    c.save()
+    c.beginPath();c.rect(-46,-86,92,63);c.clip()
+    group(0,-25+6*(1-p)-4*raise,1,()=>{
+      c.scale(1,p)
+      c.translate(0,25)
+      c.rotate(-.08*raise)
+      counterSign()
+    })
+    if(handling&&u<1)for(const d of [-1,1]){
+      const release=Math.max(0,(u-.76)/.24)
+      oval(d*19+v.x-x,-19-20*p-4*raise+21*release,4,4.2,skin[Life.jobs.shop.look[1]],ink,1.2)
+    }
+    c.restore()
+  }
   box(-48,-24,96,7,2,'#e9a755',ink)
   box(-46,-23,92,2,1,gold)
   for(const a of [-40,40])oval(a,-20,1,1,ink)
@@ -1549,11 +1572,12 @@ function IslandSigns(A){
       label(text,6,1,11,bark)
     })
   }
-  function closed(x,y){
+  function closed(x,y,rope=1){
     group(x,y,1,()=>{
-      poly([-19,-5,0,-15,19,-5],null,bark,2.4)
-      poly([-19,-5,0,-15,19,-5],null,honey,1)
-      oval(0,-15,2,2,honey,bark,1)
+      const top=-6-9*rope
+      poly([-19,-5,0,top,19,-5],null,bark,2.4)
+      poly([-19,-5,0,top,19,-5],null,honey,1)
+      oval(0,top,2,2,honey,bark,1)
       c.rotate(-.045)
       box(-29,-7,58,18,4,edge,bark,1.3)
       box(-29,-9,58,18,4,'#a43d3c',bark,1.5)
@@ -1562,7 +1586,37 @@ function IslandSigns(A){
       label('Закрыто',0,3.3,9.5,pale)
     })
   }
-  return {post,mailbox,resident,plaque,badge,closed}
+  // Once on the hook, the board belongs to the facade, behind the mill sails.
+  function door(v,y){
+    if(v.phase==='open')return
+    if(v.door>0){
+      const w=(-y-5)*v.door
+      box(-w,2*y+2,w*2,-2*y-3,[w,w,0,0],'#493336',bark,1)
+      box(-w,-4,w*2,3,1,honey)
+    }
+    if(v.phase!=='sign'||v.lift===1)closed(0,y)
+  }
+  function handling(v,look,t){
+    const {x,y,lift,grip}=v
+    const bob=Math.sin(Math.PI*lift)
+    A.actor(x,y+1.6*bob,0,look,t,.95,v.walking,false,v.dir,0,grip>0)
+    if(!grip)return
+    if(lift<1)group(v.bx,v.by,1,()=>{
+      c.rotate(v.angle)
+      closed(0,0,lift)
+    })
+    for(const d of [-1,1]){
+      const reach=d<0?grip:Math.max(0,1-lift*2)
+      const u=x+d*10,w=y-11
+      const a=v.bx+d*15-(v.bx-x-15)*lift*.39
+      const b=v.by+3+v.angle*d*15
+      const hx=u+(a-u)*reach,hy=w+(b-w)*reach
+      poly([u,w,hx,hy],null,bark,6)
+      poly([u,w,hx,hy],null,A.skin[look[1]],3.5)
+      oval(hx,hy,3.8,4.1,A.skin[look[1]],bark,1.1)
+    }
+  }
+  return {door,handling,post,mailbox,resident,plaque,badge,closed}
 }
 
 </script>
@@ -1885,7 +1939,7 @@ function IslandArt(A,lighting,signs){
     oval(x,y-30,3,3,'#ffe184',ink)
     flower(x+10,y-20,1,cream)
   }
-  function hall(s,sky,closed){
+  function hall(s,sky,worker){
     group(106,202,1,()=>{
       oval(0,0,66,13,'#6a413d42')
       flag(0,-110,s.flag)
@@ -1906,7 +1960,7 @@ function IslandArt(A,lighting,signs){
         box(d*22-4,-48,8,46,2,'#fffbea',ink)
         box(d*22-7,-7,14,7,2,cream,ink)
       }
-      if(closed)signs.closed(0,-20)
+      signs.door(worker,-20)
       for(let i=0;i<3;i++)box(-22-i*3,-2+i*4,44+i*6,5,2,'#e7b386',ink)
       for(let j=0;j<3;j++){
         const w=62-j*6,y=-46-j*11
@@ -1923,7 +1977,7 @@ function IslandArt(A,lighting,signs){
       flower(0,-55,1.1,'#ff9485')
     })
   }
-  function atelier(x,y,sky,closed){
+  function atelier(x,y,sky,worker){
     group(x,y,1,()=>{
       const rose='#b64972'
       oval(0,0,50,9,'#69423a44')
@@ -1935,7 +1989,7 @@ function IslandArt(A,lighting,signs){
         poly([a,-37,a-9,-30,a-5,-26,a-7,-17,a+7,-17,a+5,-26,a+9,-30],a<0?teal:rose,ink,1)
       }
       box(-11,-37,22,36,7,'#885045',ink,2);oval(6,-16,2,2,'#ffda78')
-      if(closed)signs.closed(0,-18)
+      signs.door(worker,-18)
       poly([-47,-54,-35,-82,35,-82,47,-54],rose,ink,2)
       for(let j=-4;j<=4;j++){
         const a=j*10
@@ -2295,8 +2349,7 @@ const Life=(()=>{
     if(paths[key]?.revision===island.revision)return paths[key].points
     const to=key==='shop'?[200,180]:jobs[key].door
     const points=[[108,208],jobs.hall.door,...island.route(...jobs.hall.door,...to),to]
-    if(key==='shop')points.push([258,186])
-    else points.push([to[0],to[1]-12])
+    if(key==='shop')points.push([230,186])
     paths[key]={revision:island.revision,points}
     return points
   }
@@ -2311,27 +2364,53 @@ const Life=(()=>{
     const dir=Math.abs(dx)>Math.abs(dy)?[Math.sign(dx),0]:[0,Math.sign(dy)]
     return {x:x+dx*f,y:y+dy*f,dir:leaving?dir:dir.map(n=>-n)}
   }
+  // Closing plays forward from the threshold to the street. Opening retraces it.
+  const fronts={hall:[106,202,-20],atelier:[0,202,-18],mill:[-330,160,-17],beacon:[756,-260,-16]}
+  function ease(t){
+    const u=Math.max(0,Math.min(1,t))
+    return u*u*(3-2*u)
+  }
+  function signPose(key,age,opening){
+    if(key==='shop'){
+      const progress=age/2
+      return {phase:'sign',opening,progress,x:258-28*ease((progress-.74)/.26),y:186}
+    }
+    const [x,y,hook]=fronts[key],hall=key==='hall'
+    const step=ease((age-.12)/1.07),exit=ease((age-2.85)/1.12)
+    const [tx,ty]=hall?[x,y]:jobs[key].door
+    const reach=key==='mill'?28:39
+    const px=x-reach*step+(tx-x+reach)*exit,py=y+6*step+(ty-y-6)*exit
+    const lift=ease((age-1.22)/1.34)
+    const door=Math.max(1-ease((age-.46)/.6),hall?ease((age-2.98)/.55):0)
+    const alpha=ease((age-.08)/.37)*(hall?1-ease((age-3.55)/.4):1)
+    const dir=age<1.17?(opening?[1,0]:[-1,0]):age>2.88?(opening?[-1,0]:[1,0]):[1,0]
+    if(age<.4||(hall&&age>3.36)){
+      dir[0]=0;dir[1]=(age<.4)!==opening?1:-1
+    }
+    return {phase:'sign',opening,x:px,y:py,dir,door,alpha,lift,walking:age<1.18||age>2.86,
+      bx:(px+5)*(1-lift)+x*lift,
+      by:(py-10)*(1-lift)+(y+hook)*lift-4*Math.sin(Math.PI*lift),
+      angle:(1-lift)*(-.09+.05*Math.sin(age*12))+.12*Math.sin(2*Math.PI*lift),
+      grip:1-ease((age-2.56)/.29)}
+  }
   function duty(key,now=Date.now()){
     const date=new Date(now),seconds=date.getHours()*3600+date.getMinutes()*60+date.getSeconds()+date.getMilliseconds()/1000
     const [start,end]=jobs[key].hours.map(h=>h*3600)
     const side=['atelier','mill'].includes(key)?69:291
     const leaving=seconds<end
-    if(key==='hall'){
-      const a=seconds<end?seconds-start:end+3-seconds
-      if(a<0)return {phase:'home'}
-      if(a>=3)return {phase:'open'}
-      return {phase:'lobby',side,alpha:Math.min(1,a*2),...along([[side,232],[side,259],[180,259]],a/3,leaving)}
-    }
     if(seconds>=start&&seconds<end)return {phase:'open',stock:5}
     let age=leaving?start-seconds:seconds-end
     if(key==='shop'){
       if(age<5)return {phase:leaving?'setup':'pack',stock:5-age}
       age-=5
     }
-    const duration=commute[key]
+    const signTime=key==='shop'?2:4
+    if(age<signTime)return signPose(key,age,leaving)
+    age-=signTime
+    const duration=commute[key]||0
     if(age<duration){
       const pose=along(streetPath(key),1-age/duration,leaving)
-      return {phase:'walk',...pose,alpha:Math.min(1,(duration-age)*2,key==='shop'?1:age*2)}
+      return {phase:'walk',...pose,alpha:Math.min(1,(duration-age)*2)}
     }
     age-=duration
     if(age>=7)return {phase:'home'}
@@ -3636,7 +3715,7 @@ function Landscape(A,state,lighting,signs){
       if(ripe)for(let a of [-6,5].slice(0,ripe))oval(a,-55,6,7,'#ac603b',ink)
     })
   }
-  function mill(t,sky,now){
+  function mill(t,sky,now,worker){
     group(-330,160,1,()=>{
       oval(0,0,55,12,'#74502c42')
       poly([-47,0,-31,-101,31,-101,47,0],cream,ink,3)
@@ -3650,7 +3729,7 @@ function Landscape(A,state,lighting,signs){
         lighting.source(x-330,130,43,sky.light,blades)
       }
       const open=Life.shift('mill',now).open
-      if(!open)signs.closed(0,-17)
+      signs.door(worker,-17)
       if(state.job)signs.plaque(0,open?-5:18,state.job.end<=now?'Готово':'Помол',2)
       group(0,-89,1,()=>{
         c.rotate(t*.32)
@@ -3672,7 +3751,7 @@ function Landscape(A,state,lighting,signs){
       })
     })
   }
-  function beacon(t,power,now){
+  function beacon(t,power,worker){
     group(756,-260,1,()=>{
       oval(0,0,48,11,'#59463556')
       poly([-38,0,-21,-113,21,-113,38,0],cream,ink,3)
@@ -3681,7 +3760,7 @@ function Landscape(A,state,lighting,signs){
         poly([-w,y,-w+4,y-25,w-4,y-25,w,y],'#dc624c')
       }
       box(-10,-29,20,29,[10,10,0,0],'#4c6874',ink)
-      if(!Life.shift('beacon',now).open)signs.closed(0,-16)
+      signs.door(worker,-16)
       lighting.source(756,-387,93,power)
       box(-20,-146,40,38,4,'#ffdb68',ink)
       box(-30,-113,60,8,3,'#446774',ink)
@@ -3756,7 +3835,7 @@ function Landscape(A,state,lighting,signs){
       }
     }
   }
-  function objects(add,t,sky,now,view){
+  function objects(add,t,sky,now,staff,view){
     millGarden(add,t,view)
     add(150,-249,()=>garland(47,-249,206,t))
     add(699,198,()=>garland(633,198,125,t))
@@ -3806,10 +3885,10 @@ function Landscape(A,state,lighting,signs){
       signs.mailbox(x+79,y+6,i)
     })
     add(-330,160,()=>{
-      mill(t,sky,now)
+      mill(t,sky,now,staff.mill)
     })
     add(756,-260,()=>{
-      beacon(t,sky.light,now)
+      beacon(t,sky.light,staff.beacon)
     })
     add(150,-188,()=>fountain(t))
     for(const [x,y] of Island.benches){
@@ -4303,7 +4382,9 @@ function add(x,y,paint,occlusion=68){
   if(x>view.x-115&&x<view.x+475&&y>view.y-45-extra&&y<view.y+875+extra)
     layers.push({x,y,paint,occlusion})
 }
-land.objects(add,t,sky,now,{x:view.x,y:view.y-extra,height:640+extra*2})
+const staff={}
+for(const key of Object.keys(Life.jobs))staff[key]=Life.duty(key,now)
+land.objects(add,t,sky,now,staff,{x:view.x,y:view.y-extra,height:640+extra*2})
 const [fx,fy]=Island.falls
 if(Math.abs(view.x+180-fx)<320&&Math.abs(view.y+320-fy)<485+extra){
   // Sort at the foot of the cliff, not at the front of the pool.
@@ -4354,19 +4435,27 @@ hit(well[0],well[1]-31,55,72,'well',0,well[0]-27,well[1]+10)
 for(const [x,y,index] of Island.posts)hit(x,y-30,91,47,'post',index)
 if(state.projects.atelier){
   add(0,202,()=>{
-    art.atelier(0,202,sky,!Life.shift('atelier',now).open)
+    art.atelier(0,202,sky,staff.atelier)
   })
   hit(0,159,92,95,'atelier',0,0,218)
 }
 add(106,202,()=>{
-  art.hall(state,sky,!Life.shift('hall',now).open)
+  art.hall(state,sky,staff.hall)
 })
 hit(106,159,110,120,'hall',0,108,222)
-const vendor=Life.duty('shop',now)
+const vendor=staff.shop
 const inStand=vendor.phase==='walk'&&vendor.x>207&&vendor.y<201
-for(const key of ['atelier','mill','beacon','shop']){
+for(const key of Object.keys(staff)){
   if(key==='atelier'&&!state.projects.atelier)continue
-  const v=key==='shop'?vendor:Life.duty(key,now)
+  const v=staff[key]
+  if(v.phase==='sign'&&key!=='shop'){
+    add(v.x,v.y,()=>{
+      lighting.shade(v.x,v.y)
+      c.globalAlpha*=v.alpha
+      signs.handling(v,Life.jobs[key].look,t)
+    },0)
+    continue
+  }
   if(v.phase!=='walk'||(key==='shop'&&inStand))continue
   add(v.x,v.y,()=>{
     lighting.shade(v.x,v.y)
