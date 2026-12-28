@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" data-release="1.0.2ba863da"><head>
+<html lang="ru" data-release="1.0.99033a92"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#214b49">
@@ -671,7 +671,7 @@ function speedFactor(s){
  if(s.fullness<30)return .6
  return s.fullness>=70?1.09:1
 }
-const effort={axe:1,pick:3,hoe:2,shovel:1.5,net:1,fish:2,water:.5,plant:.5,pickCrop:.5,build:1,refill:.5}
+const effort={shake:3,axe:1,pick:3,hoe:2,shovel:1.5,net:1,fish:2,water:.5,plant:.5,pickCrop:.5,build:1,refill:.5}
 function exert(s,action){
  if(s.fullness==null)return true
  if(exhausted(s))return false
@@ -1756,6 +1756,7 @@ function work(s,o,t=Date.now()){
       const minutes=Math.ceil((v.next-t)/60000)
       return label+' · ещё '+(minutes<60?minutes+' мин':Math.floor(minutes/60)+' ч'+(minutes%60?' '+minutes%60+' мин':''))
     }
+    if(!W.exert(s,'shake'))return W.hungry
     const left=remaining(v,t)-1
     if(left>0)v.left=left
     else{delete v.left;v.next=t+(capacity[v.id]?(v.born!=null?3:6)*3600000:dayMs)}
@@ -1779,7 +1780,7 @@ if(typeof module!=='undefined')module.exports=Town
 
 </script><script>
 'use strict'
-function IslandArt(A){
+function IslandArt(A,lighting,signs){
   const {group,c,box,oval,poly,flower,fruit,cottage}=A
   const ink='#613c34',cream='#fff0c8',wood='#c57c43',teal='#37867e',steel='#b1d5d9'
   const flags=['#ec6651','#519caa','#b17cbc','#f5ae39']
@@ -1789,7 +1790,7 @@ function IslandArt(A){
     oval(x,y-30,3,3,'#ffe184',ink)
     flower(x+10,y-20,1,cream)
   }
-  function hall(s,sky){
+  function hall(s,sky,closed){
     group(106,202,1,()=>{
       oval(0,0,66,13,'#6a413d42')
       flag(0,-110,s.flag)
@@ -1798,6 +1799,7 @@ function IslandArt(A){
       for(let x of [-39,39]){
         box(x-10,-41,20,25,9,steel,ink)
         box(x-9,-40,18,23,8,'rgba(255,226,129,'+sky.light+')')
+        lighting.source(106+x,173,59,sky.light)
         box(x-1,-40,2,23,1,cream);box(x-9,-31,18,2,1,cream)
         box(x-13,-17,26,6,2,wood,ink)
         for(let i of [-8,0,8])flower(x+i,-17,.92,i?'#ff8b79':'white')
@@ -1809,6 +1811,7 @@ function IslandArt(A){
         box(d*22-4,-48,8,46,2,'#fffbea',ink)
         box(d*22-7,-7,14,7,2,cream,ink)
       }
+      if(closed)signs.closed(0,-20)
       for(let i=0;i<3;i++)box(-22-i*3,-2+i*4,44+i*6,5,2,'#e7b386',ink)
       for(let j=0;j<3;j++){
         const w=62-j*6,y=-46-j*11
@@ -1825,7 +1828,7 @@ function IslandArt(A){
       flower(0,-55,1.1,'#ff9485')
     })
   }
-  function atelier(x,y,sky){
+  function atelier(x,y,sky,closed){
     group(x,y,1,()=>{
       const rose='#b64972'
       oval(0,0,50,9,'#69423a44')
@@ -1833,9 +1836,11 @@ function IslandArt(A){
       box(-43,-9,86,9,3,rose,ink)
       for(const a of [-26,26]){
         box(a-11,-41,22,28,5,sky.m>=540&&sky.m<1260?'#ffe9a7':'#86b4c3',ink)
+        lighting.source(x+a,y-27,44,sky.light*.88)
         poly([a,-37,a-9,-30,a-5,-26,a-7,-17,a+7,-17,a+5,-26,a+9,-30],a<0?teal:rose,ink,1)
       }
       box(-11,-37,22,36,7,'#885045',ink,2);oval(6,-16,2,2,'#ffda78')
+      if(closed)signs.closed(0,-18)
       poly([-47,-54,-35,-82,35,-82,47,-54],rose,ink,2)
       for(let j=-4;j<=4;j++){
         const a=j*10
@@ -1849,7 +1854,7 @@ function IslandArt(A){
       oval(0,-93,2,2,cream,ink)
     })
   }
-  function house(x,y,s){
+  function house(x,y,s,power=0){
     group(x,y,1,()=>{
       if(!s.level){
         oval(0,1,49,10,'#8a463833')
@@ -1857,6 +1862,7 @@ function IslandArt(A){
         poly([-45,0,-7,-66,28,0],'#ffe293',ink,2)
         poly([-27,0,-7,-46,13,0],'#754c3b',ink)
         poly([-7,-45,-14,-2,13,0],'#fff4bf',ink)
+        lighting.source(x-7,y-19,51,power*.68)
         flag(-7,-64,s.flag);return
       }
       const roof=A.roofs[s.roof]
@@ -1866,7 +1872,12 @@ function IslandArt(A){
         poly([-41,-41,0,-77,41,-41],roof,ink,2)
         poly([-41,-41,0,-77,41,-41],null,cream,4)
         box(-10,-31,20,32,5,'#805141',ink);oval(5,-13,2,2,cream)
-        for(let a of [-22,22]){box(a-7,-31,14,16,2,steel,ink);box(a-1,-31,2,16,1,cream)}
+        for(const a of [-22,22]){
+          box(a-7,-31,14,16,2,steel,ink)
+          box(a-6,-30,12,14,1,'rgba(255,223,119,'+power+')')
+          box(a-1,-31,2,16,1,cream)
+          lighting.source(x+a,y-23,48,power)
+        }
         oval(0,-53,7,7,cream,ink);flower(0,-53,1,roof)
         return
       }
@@ -1875,16 +1886,20 @@ function IslandArt(A){
           box(d*48-15,-87,30,82,5,'#ffe9bb',ink,2)
           poly([d*48-19,-84,d*48,-122,d*48+19,-84],roof,ink,2)
           box(d*48-6,-78,12,22,6,steel,ink)
+          lighting.source(x+d*48,y-67,43,power)
           oval(d*48,-123,3,3,'#ffce57',ink)
         }
       }
       if(s.level>=3)for(const d of [-1,1]){
         box(d*46-14,-46,28,44,4,cream,ink)
         box(d*46-9,-33,18,19,4,steel,ink)
+        lighting.source(x+d*49,y-24,38,power*.8)
         box(d*46-18,-53,36,13,5,roof,ink)
         if(s.level===3)flag(d*52,-53,s.flag)
       }
-      group(0,0,s.level===1?.83:s.level===4?1.13:1,()=>cottage(0,0,s.roof))
+      const scale=s.level===4?1.13:1
+      group(0,0,scale,()=>cottage(0,0,s.roof,power))
+      for(const d of [-1,1])lighting.source(x+d*29*scale,y-25*scale,54,power)
     })
   }
   function object(id,x,y,sky,t=0){
@@ -1925,6 +1940,7 @@ function IslandArt(A){
         return
       }
       if(id==='lamp'){
+        if(sky)lighting.source(x,y-48,76,sky.light)
         box(-3,-48,6,48,2,teal,ink);box(-7,-8,14,9,2,teal,ink)
         box(-9,-58,18,19,5,sky?.light>.3?'#ffe184':cream,ink)
         poly([-13,-56,0,-68,13,-56],teal,ink)
@@ -3153,17 +3169,51 @@ function Lighting(A){
     oval(x,y,r,r,light)
     c.restore()
   }
+  // The glass belongs to the facade. Only soft light is added after nightfall.
+  const sources=[],actors=[]
+  function source(x,y,r,power,mask){
+    if(power>0)sources.push({x,y,r,mask,power:power*c.globalAlpha})
+  }
+  function shade(x,y){actors.push({x,y})}
+  function bloom(){
+    c.save()
+    c.globalCompositeOperation='lighter'
+    for(const {x,y,r,mask,power} of sources){
+      let visible=1
+      for(const a of actors){
+        const distance=Math.hypot(x-a.x,(y-a.y+29)*.72)
+        visible=Math.min(visible,Math.max(0,(distance-13)/16))
+      }
+      const light=c.createRadialGradient(x,y,0,x,y,r)
+      light.addColorStop(0,'#ffde81')
+      light.addColorStop(.12,'#ffc251c7')
+      light.addColorStop(.24,'#ffac4066')
+      light.addColorStop(.52,'#ff973224')
+      light.addColorStop(1,'#ff952600')
+      if(mask){
+        c.save()
+        const area=new Path2D(mask)
+        area.rect(x-r,y-r,2*r,2*r)
+        c.clip(area,'evenodd')
+      }
+      c.globalAlpha=power*(.045+.53*visible)
+      oval(x,y,r,r,light)
+      if(mask)c.restore()
+    }
+    c.restore()
+    sources.length=actors.length=0
+  }
   function outside(sky,x,y,height,t){
     tint(sky,x,y,360,height)
+    bloom()
     if(!sky.light)return
     Island.lamps.forEach(([a,b],i)=>{
       const power=sky.lamps[i]
-      glow(a,b-36,71,power*.8)
       if(power){
         oval(a,b+1,28,8,'rgba(255,209,94,'+.19*power+')')
       }
     })
-    for(const [a,b] of [[219,850],[150,-192],[756,-380]])glow(a,b,78,sky.light)
+    for(const [a,b] of [[219,850],[150,-250]])glow(a,b,78,sky.light)
     for(let i=0;i<580;i++){
       const a=i*157%1600-570,b=i*331%1270-420
       if(a<x||a>x+360||b<y||b>y+height)continue
@@ -3180,7 +3230,7 @@ function Lighting(A){
     Island.houses.forEach(([x,y],i)=>glow(x,y-20,84,sky.windows[i]))
     glow(756,-260,92,sky.light)
   }
-  return {glow,outside,tint,glow,chart}
+  return {glow,outside,tint,source,shade,chart}
 }
 
 function skyRibbon(el,sky){
@@ -3312,8 +3362,7 @@ function Visits(A,signs,lighting){
 
 </script><script>
 'use strict'
-function Landscape(A,state){
-  const signs=IslandSigns(A),lighting=Lighting(A)
+function Landscape(A,state,lighting,signs){
   const {shore,river,bridges,roads,grove,houses}=Island
   const {c,group,oval,box,poly,label,flower,tree,cottage}=A
   const ink='#734535',cream='#fff0c8'
@@ -3431,26 +3480,43 @@ function Landscape(A,state){
       if(ripe)for(let a of [-6,5].slice(0,ripe))oval(a,-55,6,7,'#ac603b',ink)
     })
   }
-  function mill(t){
+  function mill(t,sky,now){
     group(-330,160,1,()=>{
       oval(0,0,55,12,'#74502c42')
       poly([-47,0,-31,-101,31,-101,47,0],cream,ink,3)
       poly([-47,-92,0,-143,47,-92],'#bf553e',ink,3)
       box(-12,-34,24,34,[12,12,0,0],'#a6603c',ink)
-      for(let x of [-27,27])box(x-7,-39,14,18,4,'#82cbd0',ink)
+      const blades=new Path2D()
+      for(const x of [-27,27]){
+        box(x-7,-39,14,18,4,'#82cbd0',ink)
+        box(x-6,-38,12,16,3,'rgba(255,217,126,'+sky.light+')')
+        box(x-6,-32,12,2,1,cream)
+        lighting.source(x-330,130,43,sky.light,blades)
+      }
+      const open=Life.shift('mill',now).open
+      if(!open)signs.closed(0,-17)
+      if(state.job)signs.plaque(0,open?-5:18,state.job.end<=now?'Готово':'Помол',2)
       group(0,-89,1,()=>{
         c.rotate(t*.32)
         for(let i=0;i<4;i++){
           c.rotate(Math.PI/2)
           box(-2,-83,5,84,1,'#965438',ink)
-          poly([3,-81,23,-81,11,-22,3,-22],cream,ink)
+          const sail=[3,-81,23,-81,11,-22,3,-22]
+          poly(sail,cream,ink)
+          if(sky.light){
+            const blade=new Path2D()
+            blade.moveTo(-2,-83);blade.lineTo(3,-83)
+            for(let j=0;j<sail.length;j+=2)blade.lineTo(sail[j],sail[j+1])
+            blade.lineTo(3,0);blade.lineTo(-2,0);blade.closePath()
+            blades.addPath(blade,new DOMMatrix().translate(-330,71).rotate(t*.32*180/Math.PI+90*(i+1)))
+          }
           for(let j=0;j<4;j++)poly([3,-76+j*14,22-j*3,-76+j*14],null,'#c18250')
         }
         oval(0,0,9,9,'#ed9452',ink)
       })
     })
   }
-  function beacon(t,power){
+  function beacon(t,power,now){
     group(756,-260,1,()=>{
       oval(0,0,48,11,'#59463556')
       poly([-38,0,-21,-113,21,-113,38,0],cream,ink,3)
@@ -3459,6 +3525,8 @@ function Landscape(A,state){
         poly([-w,y,-w+4,y-25,w-4,y-25,w,y],'#dc624c')
       }
       box(-10,-29,20,29,[10,10,0,0],'#4c6874',ink)
+      if(!Life.shift('beacon',now).open)signs.closed(0,-16)
+      lighting.source(756,-387,93,power)
       box(-20,-146,40,38,4,'#ffdb68',ink)
       box(-30,-113,60,8,3,'#446774',ink)
       poly([-29,-145,0,-169,29,-145],'#e86951',ink)
@@ -3502,6 +3570,7 @@ function Landscape(A,state){
       box(x-6,y-8,12,8,2,'#49685c',ink)
       box(x-8,y-62,16,19,4,'#b7bda9',ink)
       box(x-7,y-60,14,16,3,'rgba(255,242,161,'+sky.lamps[i]+')')
+      lighting.source(x,y-52,78,sky.lamps[i])
       poly([x-11,y-60,x,y-70,x+11,y-60],'#427468',ink)
     })
     for(const [x,y,i,dir] of Island.posts){
@@ -3537,16 +3606,14 @@ function Landscape(A,state){
     }
     for(const [i,[x,y,r]] of houses.entries())add(x,y,()=>{
       cottage(x,y,r,sky.windows[i])
-      for(const dx of [-29,29])lighting.glow(x+dx,y-25,46,sky.windows[i]*.76)
+      for(const dx of [-29,29])lighting.source(x+dx,y-25,57,sky.windows[i])
       signs.mailbox(x+79,y+6,i)
     })
     add(-330,160,()=>{
-      mill(t)
-      if(!Life.shift('mill',now).open)signs.closed(-330,143)
+      mill(t,sky,now)
     })
     add(756,-260,()=>{
-      beacon(t,sky.light)
-      if(!Life.shift('beacon',now).open)signs.closed(756,-276)
+      beacon(t,sky.light,now)
     })
     add(150,-188,()=>fountain(t))
     for(const [x,y] of Island.benches){
@@ -3865,7 +3932,8 @@ const A=Painter(canvas),{c,box,oval,poly,label,actor,flower,tree,cottage,stand,f
 c.scale(3,3)
 let extra=0,room=false,player={x:175,y:324},target=null,spots=[],last=0
 if(state.home)player={x:state.home.x,y:state.home.y+20}
-const land=Landscape(A,state),art=IslandArt(A),signs=IslandSigns(A)
+const lighting=Lighting(A)
+const signs=IslandSigns(A),land=Landscape(A,state,lighting,signs),art=IslandArt(A,lighting,signs)
 let camera={x:player.x-180,y:player.y-324},path=[],layers=[],waypoint=null
 let dir=[0,1],focus=null,building=null
 
@@ -3892,7 +3960,7 @@ function workTarget(){
   return best
 }
 const plots=state.beds,{well}=World
-const lighting=Lighting(A),visits=Visits(A,signs,lighting)
+const visits=Visits(A,signs,lighting)
 const workplaces=Workplaces(A,signs,lighting,state)
 let effect=null,line=null,host=-1,people=[],sky
 function doorstep(){
@@ -4038,7 +4106,6 @@ if(Math.abs(view.x+180-fx)<320&&Math.abs(view.y+320-fy)<485+extra){
 }
 hit(-330,108,110,153,'mill',0,-330,206)
 hit(756,-319,90,160,'beacon',0,756,-218)
-if(state.job)add(-330,165,()=>signs.plaque(-330,Life.shift('mill',now).open?155:178,state.job.end<=now?'Готово':'Помол',2))
 if(state.projects.market){
   add(87,-222,()=>{
     A.group(87,-222,1,()=>{
@@ -4068,8 +4135,7 @@ for(const v of state.objects)item(v.x,v.y,v.id,v.id==='table'?'table':v.id==='we
 if(!background&&state.home){
   const {x,y}=state.home
   add(x,y,()=>{
-    art.house(x,y,state)
-    lighting.glow(x,y-28,68,sky.light)
+    art.house(x,y,state,sky.light)
   })
   hit(x,y-40,105,95,'home',0,x,y+20)
 }
@@ -4082,15 +4148,12 @@ hit(well[0],well[1]-31,55,72,'well',0,well[0]-27,well[1]+10)
 for(const [x,y,index] of Island.posts)hit(x,y-30,91,47,'post',index)
 if(state.projects.atelier){
   add(0,202,()=>{
-    art.atelier(0,202,sky)
-    if(!Life.shift('atelier',now).open)signs.closed(0,184)
+    art.atelier(0,202,sky,!Life.shift('atelier',now).open)
   })
   hit(0,159,92,95,'atelier',0,0,218)
 }
 add(106,202,()=>{
-  art.hall(state,sky)
-  for(const x of [67,145])lighting.glow(x,173,46,sky.light*.76)
-  if(!Life.shift('hall',now).open)signs.closed(106,182)
+  art.hall(state,sky,!Life.shift('hall',now).open)
 })
 hit(106,159,110,120,'hall',0,108,222)
 const vendor=Life.duty('shop',now)
@@ -4100,6 +4163,7 @@ for(const key of ['atelier','mill','beacon','shop']){
   const v=key==='shop'?vendor:Life.duty(key,now)
   if(v.phase!=='walk'||(key==='shop'&&inStand))continue
   add(v.x,v.y,()=>{
+    lighting.shade(v.x,v.y)
     c.globalAlpha*=v.alpha
     actor(v.x,v.y,0,Life.jobs[key].look,t,.95,true,false,v.dir)
   },0)
@@ -4159,7 +4223,7 @@ hit(x,y,40,40,'plot',i,x,y)
 for(const r of people){
   if(r.home)continue
   const {x,y,i}=r
-  add(x,y,()=>drawResident(r,x,y,t))
+  add(x,y,()=>{lighting.shade(x,y);drawResident(r,x,y,t)})
   if(background)continue
   const side=player.x<x?-1:1
   const [tx,ty]=[[x+side*35,y+8],[x-side*35,y+8],[x,y+34],[x,y-33]].find(p=>Island.walkable(...p))||[x,y]
@@ -4274,11 +4338,8 @@ function move(dt,run,axis){
 function exterior(t,now,view,background=false){
   c.save();c.translate(-view.x,-view.y)
   island(t,now,view,background)
+  if(!background)lighting.shade(player.x,player.y)
   lighting.outside(sky,view.x,view.y-extra,640+extra*2,t)
-  if(sky.light){
-    if(state.projects.trail)for(const [x,y] of Town.trail)lighting.glow(x,y-41,81,sky.light)
-    for(const o of state.objects)if(o.id==='lamp')lighting.glow(o.x,o.y-40,75,sky.light)
-  }
   if(!background&&line)drawLine(t)
   c.restore()
 }
