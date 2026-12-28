@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" data-release="1.0.8b8beb93"><head>
+<html lang="ru" data-release="1.0.95ef34f2"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#214b49">
@@ -2563,8 +2563,7 @@ function wallet(){
       meter(s.coins/cost.coins)
     }
     if(s.care)row('Уход за '+s.care.days+' сут. · −'+s.care.amount+' мон.',new Date(s.care.date).toLocaleDateString('ru')+' · всего за уход '+s.care.total+' мон.')
-    row('Уход · '+Life.careRate(s)+' мон. в сутки',Town.houses[s.level]+' · администрация кормит героя за каждые полные сутки отсутствия. Баланс может стать отрицательным.')
-    if(s.level<4)note('После переезда · '+Life.careRate({level:s.level+1})+' мон. в сутки.')
+    row('Плата за уход · −'+Life.careRate(s)+' мон.',Town.houses[s.level]+' · администрация списывает эту сумму за каждые полные 24 часа отсутствия. Если монет не хватит, появится долг.')
   },'book')
 }
 function meal(){
@@ -4467,6 +4466,10 @@ globalThis.RosyEdition={
     ...base,
     key:'rosy-cove-test',
     label:'Бухта шиповника · Тест',
+    patches:[
+      ...base.patches,
+      {id:'test-funds-100k-v1',apply(state){state.coins+=100_000}}
+    ],
     start(state){
       const defaultName=state.name
       base.start?.(state)
