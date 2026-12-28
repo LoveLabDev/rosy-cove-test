@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" data-release="1.0.99033a92"><head>
+<html lang="ru" data-release="1.0.7ddf8814"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#214b49">
@@ -1239,11 +1239,17 @@ const Island=(()=>{
   const fences=[[-60,326,5],[21,486,7],[254,335,5],[580,143,4],[741,143,4],[792,250,2],[489,411,4],[-478,188,5],[-285,188,5],[-369,600,4]]
   const lamps=[[34,-108],[264,-108],[315,214],[33,214],[550,215],[736,273],[638,478],[-223,220],[264,603],[190,788],[492,-180],[547,605]]
   const benches=[[45,-158],[255,-158],[758,371],[-409,-103],[318,610]]
+  const stall=[258,180,43,26]
+  function atCounter(p){
+    const [x,y,w,h]=stall
+    if(!p||p.y<y+h-6)return false
+    return Math.hypot(Math.max(0,Math.abs(p.x-x)-w),p.y-y-h)<=23
+  }
   const blocks=[[9,410,21,16],...posts.map(([x,y])=>[x,y,7,6]),...fences.map(([x,y,n])=>[x+n*9.5,y,9.5*n+6,10]),
     ...lamps.map(([x,y])=>[x,y,8,7]),...benches.map(([x,y])=>[x,y-6,32,12]),
     [-1250,-916,104,39],[-1353,-904,17,26],[-1147,-904,17,26],[267,385,21,10],[89,292,22,10],
     [795,692,12,10],[624,677,12,10],
-    [106,173,54,34],[258,180,43,26],[-330,133,53,51],[755,-284,44,42],
+    [106,173,54,34],stall,[-330,133,53,51],[755,-284,44,42],
     [150,-197,54,36],...houses.map(([x,y])=>[x,y-30,54,36])]
   const roads=[
     [-330,-55,-552,-151,-820,-330,-960,-550,-1250,-770],
@@ -1402,7 +1408,7 @@ const Island=(()=>{
   function district(x,y){
     return places.reduce((p,a)=>Math.hypot(x-a[1],y-a[2])<Math.hypot(x-p[1],y-p[2])?a:p)[0]
   }
-  return {sync,get revision(){return revision},terrain,blocks,orchards,roadDistance,falls,castPoint,posts,lamps,benches,fences,places,shore,river,bridges,houses,roads,grove,inside,water,walkable,route,district}
+  return {atCounter,sync,get revision(){return revision},terrain,blocks,orchards,roadDistance,falls,castPoint,posts,lamps,benches,fences,places,shore,river,bridges,houses,roads,grove,inside,water,walkable,route,district}
 })()
 if(typeof module!=='undefined')module.exports=Island
 
@@ -2190,6 +2196,10 @@ const Life=(()=>{
   const clock=h=>String(h).padStart(2,'0')+':00'
   // Evaluate the shift from wall time, including after offline play or a suspended tab.
   const island=typeof module==='undefined'?Island:require('./island.js')
+  function nearShop(p){
+    const [x,y]=jobs.shop.door
+    return !!p&&(island.atCounter(p)||Math.hypot(p.x-x,p.y-y)<34)
+  }
   const commute={atelier:5,mill:14,beacon:30,shop:7}
   const paths={}
   function streetPath(key){
@@ -2373,7 +2383,7 @@ const Life=(()=>{
     if(i===26)uses.push('Киоск Лины')
     return uses.concat('Подарок',(s?W.sale(s,i):W.prices[i])+' мон.').join(' · ')
   }
-  return {satiety,careRate,nutrition,help,staffRequest,staff,remember,previous,jobs,duty,shift,food,dishes,butterflies,init,settle,tick,eat,cook,useOf}
+  return {satiety,careRate,nutrition,help,staffRequest,staff,remember,previous,jobs,nearShop,duty,shift,food,dishes,butterflies,init,settle,tick,eat,cook,useOf}
 })()
 if(typeof module!=='undefined')module.exports=Life
 
@@ -2608,8 +2618,7 @@ function chooseGift(f){
 function staffAvailable(key){
   if(!Life.shift(key).open)return false
   if(key!=='shop')return scene.building===key
-  const p=scene.position(),[x,y]=Life.jobs.shop.door
-  return p&&Math.hypot(p.x-x,p.y-y)<=40
+  return Life.nearShop(scene.position())
 }
 function speak(key,line){
   if(!staffAvailable(key))return
@@ -3975,6 +3984,7 @@ function canVisit(key){
 }
 function nearby(){
   if(target)return {key:'walking'}
+  if(!room&&Island.atCounter(player))return {key:'shop'}
   if(World.exhausted(state))return nearestSpot(true)||{key:'hungry'}
   if(!room&&placing())return {key:'build'}
   const work=workTarget()
@@ -4409,7 +4419,7 @@ function tap(x,y){
   if(!room){x+=camera.x;y+=camera.y}
   const a=spots.filter(p=>Math.abs(p.x-x)<=p.w/2&&Math.abs(p.y-y)<=p.h/2)
     .sort((a,b)=>Math.hypot(x-a.x,y-a.y)-Math.hypot(x-b.x,y-b.y))[0]
-  if(!room&&placing()&&!target&&Math.hypot(x-player.x,y-player.y)<(state.hand.id==='home'?106:62)){
+  if(a?.key!=='shop'&&!room&&placing()&&!target&&Math.hypot(x-player.x,y-player.y)<(state.hand.id==='home'?106:62)){
     face(x-player.x,y-player.y);return
   }
   if(!room&&state.hand?.id==='shovel'&&a?.key==='plot'){
@@ -4420,6 +4430,9 @@ function tap(x,y){
   if(state.hand?.id==='hammer'&&a?.key==='table'&&a.x!==89){
     const v=state.objects.find(o=>o.x===a.tx&&o.y===a.ty-21)
     if(v)return travel({...a,key:'focus',id:{v}})
+  }
+  if(a?.key==='shop'&&Life.nearShop(player)){
+    cancel();target={...a,goalX:player.x,goalY:player.y};return
   }
   if(a?.key==='post')go(Island.places[a.id])
   else if(a)travel(a)
