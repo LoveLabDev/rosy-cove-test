@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" data-release="1.0.689e5cbb"><head>
+<html lang="ru" data-release="1.0.8b8beb93"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#214b49">
@@ -59,14 +59,14 @@ nav svg{filter:drop-shadow(0 .45cqw #6f382c55)}
 #book.ready:after{content:'!';position:absolute;right:-1cqw;top:-1cqw;background:#e86444;color:white;border:2px solid #fff3cc;width:5cqw;line-height:5cqw;font-size:4cqw;border-radius:50%}
 #toast{position:absolute;bottom:23%;max-width:92%;width:max-content;left:50%;transform:translateX(-50%);border-radius:9cqw;background:#4f352def;border:.45cqw solid #ffe4a9;color:#fff4cf;font-size:3.6cqw;pointer-events:none;z-index:3;text-align:center;padding:2cqw 4cqw;box-shadow:0 .7cqw #54362e40}
 #toast:empty{display:none}
-section{background:#1b222e70;display:grid;place-items:center;z-index:2;backdrop-filter:blur(2px)}
+section{background:#1b222e70;display:flex;align-items:center;justify-content:center;padding:max(7cqw,env(safe-area-inset-top)) 0 max(3cqw,env(safe-area-inset-bottom));z-index:2;backdrop-filter:blur(2px)}
 [hidden]{display:none}
-article{width:92%;max-height:88%;position:relative;background:linear-gradient(120deg,#fff9df,#ffe9ba);border:.8cqw solid #75432e;border-radius:8cqw;box-shadow:inset 0 0 0 1cqw #fffdeb,inset 0 0 0 1.65cqw #f6d083,0 1.55cqw #c8814b,0 2.2cqw #63372e,0 4cqw 7cqw #3e212950;display:flex;flex-direction:column;font-size:4cqw;animation:open .24s cubic-bezier(.15,.83,.4,1.22)}
+article{width:92%;min-height:0;max-height:94%;position:relative;background:linear-gradient(120deg,#fff9df,#ffe9ba);border:.8cqw solid #75432e;border-radius:8cqw;box-shadow:inset 0 0 0 1cqw #fffdeb,inset 0 0 0 1.65cqw #f6d083,0 1.55cqw #c8814b,0 2.2cqw #63372e,0 4cqw 7cqw #3e212950;display:flex;flex-direction:column;font-size:4cqw;animation:open .24s cubic-bezier(.15,.83,.4,1.22)}
 @keyframes open{from{transform:translateY(4cqw) scale(.93);opacity:0}}
-h2{display:flex;align-items:center;justify-content:center;gap:1.4cqw;align-self:center;text-align:center;position:relative;min-width:46%;max-width:76%;border-radius:4cqw;background:linear-gradient(#419e88,#267568);border:var(--edge);box-shadow:inset 0 .7cqw #83ca9f,0 .8cqw #72422d;padding:2.3cqw 4cqw;color:#fff8dc;font-size:5cqw;line-height:1.08;margin:-5.2cqw 0 0;text-shadow:0 .45cqw #254f45;transform:rotate(-1.5deg)}
+h2{flex:none;display:flex;align-items:center;justify-content:center;gap:1.4cqw;align-self:center;text-align:center;position:relative;min-width:46%;max-width:76%;border-radius:4cqw;background:linear-gradient(#419e88,#267568);border:var(--edge);box-shadow:inset 0 .7cqw #83ca9f,0 .8cqw #72422d;padding:2.3cqw 4cqw;color:#fff8dc;font-size:5cqw;line-height:1.08;margin:-5.2cqw 0 0;text-shadow:0 .45cqw #254f45;transform:rotate(-1.5deg)}
 h2 svg{width:9cqw;flex:none;margin:-2cqw 0 -2cqw -2.5cqw;rotate:-9deg}
 #close{position:absolute;right:-1cqw;top:-3cqw;border:var(--edge);width:11cqw;height:11cqw;background:linear-gradient(#fe9674,#dc5844);border-radius:50%;color:#fff7d9;box-shadow:inset 0 .7cqw #ffbf91,0 .8cqw #83452f;font:700 8cqw/1 Rubik}
-#body{padding:4cqw 5cqw 5.5cqw;overflow:auto;scrollbar-width:none;overscroll-behavior:contain;border-radius:6cqw}
+#body{padding:4cqw 5cqw 5.5cqw;min-height:0;overflow-x:hidden;overflow-y:auto;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#d8aa71 transparent;overscroll-behavior-y:none;border-radius:6cqw}
 p{margin:2.7cqw 0;line-height:1.4;font-weight:400;font-size:3.85cqw}
 .row{display:flex;gap:2cqw;align-items:center;justify-content:space-between;margin:2.8cqw 0}
 .row>span{flex:1}
@@ -141,10 +141,9 @@ main.fishing :is(nav,header,#atlas,#held,#toast){display:none}
 #body .routine .thumb{width:10cqw;height:10cqw}
 #quick canvas{width:100%;display:block}
 #quick:disabled{filter:saturate(.6)}
-#satiety{top:15.5cqw;left:4cqw;border-radius:6cqw;display:flex;align-items:center;gap:1.6cqw;padding:1cqw 2cqw;background:#614032;color:#fff4d9;font-size:3cqw;border:.5cqw solid #fff2ca}
-#satiety i{height:2.1cqw;width:15cqw;background:#402720;border-radius:3cqw;overflow:hidden}
-#satiety em{display:block;height:100%;background:#a5dc70;border-radius:inherit}
-#satiety.hungry em{background:#ff9355}
+#satiety{top:15.5cqw;left:3cqw;width:32cqw;height:9.6cqw;background:none;box-shadow:none;padding:0;border:0}
+#satiety canvas{width:100%;height:auto}
+#satiety.hungry{filter:drop-shadow(0 0 1cqw #ff8c51)}
 #money.debt{color:#af3829}
 #body .cover{background:#367f73;color:ivory;padding:2.7cqw;border-radius:4cqw}
 #body .cover small{color:#ffebba}
@@ -160,6 +159,23 @@ main.fishing :is(nav,header,#atlas,#held,#toast){display:none}
 #quick:not(:disabled)::before{content:"";position:absolute;right:0;bottom:.5cqw;width:3.7cqw;height:2.7cqw;background:white;clip-path:polygon(0 35%,37% 0,37% 24%,100% 24%,100% 100%,80% 100%,80% 50%,37% 50%,37% 75%);z-index:1}
 #body .tabs:has(button:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr));gap:1cqw}
 #body .tabs:has(button:nth-child(4)) button{font-size:3.25cqw;padding:1cqw .4cqw}
+#body .looks,#body .swatches{display:grid;gap:1.55cqw;margin:1.6cqw .6cqw 2.4cqw;grid-template-columns:repeat(5,minmax(0,1fr))}
+#body .swatches{grid-template-columns:repeat(8,minmax(0,1fr))}
+#body .looks button,#body .swatches button{padding:0;min-height:0;border:.55cqw solid #fff9db;box-shadow:0 .6cqw #ad7549;background:#f6d69d;color:var(--ink);border-radius:3cqw;overflow:hidden;text-shadow:none}
+#body .swatches button{aspect-ratio:1;border-radius:50%}
+#body .looks button.selected,#body .swatches button.selected{outline-color:#247964;background:#bde4ce}
+#body .looks canvas{width:100%}
+#body .rack{grid-template-columns:repeat(3,minmax(0,1fr))}
+#body .rack small{background:#ffefb5;padding:1cqw;font-weight:bold}
+#body .bond{background:#ffe5bd;padding:1.6cqw 2cqw;border-radius:2cqw;font-size:3.6cqw}
+.album small{line-height:1.3;margin-top:1cqw}
+.album .fieldNote{background:#ffedbb;border-radius:2cqw;padding:1.2cqw;color:#704631;font-size:3.2cqw}
+
+#body .shelves{position:sticky;top:-4cqw;z-index:1;background:#fff2cf;padding:2cqw 0;margin:-2cqw 0 2cqw}
+#body .shelves button{font-size:3.1cqw}
+#body .tier{margin:3cqw 0 2cqw;padding:1.6cqw 2cqw;border-radius:2cqw;background:#f6dfa7;color:#764729;font-size:3.5cqw}
+#body .goods small{font-size:3.25cqw}
+#body .goods button{font-size:3.45cqw;padding-inline:2cqw}
 </style>
 <script type="text/plain" id="Rubik-license">Rubik — Copyright (c) 2015 by Hubert & Fischer. All rights reserved. Hebrew characters (c) 2016 by Meir Sadan.
 # SIL Open Font
@@ -277,25 +293,386 @@ function protectGameGestures(doc){
 </script>
 <script>
 'use strict'
+const Nature=(()=>{
+  // Stable catalogue order. The original three fish and butterfly records keep their indices.
+  const places={lake:'Лесное озеро',falls:'Водопад',river:'Река',pier:'Причал',sea:'Морской берег',
+    square:'Ратуша',garden:'Сад',meadow:'Поляна',beach:'Пляж',forest:'Сосновый бор',pond:'У озера'}
+  const rarity=['Обычный','Необычный','Редкий','Легендарный']
+  const fish=[
+    ['Карась','lake river',0,24,0,7,'#77acca'],
+    ['Камбала','sea pier',0,24,0,10,'#ed9357'],
+    ['Лунная рыба','pier sea',21,5,2,46,'#b783dd'],
+    ['Линь','lake',6,18,1,16,'#7eb46b'],
+    ['Золотой карп','lake',5,9,3,95,'#ffb729'],
+    ['Сом','river lake',19,6,1,19,'#64798c'],
+    ['Полосатый окунь','river',7,19,0,9,'#b5bd4a'],
+    ['Щука','river',16,22,2,38,'#488567'],
+    ['Ручьевая форель','falls',0,24,0,11,'#76b8b2'],
+    ['Хариус','falls',5,14,1,18,'#8a90dc'],
+    ['Алый таймень','falls',18,24,3,98,'#df5f57'],
+    ['Сельдь','pier sea',4,17,0,8,'#75cbeb'],
+    ['Иглобрюх','sea',12,20,1,20,'#edbb57'],
+    ['Морской конёк','sea',6,12,2,40,'#ed91af'],
+    ['Тунец','pier',12,21,1,22,'#476ec1'],
+    ['Звёздный скат','pier',3,7,3,110,'#624989'],
+    ['Краснопёрка','lake',14,21,0,9,'#d96943'],
+    ['Речной угорь','river',22,5,2,42,'#485a75'],
+    ['Радужный лосось','falls',10,18,2,40,'#fa8da2'],
+    ['Крылатка','sea',18,23,3,100,'#d05241']
+  ]
+  const bugs=[
+    ['Лимонница','square meadow',6,19,0,9,'#ffb142','#fff693'],
+    ['Голубянка','pond beach',6,21,0,9,'#446db5','#99ddff'],
+    ['Павлиний глаз','garden meadow',10,18,2,38,'#b0423c','#ff8356'],
+    ['Капустница','garden square',5,19,0,7,'#a8b7b2','#fffcee'],
+    ['Махаон','garden',9,16,1,19,'#353554','#ffd359'],
+    ['Адмирал','forest meadow',12,20,1,18,'#222d42','#f46542'],
+    ['Перламутровка','beach',16,21,2,36,'#de7f5a','#ffe2ad'],
+    ['Зелёная хвостатка','forest pond',5,17,1,16,'#197575','#85eaa3'],
+    ['Лунная моль','forest',21,4,3,90,'#468692','#bcf4d0'],
+    ['Сиреневый бражник','garden pond',19,6,1,22,'#763c85','#e0a7e4'],
+    ['Ночная совка','square forest meadow beach pond garden',18,7,0,10,'#755874','#ce9d83'],
+    ['Розовая заря','meadow',4,8,3,95,'#db508b','#ffd2cf'],
+    ['Лесная белянка','forest',6,21,0,8,'#92ac5d','#fff8cc'],
+    ['Медведица','garden',17,23,2,36,'#302d46','#fb9871'],
+    ['Поликсена','square',8,14,2,35,'#b03a4f','#f4e38b'],
+    ['Морфо','pond',13,17,3,92,'#234377','#2bbde4'],
+    ['Крапивница','garden meadow',7,15,0,10,'#824329','#f3a156'],
+    ['Парусник','beach',9,14,3,102,'#254055','#7eeddb'],
+    ['Репейница','square garden',13,20,1,16,'#a96260','#f9b992'],
+    ['Стеклянница','pond forest',4,10,2,39,'#619887','#d2f6ff']
+  ]
+  const entries=[...fish,...bugs].map(([name,zones,start,end,rank,price,color,accent],key)=>{
+    const insect=key>=fish.length,index=insect?key-fish.length:key
+    const item=insect?31+fish.length-3+index:index<3?4+index:31+index-3
+    return {name,zones:zones.split(' '),start,end,rank,price,color,accent,key,insect,index,item}
+  })
+  const byItem=Object.fromEntries(entries.map(e=>[e.item,e]))
+  const fishes=entries.filter(e=>!e.insect),insects=entries.filter(e=>e.insect)
+  const sites=[[144,307,'square'],[-219,540,'garden'],[-715,-305,'meadow'],[-806,-444,'meadow'],[-981,-520,'meadow'],[690,590,'beach'],[-190,-97,'pond'],
+    [-327,534,'garden'],[-364,649,'garden'],[-442,-247,'pond'],[-618,-984,'forest'],[-785,-742,'forest'],[-870,-790,'forest'],[803,607,'beach'],[-289,660,'garden'],[-738,-835,'forest'],[-314,-126,'pond'],[754,606,'beach'],[45,292,'square'],[-1012,-374,'meadow'],[67,262,'square']]
+  const active=(e,h)=>e.start<e.end?h>=e.start&&h<e.end:h>=e.start||h<e.end
+  function draw(pool,zone,time,roll){
+    const hour=new Date(time).getHours(),weights=[60,24,7,2]
+    const list=pool.filter(e=>e.zones.includes(zone)&&active(e,hour))
+    let point=roll*list.reduce((sum,e)=>sum+weights[e.rank],0)
+    return list.find(e=>(point-=weights[e.rank])<0)||list.at(-1)
+  }
+  function insectAt(s,i,time){
+    if(!s.bugs[i]||s.bugs[i].next>time||!sites[i])return
+    const seed=Math.floor(time/300000)*31+i*7919+(s.started||0)%997
+    const mix=Math.sin(seed)*43758.5453
+    return draw(insects,sites[i][2],time,mix-Math.floor(mix))
+  }
+  function count(s,e){return (e.insect?s.album:s.caught)[e.index]||0}
+  const awards=[[5,60],[12,180],[20,450],[30,850],[entries.length,1500]]
+  function localDay(time){
+    const d=new Date(time)
+    return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000
+  }
+  function clue(s,time,random=Math.random){
+    const day=localDay(time)
+    if(s.lastClue?.day===day)return null
+    const seen=entries.filter(e=>s.hints.includes(e.key))
+    const fresh=entries.filter(e=>!s.hints.includes(e.key))
+    const chance=Math.min(100,Math.max(0,day-(s.clueStart??day)-1)*2)
+    if(!fresh.length)return null
+    const repeat=seen.length>0&&chance>0&&random()*100<chance
+    const pool=repeat?seen:fresh
+    const e=pool[Math.floor(random()*pool.length)]
+    if(!repeat)s.hints.push(e.key)
+    if(repeat||s.clueStart==null)s.clueStart=day
+    s.lastClue={day,key:e.key,repeat}
+    return e
+  }
+  function claim(s){
+    const n=entries.filter(e=>count(s,e)).length
+    const prize=awards[s.prizes]
+    if(!prize||n<prize[0])return 0
+    s.prizes++;s.coins+=prize[1];return prize[1]
+  }
+  function detail(e){
+    const clock=h=>String(h).padStart(2,'0')+':00'
+    return e.zones.map(z=>places[z]).join(' / ')+' · '+(e.end-e.start===24?'Весь день':clock(e.start)+'–'+clock(e.end))
+  }
+  return {rarity,clue,entries,byItem,fishes,insects,sites,active,draw,insectAt,count,awards,claim,detail}
+})()
+if(typeof module!=='undefined')module.exports=Nature
+
+</script><script>
+'use strict'
+const Fashion=(()=>{
+  const haircuts=[['Каре','Косички','Пучки','Волны','Хвост'],['Чёлка','Ёжик','Пробор','Кудри','Хохолок']]
+  const shirts=['Коралл','Волна','Мёд','Сирень','Мох','Моряк','Садовник','Клубника','Лисёнок','Звездочёт','Вишня','Лунный шёлк','Листопад','Лагуна','Пион','Атлас','Янтарь','Капитан','Мята']
+  const hats=['Берет','Панама','Ромашка','Без шляпы','Кепка','Ушки','Шляпа мага','Корона','Лягушонок','Бант']
+  const prices={2:[0,0,0,0,0,90,160,230,340,600,800],3:[0,0,0,0,65,125,240,900,320,180]}
+  function init(s){
+    // look = hair colour, skin, outfit, hat, character, haircut
+    s.look[4]??=0;s.look[5]??=0
+    s.wardrobe??={2:[0,1,2,3,4],3:[0,1,2,3]}
+  }
+  function cost(s,slot,id){return Math.ceil(prices[slot]?.[id]*(s.staff?.atelier?.story?.length===10?.75:1))}
+  function buy(s,slot,id){
+    const price=cost(s,slot,id)
+    if(!s.projects.atelier||!price||s.wardrobe[slot].includes(id)||s.coins<price)return false
+    s.coins-=price;s.wardrobe[slot].push(id);return true
+  }
+  return {cost,haircuts,shirts,hats,prices,init,buy}
+})()
+if(typeof module!=='undefined')module.exports=Fashion
+
+</script><script>
+'use strict'
+const Stories=(()=>{
+  // Each person's step is fixed by their ID, independent of display order.
+  const tales={
+    0:[100,'Сад в кружке','Вдвое меньше сытости на посадку и полив',[
+      'У меня треснула любимая чашка. Как думаешь, что в ней посадить?|Мяту|Ромашку',
+      'Нашла семечко под блюдцем. Давай устроим ему дом.|Насыпать землю|Выложить дно камешками',
+      'Вся земля в следах крошечных лапок!|Посмотреть за окном|Поставить рядом блюдце',
+      'Первый росток! Смотри, как он тянется к свету.|Повернуть чашку|Позвать Коржика',
+      'Дождь стучит в крышу. Вынесем чашку на крыльцо?|Только на минутку|Соберём капли в ложку',
+      'На листе поселилась улитка. Как назовём соседку?|Крошка|Булочка',
+      'У ростка появился бутон, а я завтра весь день на площади.|Зайду полить|Поставим фитилёк',
+      'Чашка совсем мала. Надо искать новое место.|Возле калитки|Под яблоней',
+      'Вчера я впервые угостила соседей чаем из своего сада.|Попросить чашечку|Принести печенье',
+      'Теперь сад у нас на всё крыльцо! Покажу, как поливать его без усталости.|Взять лейку|Разложить семена']],
+    1:[110,'Запах из печи','Готовая еда восстанавливает на 25% больше сытости',[
+      'От бабушки осталась тетрадка. На первой странице пятно вместо рецепта.|Поднести к окну|Узнать запах',
+      'Под пятном рисунок яблока. Кислого или сладкого?|Кислого|Сладкого',
+      'Мука пыхнула прямо в нос. Я теперь белый медведь!|Рассмеяться|Подать полотенце',
+      'Тесто лезет через край. Кажется, оно торопится на прогулку.|Взять миску побольше|Слепить булочки',
+      'Нужен узор для пирога. Давай придумаем свой.|Листочки|Волны',
+      'В печи что-то свистит. Это сок вытекает из пирога!|Подставить противень|Убавить огонь',
+      'Первый блин комом. Но корочка хрустит как надо.|Отломить кусочек|Заварить чай',
+      'Нашёл недостающую страницу. Бабушка оставила там место для меня.|Дописать рецепт|Нарисовать пирог',
+      'Завтра угощаю всю деревню. Осталось придумать название.|Медвежий завтрак|Яблочная бухта',
+      'Запах точь-в-точь как в детстве. Давай приготовим вместе, теперь я знаю секрет.|Разжечь печь|Раскрыть тетрадь']],
+    2:[120,'Тихий поплавок','Зона ловли шире на 4% длины шкалы',[
+      'Нашёл на причале старый поплавок. На боку две буквы.|Рассмотреть буквы|Отмыть песок',
+      'На верёвочке морской узел. Получится распутать?|Потянуть за петлю|Взять булавку',
+      'Там внутри записка! Бумага почти рассыпалась.|Развернуть на доске|Прижать края',
+      'Это рисунок берега. Видишь знакомое место?|Причал|Маяк',
+      'Волны смыли отметки на камнях. Придём в отлив?|Встретимся утром|Захватим фонарь',
+      'Под настилом спрятана коробка с леской.|Проверить прочность|Смотать в клубок',
+      'Смотри, это моя коробка! Я прятал её ещё котёнком.|Спросить про буквы|Улыбнуться',
+      'Вторая буква — имя деда. Он научил меня слушать воду.|Сесть рядом|Закрыть глаза',
+      'У деда леска никогда не путалась. Секрет в запястье.|Повторить взмах|Попробовать медленнее',
+      'Давай забросим вместе. Держи локоть свободно, вот так!|Следить за леской|Смотреть на воду']],
+    hall:[130,'Архив под лестницей','В домашней кладовой 24 дополнительных места',[
+      'Из-под лестницы торчит угол карты. Поможешь?|Приподнять доску|Позвать Федю',
+      'Нашли целый ящик планов первых домов.|Рассмотреть окна|Найти дату',
+      'На плане ратуши есть комната без двери.|Проверить стену|Измерить коридор',
+      'За шкафом нашлась крохотная дверца.|Постучать|Повернуть ручку',
+      'Тут столько писем! Как будем разбирать?|По годам|По адресам',
+      'Нашла первое приглашение на праздник острова.|Прочитать вслух|Сохранить в рамке',
+      'Полки прогнулись. Пора переставить коробки.|Начать снизу|Подписать ящики',
+      'Теперь сюда можно водить экскурсии. С кого начнём?|Со школьников|Со старожилов',
+      'В старых домах умели использовать каждый уголок.|Зарисовать полки|Измерить ниши',
+      'Нашла способ расширить твою кладовую. Берём чертежи!|Сложить всё по высоте|Добавить полки']],
+    mill:[140,'Музыка жерновов','Заказы мельницы выполняются на 25% быстрее',[
+      'Мельница начала напевать по вечерам. Слышишь?|Прислушаться|Отбить ритм',
+      'Скрип идёт с верхнего этажа.|Взять фонарь|Подняться следом',
+      'Между балками застрял деревянный свисток.|Подуть|Сдуть пыль',
+      'Кажется, его вырезал первый мельник.|Найти клеймо|Спросить Миру',
+      'Нашёл ещё два свистка. У каждого своя нота.|Взять высокий|Взять низкий',
+      'Если закрепить их на крыльях, ветер сыграет мелодию.|Натянуть нить|Сделать крепление',
+      'Ветер утих как назло.|Покрутить вручную|Дождаться порыва',
+      'Один оборот всё время запаздывает.|Проверить ось|Смазать шестерню',
+      'Теперь крылья идут в такт. Осталось настроить жернова.|Отметить оборот|Поднести зерно',
+      'Вот она, песня мельницы. С таким ритмом и работа спорится!|Запустить колесо|Подпеть']],
+    beacon:[150,'Вахта вдвоём','На подсечку даётся ещё 0,7 секунды',[
+      'На горизонте мигает огонёк. Давай посчитаем вспышки.|Считать вместе|Достать бинокль',
+      'Три короткие вспышки. Это приветствие старого парома.|Помахать|Зажечь фонарь',
+      'Капитан прислал карту течений.|Развернуть карту|Найти нашу бухту',
+      'Отметим, куда уходит пена на закате.|На север|К причалу',
+      'Ветер унёс мой журнал. Страницы летают как чайки!|Ловить страницы|Подержать обложку',
+      'Ни одной страницы не пропало. Даже та, где я рисовала тебя.|Попросить показать|Нарисовать в ответ',
+      'Сегодня туман. Попробуем угадать расстояние по звуку.|Слушать колокол|Считать секунды',
+      'Слышишь, как меняется плеск у камней?|Прикрыть глаза|Опереться о перила',
+      'Теперь ты замечаешь даже слабую рябь.|Показать круги|Найти первую волну',
+      'Вахта окончена. Так же следи за поплавком, и поклёвку заметишь раньше.|Взять удочку|Поблагодарить Нику']],
+    shop:[160,'Субботняя ярмарка','Лёва платит за товары на 10% больше с округлением вверх',[
+      'В старой кассе нашёл жетон ярмарки. Вернём традицию?|Нарисовать афишу|Подобрать дату',
+      'Чем украсим прилавок?|Яркими лентами|Букетами',
+      'Мне принесли ящик фруктов. Выбирай, что выложить первым.|Яблоки|Персики',
+      'Ася принесла полосатый тент. Какой стороной повесим?|Розовой|Синей',
+      'Хочу устроить дегустацию. Как нарезать груши?|Дольками|Звёздочками',
+      'Ветер сдул ценники. Выручишь?|Подписать мелом|Прижать камешками',
+      'Первый покупатель — чайка. Утащила полбулки!|Прикрыть хлеб|Насыпать крошек',
+      'К полудню очередь до самого колодца.|Взвешивать|Заворачивать',
+      'На память осталась целая банка жетонов.|Пересчитать|Оставить на витрине',
+      'Без тебя ярмарка бы не состоялась. Договоримся об особых условиях закупки?|Пожать лапу|Выпить чаю']],
+    atelier:[170,'Коллекция ветра','Ася даёт скидку 25% в ателье',[
+      'Хочу сшить наряд цвета острова. С чего начнём?|С неба|С травы',
+      'Поймаем на ткань силуэт ветки.|Обвести мелком|Сложить пополам',
+      'Нужны пуговицы, похожие на капли.|Стеклянные|Перламутровые',
+      'Выкройка всё время сворачивается.|Положить линейку|Приколоть края',
+      'Нить запуталась в машинке. Придержишь?|Поднять лапку|Повернуть колесо',
+      'Вот первый рукав. Добавим узор?|Вышить цветок|Пустить волну',
+      'Как назовём коллекцию?|Тёплый бриз|Ветер с моря',
+      'На показ придут все соседи. Мне немного страшно.|Порепетировать|Выйти вместе',
+      'Слышишь, как хлопают? Я даже забыла про волнение.|Поклониться|Позвать Асю',
+      'Это наша общая коллекция. Для тебя теперь особые цены.|Обнять Асю|Поднять бокал лимонада']]
+  }
+  function status(f,key){
+    const [step,title,perk,lines]=tales[key],index=f.story?.length||0
+    const next=step*(index+1)
+    return {title,perk,index,next,ready:index<10&&f.points>=next,line:lines[index]}
+  }
+  function answer(f,key,index,choice){
+    const event=status(f,key)
+    if(!event.ready||event.index!==index||![0,1].includes(choice))return false
+    f.story??=[];f.story.push(choice);return true
+  }
+  return {tales,status,answer}
+})()
+if(typeof module!=='undefined')module.exports=Stories
+
+</script><script>
+'use strict'
+const Bonds=(()=>{
+  const names=['Лунный светильник','Мини-мельница','Аквариум','Цветочная арка','Швейная машинка','Часы с кукушкой','Парусник','Чайная полка']
+  const outdoor=['Звёздный указатель','Лавка в розах','Фонтан с кувшинкой','Пергола','Садовый флюгер','Скворечник','Маячок','Почтовый ящик']
+  const order=['atelier','hall','mill','beacon','shop']
+  const N=typeof module==='undefined'?Nature:require('./nature.js')
+  const gain={talk:1,quest:3}
+  // Fish and insect ratings by rarity. Other gifts are grouped by rating.
+  const taste={
+    0:{fish:[0,1,2,3],bug:[2,3,5,5],5:[24,26],4:[1,28,30],3:[0,2,8,23],2:[3,16,17,18,19],0:[10,14]},
+    1:{fish:[1,2,3,4],bug:[0,1,2,3],5:[23,28],4:[24,29,30],3:[2,3,22],2:[0,1,7,16,17,18,19],0:[10,15]},
+    2:{fish:[2,3,4,5],bug:[1,1,2,3],5:[29],4:[30],3:[19,23,24,28],2:[3,16,17,18],0:[8,11,15]},
+    hall:{fish:[1,2,2,3],bug:[1,2,3,4],5:[26,30],4:[23,24,28],3:[8,12,25],2:[9,10,16,17,18,29],0:[11,15]},
+    mill:{fish:[0,1,2,3],bug:[1,1,2,3],5:[24],4:[22,23],3:[7,12,25,28,29],2:[1,2,3,9,14,30],0:[15,27]},
+    beacon:{fish:[1,3,4,5],bug:[1,2,4,5],5:[29],4:[23,30],3:[19,24,28],2:[2,16,17,18,26],0:[9,10,11,15]},
+    shop:{fish:[1,2,4,5],bug:[1,2,3,4],5:[30],4:[23,24,26],3:[2,18,19,28,29],2:[1,3,8,16,17,25],0:[11,15]},
+    atelier:{fish:[0,1,2,3],bug:[2,3,5,5],5:[26],4:[8,30],3:[16,18,23],2:[2,12,19,24,27],0:[9,10,15]}
+  }
+  function score(id,item){
+    const prefs=taste[id],e=N.byItem[item]
+    if(e)return prefs[e.insect?'bug':'fish'][e.rank]
+    if(item===21)return prefs.bug[0]
+    return [5,4,3,2,0].find(n=>prefs[n].includes(item))??1
+  }
+  function reaction(f){
+    return ['Это совсем не моё...','Спасибо за внимание.','Мне нравится!','Как приятно!','Вот это сюрприз!','Ух ты! Это же моя мечта!'][f.rating]+' ♥ +'+f.rating
+  }
+  const date=t=>{const d=new Date(t);return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000}
+  function refresh(f,t){
+    f.lastContact??=t
+    const elapsed=Math.floor((t-f.lastContact)/86400000)
+    if(elapsed>0){
+      f.points=Math.max(0,f.points-elapsed);f.lastContact+=elapsed*86400000
+    }
+    if(date(t)-f.completed>1)f.streak=0
+  }
+  function contact(s,f,id,action,t,today,item){
+    refresh(f,t)
+    if(f[action]===today)return 0
+    if(action==='gift'){
+      f.rating=score(id,item)
+      if(f.rating<2)f.streak=0
+    }
+    f[action]=today;f.lastContact=t;f.points+=action==='gift'?f.rating:gain[action]
+    const day=date(t)
+    if(f.completed!==day&&f.rating>=2&&f.gift===today&&Object.keys(gain).every(k=>f[k]===today)){
+      f.completed=day;f.streak=(f.streak||0)+1
+      if(f.streak===10){
+        f.streak=0
+        const n=typeof id==='number'?id:3+order.indexOf(id)
+        f.pending??=[]
+        f.pending.push((n+(f.gifts||0))%names.length)
+        f.gifts=(f.gifts||0)+1
+        return true
+      }
+    }
+    return 0
+  }
+  function choices(s,f){
+    if(!f?.pending?.length)return []
+    const seed=f.pending[0]
+    const pick=owned=>{
+      for(let j=0;j<names.length;j++){
+        const n=(seed+j)%names.length
+        if(!owned(n))return n
+      }
+      return seed
+    }
+    const shirt=pick(n=>s.wardrobe[2].includes(11+n))
+    const decor=pick(n=>s.stock[6+n]||s.room.includes(6+n))
+    const garden=pick(n=>s.kits['gift'+n]||s.objects.some(o=>o.id==='gift'+n))
+    return [11+shirt,6+decor,'gift'+garden]
+  }
+  function take(s,f,slot){
+    const id=choices(s,f)[slot]
+    if(id===undefined)return false
+    if(slot===0){
+      if(s.wardrobe[2].includes(id))return false
+      s.wardrobe[2].push(id)
+    }else if(slot===1)s.stock[id]++
+    else if(slot===2)s.kits[id]=(s.kits[id]||0)+1
+    else return false
+    f.pending.shift()
+    return true
+  }
+  return {score,reaction,names,outdoor,order,gain,refresh,contact,choices,take}
+})()
+if(typeof module!=='undefined')module.exports=Bonds
+
+</script><script>
+'use strict'
 const World=(()=>{
+const N=typeof module==='undefined'?Nature:require('./nature.js')
+const B=typeof module==='undefined'?Bonds:require('./bonds.js')
+// Keep seed and inventory ids stable across editions. Only the shop sorts by cost.
 const crops=[
- {name:'Редис',minutes:1,cost:2,value:6,color:'#ee546c'},
- {name:'Морковь',minutes:10,cost:4,value:14,color:'#ff8a36'},
- {name:'Тыква',minutes:60,cost:9,value:35,color:'#f9a732'}
-]
-const items=[...crops.map(c=>c.name),'Яблоко','Карась','Камбала','Лунная рыба']
-const prices=[...crops.map(c=>c.value),4,7,12,24]
-crops.push({name:'Пшеница',minutes:3,cost:3,value:8,item:7},{name:'Ромашка',minutes:5,cost:3,value:9,item:8})
-items.push('Пшеница','Ромашка','Древесина','Камень','Жёлудь','Светлая древесина','Шишка','Смола','Ветка','Вишня','Груша','Персик','Кокос','Бамбук','Бабочка','Мука','Яблочный пирог','Морковный хлеб','Доска','Букет','Побег бамбука','Тыквенный суп','Уха','Фруктовый салат')
-prices.push(8,9,3,4,2,5,3,6,1,6,6,7,8,4,9,21,38,44,9,25,5,55,34,26)
+ // item, name, minutes, seed, sale, colour, nutrition
+ [0,'Редис',1,3,6,'#ee546c',8],
+ [1,'Морковь',10,10,23,'#ff8a36',12],
+ [2,'Тыква',60,20,47,'#f9a732',22],
+ [7,'Пшеница',3,5,11],
+ [8,'Ромашка',5,7,16],
+ [68,'Репа',70,24,57,'#fff0bd',14],
+ [69,'Огурец',80,28,67,'#79bb51',15],
+ [70,'Томат',90,32,77,'#ef5941',16],
+ [71,'Свёкла',100,36,87,'#ba3562',17],
+ [72,'Клубника',120,40,97,'#fc556d',18],
+ [73,'Кукуруза',135,46,112,'#ffcc42',21],
+ [74,'Баклажан',150,52,127,'#9355b5',20],
+ [75,'Перец',165,58,142,'#fa7f34',21],
+ [76,'Брокколи',180,64,157,'#5ca759',22],
+ [77,'Черника',210,72,177,'#6666bb',24],
+ [78,'Капуста',240,80,197,'#96cc68',25],
+ [79,'Малина',270,90,222,'#d83d68',26],
+ [80,'Ананас',300,100,247,'#ffb742',28],
+ [81,'Дыня',360,112,278,'#ffdb75',30],
+ [82,'Арбуз',480,125,312,'#79bb51',34]
+].map(([item,name,minutes,cost,value,color,food],i)=>({item,name,minutes,cost,value,color,food,unlock:[0,12,40,100][Math.floor(i/5)]}))
+const seedOrder=crops.map((_,i)=>i).sort((a,b)=>crops[a].cost-crops[b].cost)
+const cropByItem=Object.fromEntries(crops.map(a=>[a.item,a]))
+const items=[],prices=[]
+items[3]='Яблоко';prices[3]=4
+const materials=['Древесина','Камень','Жёлудь','Светлая древесина','Шишка','Смола','Ветка','Вишня','Груша','Персик','Кокос','Бамбук','Бабочка','Мука','Яблочный пирог','Морковный хлеб','Доска','Букет','Побег бамбука','Тыквенный суп','Уха','Фруктовый салат']
+const values=[3,4,2,5,3,6,1,6,8,11,14,4,9,26,42,58,9,38,5,84,34,32]
+materials.forEach((name,i)=>{items[9+i]=name;prices[9+i]=values[i]})
+for(const e of N.entries){items[e.item]=e.name;prices[e.item]=e.price}
+for(const a of crops){items[a.item]=a.name;prices[a.item]=a.value}
+const effort={axe:1,pick:3,hoe:2,shovel:1.5,net:1,fish:2,water:.5,plant:.5,pickCrop:.5,build:1,refill:.5}
+function exert(s,action){
+ if(s.fullness==null)return true
+ const cost=effort[action]*(['water','plant'].includes(action)&&s.pals[0].story?.length===10 ? .5 : 1)
+ if(['axe','pick','hoe'].includes(action)&&s.fullness<cost)return false
+ s.fullness=Math.max(0,s.fullness-cost)
+ return true
+}
 const produce=id=>crops[id].item??id
 const friends=[
- {name:'Тося',kind:'зайка',fav:0,lines:['Утром я слушаю, как шуршит ботва. Ты тоже слышишь?','Я придумала рецепт редисочного варенья. Осталось уговорить кого-нибудь попробовать!','Перед сном считаю огоньки в окнах. Твоё видно с пляжа.']},
- {name:'Коржик',kind:'мишка',fav:3,lines:['Море пахнет солью, а у меня в голове только яблочный пирог.','Если потрясти яблоню, полдник сам упадёт в лапы!','У меня в духовке пирог. Как остынет, отнесу Тосе кусочек.']},
- {name:'Ирис',kind:'котик',fav:4,lines:['Рано утром на пирсе тихо. Слышно, как рыбы зевают.','Я дал имена всем волнам. Правда, они тут же перемешались.','Когда темнеет, в воде загораются звёзды. Или это рыбы?']}
+ {name:'Тося',kind:'зайка',lines:['Утром я слушаю, как шуршит ботва. Ты тоже слышишь?','Я придумала рецепт редисочного варенья. Осталось уговорить кого-нибудь попробовать!','Перед сном считаю огоньки в окнах. Твоё видно с пляжа.']},
+ {name:'Коржик',kind:'мишка',lines:['Море пахнет солью, а у меня в голове только яблочный пирог.','Если потрясти яблоню, полдник сам упадёт в лапы!','У меня в духовке пирог. Как остынет, отнесу Тосе кусочек.']},
+ {name:'Ирис',kind:'котик',lines:['Рано утром на пирсе тихо. Слышно, как рыбы зевают.','Я дал имена всем волнам. Правда, они тут же перемешались.','Когда темнеет, в воде загораются звёзды. Или это рыбы?']}
 ]
-const furniture=['Кровать','Столик','Цветок','Кресло','Лампа','Книжный шкаф']
-const costs=[30,15,8,18,12,25]
+const furniture=['Кровать','Столик','Цветок','Кресло','Лампа','Книжный шкаф',...B.names]
+const costs=[180,95,35,125,70,160]
 function day(t){let d=new Date(t);return [d.getFullYear(),d.getMonth()+1,d.getDate()].join('-')}
 const capacity=5
 const plots=Array.from({length:9},(_,i)=>[64+41*(i%3),361+40*Math.floor(i/3)])
@@ -317,9 +694,9 @@ function restore(s){
   if(!owns(s,s.hand))s.hand=null
   return s
 }
-function fresh(t){return {version:2,water:capacity,hand:null,coins:30,seeds:[0,0,0],bag:[0,0,0,1,0,0,0],plots:Array(9).fill(null),trees:[0,0,0],
+function fresh(t){return {version:2,water:capacity,hand:null,coins:30,seeds:[0,0,0],bag:items.map((_,i)=>i===3?1:0),plots:Array(9).fill(null),trees:[0,0,0],
 look:[0,0,0,0],name:'Соня',roof:0,wall:0,floor:0,room:[0,null,2,null,null,1,null,3,null,null,null,null],stock:[0,0,1,0,1,0],
-pals:friends.map(()=>({points:0,talk:'',gift:'',quest:''})),caught:[0,0,0],harvest:0,started:t,claimed:0}}
+pals:friends.map(()=>({points:0,talk:'',gift:'',quest:''})),caught:N.fishes.map(()=>0),harvest:0,started:t,claimed:0}}
 function request(i,t){return (new Date(t).getDate()+i)%4}
 function farmAction(s,i,now){
  const p=s.plots[i],tool=s.hand?.type
@@ -329,6 +706,7 @@ function farmAction(s,i,now){
  if(tool==='can'&&p.end>now)return 'water'
  return null
 }
+function sale(s,i){return s.staff?.shop?.story?.length===10?Math.ceil(prices[i]*1.1):prices[i]}
 function act(s,action,i,t=Date.now(),j=0,at=null){
  const message=apply(s,action,i,t,j,at)
  if(!owns(s,s.hand))s.hand=null
@@ -348,47 +726,53 @@ function apply(s,action,i,t,j,at){
  if(s.hand?.type!=='can')return 'Возьми лейку в руку'
  if(!atWell(at)&&!(at&&s.objects?.some(o=>o.id==='well'&&Math.hypot(at.x-o.x,at.y-o.y)<=38)))return 'Подойди к колодцу'
  if(s.water===capacity)return 'Лейка уже полная'
- s.water=capacity;return 'Лейка наполнена · 5/5'
+ exert(s,"refill");s.water=capacity;return 'Лейка наполнена · 5/5'
  case 'plant':
  if(s.hand?.type!=='seed'||s.hand.id!==j)return 'Возьми семена в руку'
  if(p||!s.seeds[j])return 'Нужны семена'
- s.seeds[j]--;s.plots[i]={id:j,start:t,end:t+crops[j].minutes*60000,wet:false};return 'Посадка готова!'
+ exert(s,"plant");s.seeds[j]--;s.plots[i]={id:j,start:t,end:t+crops[j].minutes*60000,wet:false};return 'Посадка готова!'
  case 'water':
  if(p?.wet)return 'Растение уже полито'
  if(!p||p.end<=t)return 'Полив не нужен'
  if(s.hand?.type!=='can')return 'Возьми лейку в руку'
  if(!s.water)return 'Лейка пуста. Набери воды у колодца'
- s.water--;p.wet=true;p.end=t+(p.end-t)*.5
+ exert(s,"water");s.water--;p.wet=true;p.end=t+(p.end-t)*.5
  return s.water?'Полито · осталось '+s.water+'/5':'Полито · пора к колодцу'
  case 'pick':
  if(s.hand)return 'Нет доступных действий'
  if(!p||p.end>t)return 'Ещё растёт'
- s.bag[produce(p.id)]++;s.harvest++;s.plots[i]=null;return items[produce(p.id)]+' +1'
- case 'shake':
- if(s.trees[i]>t)return 'Яблоки ещё зреют'
- s.trees[i]=t+1800000;s.bag[3]+=2;return 'Яблоки +2'
+ exert(s,"pickCrop");s.bag[produce(p.id)]++;s.harvest++;s.plots[i]=null;return items[produce(p.id)]+' +1'
  case 'fish':
  if(s.hand?.type!=='rod'||!at||j?.phase!=='won'||j.species!==i||j.claimed)return ''
- j.claimed=true;s.bag[4+i]++;s.caught[i]++;return items[4+i]+' +1'
- case 'buy':if(!spend(crops[i].cost))return poor;s.seeds[i]++;return 'Семена +1'
+ const fish=N.fishes[i]
+ if(!fish)return ''
+ exert(s,'fish');j.claimed=true;s.bag[fish.item]=(s.bag[fish.item]||0)+1;s.caught[i]=(s.caught[i]||0)+1;return fish.name+' +1'
+ case 'buy':{
+   const a=crops[i]
+   if(!a||s.harvest<a.unlock)return 'Эти семена пока недоступны'
+   if(!spend(a.cost))return poor
+   s.seedSpent=(s.seedSpent||0)+a.cost
+   s.seeds[i]=(s.seeds[i]||0)+1
+   return 'Семена +1'
+ }
  case 'sell':if(!s.bag[i])return 'Рюкзак пуст'
- s.bag[i]--;s.coins+=prices[i];return '+'+prices[i]+' мон.'
- case 'talk':if(f.talk===today)return ''
- f.talk=today;f.points++;return 'Дружба +1'
- case 'gift':case 'quest':{
- if(f[action]===today)return 'Загляни завтра'
- if(action==='quest'&&request(i,t)!==j)return 'Просьба изменилась'
- if(!s.bag[j])return 'В рюкзаке нет нужного предмета'
- s.bag[j]--;f[action]=today
- const gain=action==='quest'?3:friends[i].fav===j?4:2
- f.points+=gain
- if(action==='quest'){s.coins+=prices[j]+8;return 'Спасибо! +'+(prices[j]+8)+' мон. · Дружба +3'}
- return (gain===4?'Обожаю!':'Спасибо!')+' Дружба +'+gain}
- case 'keepsake':
- if(f.keepsake||f.points<5)return ''
- f.keepsake=true;s.stock[i+2]++;return furniture[i+2]+' · теперь в запасе дома'
+ if(cropByItem[i])s.cropRevenue=(s.cropRevenue||0)+sale(s,i)
+ s.bag[i]--;s.coins+=sale(s,i);return '+'+sale(s,i)+' мон.'
+ case 'talk':case 'gift':case 'quest':{
+   if(f[action]===today)return action==='talk'?'':'Загляни завтра'
+   if(action==='quest'&&request(i,t)!==j)return 'Просьба изменилась'
+   if(action!=='talk'){
+     if(!s.bag[j])return 'В рюкзаке нет нужного предмета'
+     s.bag[j]--
+   }
+   if(action==='quest')s.coins+=prices[j]+8
+   const award=B.contact(s,f,i,action,t,today,j)
+   const feedback=action==='gift'?B.reaction(f):(action==='quest'?'+'+(prices[j]+8)+' мон. · ':'')+'Дружба +'+B.gain[action]
+   return feedback+(award?' · 10 дней вместе! Выбери подарок в дневнике.':'')
+ }
  case 'order':if(!spend(costs[i]))return poor;s.stock[i]++;return 'Мебель доставлена домой'
  case 'place':
+ if(i<0||i>=s.room.length)return 'Нет такого места'
  if(j!==-1&&!s.stock[j])return 'Нет в запасе'
  if(s.room[i]!==null)s.stock[s.room[i]]++
  s.room[i]=j===-1?null:j;if(j!==-1)s.stock[j]--
@@ -397,7 +781,7 @@ function apply(s,action,i,t,j,at){
  s.claimed=1;s.coins+=20;s.stock[5]++;return 'Шкаф и 20 монет!'
  }
 }
-return {owns,produce,farmAction,fresh,restore,cell,plots,well,atWell,capacity,act,day,request,crops,items,prices,friends,furniture,costs}
+return {seedOrder,cropByItem,sale,effort,exert,owns,produce,farmAction,fresh,restore,cell,plots,well,atWell,capacity,act,day,request,crops,items,prices,friends,furniture,costs}
 })()
 if(typeof module!=='undefined')module.exports=World
 
@@ -405,7 +789,7 @@ if(typeof module!=='undefined')module.exports=World
 'use strict'
 function Painter(canvas){
 const c=canvas.getContext('2d'),ink='#603e40',milk='#fff6dc',pink='#ffac99',green='#559758'
-const hair=['#8c5038','#362d40','#e6a544','#bf7797','#83a9bf'],skin=['#ffdbb0','#d68c61','#945537','#ffecd6'],shirts=['#ed6862','#469fa3','#e7ac39','#8476c0','#6c9d46'],roofs=['#e76851','#459a98','#997cc1','#7fa44c']
+const hair=['#8c5038','#362d40','#e6a544','#bf7797','#83a9bf','#b83632','#f5e1ca','#627558'],skin=['#ffdbb0','#d68c61','#945537','#ffecd6'],shirts=['#ed6862','#469fa3','#e7ac39','#8476c0','#6c9d46','#284f83','#537756','#ed5b78','#ef893f','#55499b','#bc344b','#524271','#a04f27','#227f99','#e379a6','#55466d','#e3a23d','#254364','#5eb991'],roofs=['#e76851','#459a98','#997cc1','#7fa44c']
 function group(x,y,s,fn){c.save();c.translate(x,y);c.scale(s,s);fn();c.restore()}
 function path(fill,stroke,w=1.6){if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.lineJoin=c.lineCap='round';c.lineWidth=w;c.strokeStyle=stroke;c.stroke()}}
 function oval(x,y,a,b,f,l,w){c.beginPath();c.ellipse(x,y,a,b,0,0,7);path(f,l,w)}
@@ -417,24 +801,70 @@ function flower(x,y,s,f=milk){group(x,y,s,()=>{for(let a=0;a<6;a++)oval(3*Math.c
 function actor(x,y,k,look,time,s=1,walk=false,happy=false,dir=[0,1],stretch=0){
 group(x,y,s,()=>{
 shadow(0,0,17)
-let [h,b,d,hat]=look,body=[skin[b],milk,'#cc8852','#8199b3'][k],cloth=k?['', '#f59391','#78b18d','#efb853'][k]:shirts[d],step=walk?Math.sin(time*13)*3:0
+let [h,b,d,hat,sex=0,cut=0]=look,body=[skin[b],milk,'#cc8852','#8199b3'][k],cloth=k?['', '#f59391','#78b18d','#efb853'][k]:shirts[d],step=walk?Math.sin(time*13)*3:0
+const tone=hair[h],style=sex*5+cut
+if(!k){
+  if(style===3)box(-21,-37,42,29,11,tone,ink)
+  if(style===4)oval(dir[0]===1?-17:17,-24,8,15,tone,ink)
+  if(style===2)for(const a of [-1,1])oval(a*15,-44,8,8,tone,ink)
+  if(style===1)for(const a of [-1,1]){
+    for(let i=0;i<3;i++)oval(a*(18+i),-26+i*7,5.6-i*.6,5.7,tone,ink)
+    flower(a*20,-13,.69)
+  }
+}
 for(let a of [-1,1])oval(a*6,-3+a*step,4,4,k?body:'#824536',ink)
 group(0,-Math.abs(step)+Math.sin(time*3+k)*.65,1,()=>{
 for(let a of [-1,1])oval(a*(11+stretch*7),-11-a*step-stretch*15,4,5,body,ink)
 box(-11,-22,22,17,6,cloth,ink);poly([-6,-18,0,-10,6,-18],milk);oval(0,-10,1.6,1.6,'#f9d35b')
+if(!k){
+  if(d>=11){
+    const trim=['#ffe680','#ffc588','#b6efff','#ffe0d3','#e6b7f1','#913f2e',milk,'#f9ffce'][d-11]
+    box(-10,-8,20,2,1,trim)
+    if(d%2===0)poly([-9,-16,-4,-11,0,-15,4,-11,9,-16],null,trim,2)
+    if(d%3===0)box(-10,-12,20,2,1,trim)
+    if(d%2)flower(4,-11,.86,trim)
+    else oval(0,-10,2,2,trim)
+  }
+  if(d===5)for(let y of [-12,-8])box(-9,y,18,2,1,milk)
+  if(d===6){box(-8,-14,16,9,2,'#345775',ink,1);for(const a of [-6,6])oval(a,-12,1.3,1.3,'#ffda80')}
+  if(d===7||d===10){poly([-9,-15,-14,-4,14,-4,9,-15],cloth,ink,1);for(let x of [-9,-3,3,9])oval(x,-7,1.1,1.2,milk)}
+  if(d===8){poly([-10,-15,0,-8,10,-15,6,-6,-6,-6],milk);oval(0,-8,2,1.4,ink)}
+  if(d===9){poly([-11,-15,-15,-5,-8,-7,0,-3,8,-7,15,-5,11,-15],cloth,ink,1);flower(0,-10,1,'#ffcf50')}
+  if(d===10){box(-11,-13,22,3,1,'#ffe7b0');flower(5,-11,.8)}
+}
 for(let a of [-1,1]){
 if(k===1){oval(9*a,-47,5,13,body,ink);oval(9*a,-48,2.4,8,pink)}
 if(k===2){oval(14*a,-41,7,7,body,ink);oval(14*a,-41,4,4,'#915133')}
 if(k===3)poly([a*18,-30,a*17,-49,a*4,-41],body,ink)
-if(!k){oval(a*15,-26,5,6,body,ink);if(h%2===0)oval(a*16,-26,6,10,hair[h],ink)}
+if(!k){oval(a*15,-26,5,6,body,ink);if(style===0||style===3)oval(a*16,-26,6,style===3?14:10,tone,ink)}
 }
 oval(0,-30,19,16,k?body:hair[h],ink)
 if(!k){
 if(dir[1]!==-1)oval(dir[0]*4,-28,16,13,body)
-c.beginPath();c.moveTo(-17,-31);c.quadraticCurveTo(-15,-50,12,-39);c.lineTo(16,-30);c.quadraticCurveTo(9,-31,6,-37);c.quadraticCurveTo(2,-30,-7,-31);c.lineTo(-5,-35);c.quadraticCurveTo(-11,-30,-17,-31);path(hair[h])
+if(style===0||style===4||style===7){
+c.beginPath();c.moveTo(-17,-31);c.quadraticCurveTo(-15,-50,12,-39);c.lineTo(16,-30);c.quadraticCurveTo(9,-31,6,-37);c.quadraticCurveTo(2,-30,-7,-31);c.lineTo(-5,-35);c.quadraticCurveTo(-11,-30,-17,-31);path(tone)
+}else if(style===1||style===5){
+  box(-16,-42,32,9,4,tone)
+  for(let x=-13;x<=13;x+=6)oval(x,-36,3.8,style===1?4:3,tone)
+}else if(style===3||style===8){
+  for(let x=-15;x<=15;x+=6)oval(x,-38+2*Math.cos(x),5,5,tone)
+}else poly([-17,-31,-14,-41,10,-43,17,-31,6,-36,4,-32,-3,-35,-10,-31,-9,-36],tone)
+if(style===4)box(-17,-39,34,3,2,cloth)
+if(style===5)oval(7,-40,9,5,tone)
+if(style===6)poly([-18,-36,-20,-46,-11,-44,-10,-52,-2,-46,6,-52,8,-45,17,-47,16,-38],tone,ink,1.4)
+if(style===7)poly([-15,-35,7,-46,16,-36,8,-39,1,-35,4,-41],tone,ink,1)
+if(style===8)for(let x=-14;x<=14;x+=7)oval(x,-43+Math.abs(x)/4,6,6,tone,ink,1)
+if(style===9)poly([-14,-39,-9,-49,3,-55,1,-49,13,-50,8,-42,-1,-39],tone,ink,1.5)
+if(style===2)for(const a of [-1,1])flower(a*15,-42,.86,'#fff5cd')
 if(hat===0){oval(0,-43,19,8,cloth,ink);oval(4,-51,3,2,ink);flower(10,-43,.8)}
 if(hat===1){box(-14,-54,28,12,6,'#f5c162',ink);box(-15,-47,30,4,1,cloth);oval(0,-42,23,4,'#ffdb83',ink)}
 if(hat===2)flower(-13,-39,1.4)
+if(hat===4){box(-17,-52,34,13,9,'#387ca8',ink);box(-5,-42,28,5,3,'#84d2cf',ink);flower(2,-47,.7)}
+if(hat===5)for(const a of [-1,1]){poly([a*18,-39,a*16,-55,a*5,-44],'#595069',ink);poly([a*15,-43,a*14,-50,a*10,-45],pink)}
+if(hat===6){poly([-15,-43,-5,-59,11,-60,5,-55,15,-43],'#54468a',ink);oval(0,-42,23,4,'#7961ad',ink);flower(-6,-47,1,'#ffd265')}
+if(hat===7){poly([-11,-43,-14,-55,-6,-50,0,-59,6,-50,14,-55,11,-43],'#ffce4c',ink);oval(0,-48,2,3,'#d6615b',ink,1)}
+if(hat===8){oval(0,-43,20,8,'#87bf59',ink);for(let a of [-11,11]){oval(a,-49,5,5,'#c4e576',ink);oval(a,-49,2,2,ink)}}
+if(hat===9){for(let a of [-1,1])oval(7+a*6,-45,6,6,'#eb5264',ink);oval(7,-45,3,4,'#ff9997',ink)}
 }else if(k===1)flower(13,-43,1,'#ff8795')
 if(!k&&dir[1]===-1)return
 if(!k)c.translate(dir[0]*5,0)
@@ -448,9 +878,76 @@ for(let a of [-1,1]){
 if(k)oval(0,-26,2,1.5,ink)
 poly([-2,-24,0,-22.6,2,-24],null,ink,1.3)
 })})}
+function gardenFruit(i){
+  const col=World.cropByItem[i].color,leaf='#64a456',light='#b8d86c'
+  function leaves(y){
+    for(const d of [-1,1])oval(d*4,y,4.4,2.4,d<0?leaf:light,ink,1)
+  }
+  if(i===77||i===79){
+    leaves(-8)
+    for(const [x,y] of [[-5,-2],[4,-3],[0,5]]){
+      oval(x,y,5,5,col,ink,1.3)
+      if(i===79)for(const d of [-1,1])oval(x+d*2,y+1,1.4,1.5,'#ff8591')
+      else oval(x+1,y-1,2,1.4,'#42346f')
+      oval(x-2,y-2,1,1,milk)
+    }
+  }else if(i===76){
+    box(-3,0,6,10,2,light,ink)
+    for(const [x,y] of [[-5,-2],[5,-2],[0,-6]])oval(x,y,5,5,col,ink)
+    for(const x of [-5,0,5])oval(x-1,x?-4:-8,2,1,light)
+  }else if(i===81||i===82||i===78){
+    oval(0,0,10,9,col,ink)
+    for(const d of [-1,1]){
+      if(i===78)oval(d*5,3,5,6,light,ink,1.2)
+      else poly([d*2,-8,d*5,-3,d*5,3,d*2,8],null,i===82?'#418850':'#ffaf48',2)
+    }
+    poly([0,-9,2,-11,5,-11],null,ink,1.5)
+  }else if(i===69||i===73||i===80){
+    if(i===69)c.rotate(.55)
+    if(i===80)poly([-4,-3,-8,-11,-2,-8,0,-13,3,-8,7,-11,4,-3],leaf,ink,1.2)
+    oval(0,i===80?3:0,i===69?5:7,i===80?7:10,col,ink)
+    for(let y=i===80?0:-6;y<8;y+=4)for(let x of [-2,2])oval(x,y,1,1.2,milk)
+    if(i===73)poly([-1,10,-8,4,-9,-3,0,6,9,-3,8,4,1,10],leaf,ink,1)
+  }else{
+    if(i===74)c.rotate(.4)
+    if(i===68||i===71)poly([-3,6,0,11,3,6],col,ink)
+    if(i===72)poly([-8,-5,8,-5,8,1,0,10,-8,1],col,ink)
+    else if(i===75)for(const x of [-4,4,0])oval(x,1,4,7,col,ink,1.2)
+    else oval(0,1,i===74?6:9,i===74?9:7,col,ink)
+    if(i===68)oval(0,-3,7,2.7,'#c387bb')
+    if(i===72)for(const x of [-4,0,4])oval(x,x?0:4,.85,1.2,'#ffde82')
+    leaves(-7)
+    oval(-3,-1,1.4,2,'#fffadaac')
+  }
+}
 function fruit(x,y,i,s=1){group(x,y,s,()=>{
+if(i>=68&&World.cropByItem[i])return gardenFruit(i)
+const species=Nature.byItem[i]
+if(species){
+  if(species.insect)return extraArt().butterfly(species.index)
+  const {color,index:n,rank}=species
+  if(n===15){
+    poly([0,-10,12,1,1,6,-2,11,-2,6,-12,1],color,ink)
+    for(const x of [-2,2])oval(x,-3,1,1,milk)
+    flower(0,1,.65)
+  }else if(n===13){
+    poly([-3,-7,4,-8,6,-1,0,6,4,8,6,6],null,ink,5)
+    poly([-3,-7,4,-8,6,-1,0,6,4,8,6,6],null,color,3)
+    oval(-3,-6,5,4,color,ink);oval(-4,-7,1,1,ink)
+  }else{
+    const h=[5,7,8,6,6,5,6,4,5,6,4,4,9,5,6,6,6,3,5,6][n]
+    if(n===19||n===6||n===14)poly([-6,-3,-2,-10,1,-7,5,-10,6,-2],color,ink)
+    poly([4,0,12,-6,11,0,12,6],color,ink)
+    oval(-1,0,n===17?11:9,h,color,ink)
+    for(let a=0;a<1+n%3;a++)poly([a*3-1,-h+1,a*3-3,1],null,rank>1?'#ffde87':'#fff6cd99',1.3)
+    oval(-6,-1,1.3,1.3,ink)
+    if(rank>=2)oval(1,3,1,1,milk)
+    if(n===5||n===17)poly([-8,1,-12,3,-13,5],null,ink,1)
+  }
+  return
+}
 if(i>6)return extraArt().item("item",i)
-if(i>3){poly([5,0,12,-6,12,6],['','','','','#69aebe','#ea955e','#ad8cd2'][i],ink);oval(-1,0,9,6,['','','','','#69aebe','#ea955e','#ad8cd2'][i],ink);oval(-5,-1,1,1,ink);return}
+
 let col=i===3?'#f55446':World.crops[i].color
 if(i===1)poly([-7,-5,6,-5,-3,10],col,ink)
 else oval(0,1,i===2?10:7,7,col,ink)
@@ -549,17 +1046,27 @@ function canopy(x,y,bloom){
   canopies.set(key,shape)
   return shape
 }
+function branches(d){return [[-15,2],[13,7],[d,-15]]}
+function branchPoint(v,index,t,season){
+  const {x,y,id,size}=v
+  if(id==='palm')return [x+[-6,5][index]*size,y-55*size]
+  const bloom=id==='cherry'||season===1&&['pear','peach'].includes(id)
+  const {lean,height,phase,offset}=canopy(x,y,bloom)
+  const [a,b]=branches(offset)[index]
+  return [x+(a+lean+Math.sin(t*1.3+phase)*1.3)*size,y+(b-height)*size]
+}
 function tree(x,y,ripe,s=1,bloom=false,t=0,id,season){
   const {colors:base,lean,height:h,width:w,leaves,flowers,offset:d,phase}=canopy(x,y,bloom)
   const colors=season===3?['#985431','#bf603a','#e58839','#ffb751','#ffda7c']:season===0?['#38675a','#569780','#84b795','#d3ede4','#fffef2']:base
   group(x,y,s,()=>{
     shadow(0,0,w)
-    poly([-9,0,-4,-15,lean-4,-h,lean+6,-h,5,-16,10,0,2,-2,-2,1],'#ae7044','#72462f')
-    poly([-3,-6,-2,-14,lean-1,-h+6],null,'#d59b62',2)
-    poly([lean-15,-h+5,0,-16,lean+15,-h+3],null,'#835239',5)
     if(id==='birch'){
-      box(-5,-28,10,27,2,'#fff5de',ink,1)
-      for(let j=0;j<4;j++)box(j%2?-5:1,-5-j*5,5,2,1,ink)
+      poly([-6,0,-4,-17,lean-4,-h,lean+4,-h,4,-17,6,0],'#fff5de',ink,1.3)
+      for(let j=0;j<4;j++)box(j%2?-4:0,-5-j*4,4,1.6,1,ink)
+    }else{
+      poly([-9,0,-4,-15,lean-4,-h,lean+6,-h,5,-16,10,0,2,-2,-2,1],'#ae7044','#72462f')
+      poly([-3,-6,-2,-14,lean-1,-h+6],null,'#d59b62',2)
+      poly([lean-15,-h+5,0,-16,lean+15,-h+3],null,'#835239',5)
     }
     group(lean+Math.sin(t*1.3+phase)*1.3,-h,1,()=>{
       oval(0,4,w,21,colors[0])
@@ -575,7 +1082,7 @@ function tree(x,y,ripe,s=1,bloom=false,t=0,id,season){
         flower(a,b,r,col)
         if(bud)oval(a+4,b-4,2.1,2.3,'#fff0d6')
       }
-      if(ripe)for(const [a,b] of [[-15,2],[13,7],[d,-15]])fruit(a,b,id?Town.species[id][1]:3,.8)
+      if(ripe)for(const [a,b] of branches(d).slice(0,ripe))fruit(a,b,id?Town.species[id][1]:3,.8)
     })
   })
 }
@@ -598,6 +1105,39 @@ label('ЛАВКА',2,-7,11,milk)
 for(let a of [-30,34])flower(a,-11,.9,'#ffdf85')
 })}
 function furniture(x,y,i){group(x,y,1,()=>{
+if(i>=6){
+  const wood='#af6542',gold='#ffd979',sea='#72bbc2'
+  shadow(0,0,25)
+  box(-23,-7,46,8,3,wood,ink)
+  if(i===6){
+    box(-3,-34,6,27,2,wood,ink)
+    oval(0,-36,18,18,gold,ink);oval(6,-40,13,13,'#6a5ca4');flower(8,-38,1.3,milk)
+  }else if(i===7){
+    poly([-15,-8,-10,-44,10,-44,15,-8],milk,ink);poly([-16,-42,0,-54,16,-42],pink,ink)
+    for(let d of [-1,1])poly([-18,d*18-31,18,-d*18-31],null,wood,5)
+    oval(0,-31,6,6,gold,ink)
+  }else if(i===8){
+    box(-25,-39,50,32,6,sea,ink);box(-26,-43,52,6,3,wood,ink)
+    fruit(1,-22,5,1.2);oval(-16,-31,2.4,2.4,milk)
+  }else if(i===9){
+    for(let d of [-1,1])box(d*19-3,-43,6,36,2,wood,ink)
+    for(let j=0;j<=8;j++)flower(20*Math.cos(j*.393),-40-12*Math.sin(j*.393),1.6,j%2?pink:milk)
+  }else if(i===10){
+    box(-19,-36,37,11,4,sea,ink);box(6,-30,14,22,4,sea,ink);oval(19,-28,6,6,gold,ink)
+    poly([-13,-24,-13,-10],null,ink,2);box(-21,-14,40,6,2,pink,ink)
+  }else if(i===11){
+    box(-16,-44,32,30,4,wood,ink);poly([-22,-42,0,-58,22,-42],pink,ink)
+    oval(0,-30,11,11,milk,ink);poly([0,-37,0,-30,5,-30],null,ink,2)
+    oval(0,-11,5,5,gold,ink)
+  }else if(i===12){
+    poly([-25,-19,-16,-7,15,-7,25,-19],sea,ink);poly([0,-19,0,-55],null,ink,3)
+    poly([-3,-51,-20,-23,-3,-23],milk,ink);poly([3,-48,20,-23,3,-23],pink,ink)
+  }else{
+    box(-22,-47,44,40,3,wood,ink)
+    for(let a of [-12,0,12])for(let b of [-39,-20])box(a-5,b,10,10,4,a?sea:milk,ink)
+  }
+}
+
 shadow(0,0,32)
 if(i===0){box(-30,-57,60,58,8,'#b37855',ink);box(-26,-52,52,46,6,milk,ink);box(-19,-50,38,15,7,'white',ink);box(-27,-34,54,30,5,'#e9898a',ink);flower(0,-20,1.5)}
 if(i===1){for(let a of [-17,17])box(a,-23,6,23,2,'#906043',ink);oval(0,-22,31,15,'#e6a15f',ink);oval(0,-26,31,15,'#ffd48a',ink);fruit(0,-29,3)}
@@ -608,7 +1148,7 @@ if(i===5){box(-28,-61,56,61,3,'#c28755',ink);for(let a=0;a<2;a++)for(let b=0;b<6
 })}
 let extra
 function extraArt(){return extra??=IslandArt(api)}
-const api={heldItem,drawWell,c,group,oval,box,poly,label,flower,actor,fruit,tree,cottage,stand,furniture,hair,skin,shirts,roofs}
+const api={branchPoint,heldItem,drawWell,c,group,oval,box,poly,label,flower,actor,fruit,tree,cottage,stand,furniture,hair,skin,shirts,roofs}
 return api
 }
 
@@ -727,14 +1267,14 @@ const Island=(()=>{
   function castPoint(at){
     if(!at)return null
     const {x,y}=at
-    if(x>=194&&x<=246&&y>=820&&y<=914)return {x:x+65,y:y+64}
-    if(((x+1250)/132)**2+((y+854)/85)**2<=1)return {x:-1250,y:-845}
+    if(x>=194&&x<=246&&y>=820&&y<=914)return {x:x+65,y:y+64,zone:'pier'}
+    if(((x+1250)/132)**2+((y+854)/85)**2<=1)return {x:-1250,y:-845,zone:'falls'}
     if(((x+309)/151)**2+((y+248)/112)**2<=1)
-      return {x:x+(-309-x)*.72,y:y+(-248-y)*.72}
+      return {zone:'lake',x:x+(-309-x)*.72,y:y+(-248-y)*.72}
     if(Math.abs(x-river(y))<=70){
       const bridge=bridges.find(b=>Math.abs(b-y)<40)
       const ty=bridge===undefined?y+18:bridge+(y>=bridge?55:-55)
-      return {x:river(ty),y:ty}
+      return {x:river(ty),y:ty,zone:'river'}
     }
     let distance=34,point=null
     for(let i=0;i<shore.length;i++){
@@ -744,7 +1284,7 @@ const Island=(()=>{
       const px=a+dx*k,py=b+dy*k,d=Math.hypot(x-px,y-py)
       if(d<distance){
         distance=d
-        point={x:px+dy/len*60,y:py-dx/len*60}
+        point={zone:'sea',x:px+dy/len*60,y:py-dx/len*60}
       }
     }
     if(point&&point.x>187&&point.x<253&&point.y<935)point.x=point.x<220?156:284
@@ -929,16 +1469,31 @@ function IslandSigns(A){
 const Town=(()=>{
 const I=typeof module==='undefined'?Island:require('./island.js')
 const W=typeof module==='undefined'?World:require('./world.js')
+const N=typeof module==='undefined'?Nature:require('./nature.js')
+const F=typeof module==='undefined'?Fashion:require('./fashion.js')
 const tools={axe:'Топор',shovel:'Лопата',hoe:'Мотыга',pick:'Кирка',net:'Сачок',hammer:'Молоток'}
 const species={
   oak:['Дуб',11,9],birch:['Берёза',15,12],pine:['Сосна',14,9],spruce:['Ель',13,9],
   apple:['Яблоня',3,9],cherry:['Вишня',16,9],pear:['Груша',17,9],peach:['Персик',18,9],
   palm:['Пальма',19,9],bamboo:['Бамбук',27,20]
 }
+const saplings={birch:14,oak:16,pine:18,spruce:20,bamboo:22,apple:32,cherry:54,pear:80,peach:121,palm:168}
 const kits={home:'План дома',fence:'Ограда',lamp:'Фонарь',path:'Дорожка',bench:'Скамейка',well:'Колодец',table:'Верстак',pot:'Клумба'}
+const B=typeof module==='undefined'?Bonds:require('./bonds.js')
+B.outdoor.forEach((name,i)=>kits['gift'+i]=name)
 for(const [id,[name]] of Object.entries(species))kits[id]='Саженец · '+name
 const houses=['Палатка','Деревянный домик','Коттедж','Большой дом','Усадьба']
-const upgrades=[{9:4,coins:12},{25:4,10:3,coins:50},{25:8,12:3,10:6,coins:110},{25:14,10:10,14:3,coins:200}]
+const upgrades=[
+  {9:32,10:12,coins:350},{25:28,10:30,12:12,coins:2000},
+  {25:60,10:54,12:28,14:12,coins:6000},{25:110,10:90,12:48,14:30,20:32,coins:15000}
+]
+const rooms=[null,[226,294,2,2],[276,350,3,3],[308,408,3,4],[332,472,4,4]]
+function fitRoom(s){
+  const layout=rooms[s.level]
+  const size=layout?layout[2]*layout[3]:0
+  for(const id of s.room.splice(size))if(id!==null)s.stock[id]++
+  while(s.room.length<size)s.room.push(null)
+}
 const craft=[
   [25,1,{9:2}],['path',4,{10:1}],['fence',3,{9:2}],['bench',1,{25:2}],
   ['lamp',1,{9:1,14:1,10:1}],['table',1,{25:2,10:1}],['well',1,{10:4,25:1}],
@@ -946,9 +1501,10 @@ const craft=[
 ]
 const mill=[[22,1,{7:2},60],[23,1,{22:1,3:2},90],[24,1,{22:1,1:1},120],[25,3,{9:5},45]]
 const projects={
-  bridge:['Восточный мост','Новая переправа к улице соседей',{25:3,10:2,coins:20}],
-  trail:['Северный тракт','Мощёная дорога и фонари до водопада',{10:5,9:3,coins:30}],
-  market:['Пригласить Лину','Цветочница откроет киоск на площади. Ежедневный заказ на букеты',{25:4,8:2,coins:40}]
+  atelier:['Ателье «Ириска»','Магазин одежды слева от ратуши · 09:00–21:00',{25:16,10:15,8:8,coins:750}],
+  bridge:['Восточный мост','Новая переправа к улице соседей',{25:3,10:2,coins:280}],
+  trail:['Северный тракт','Мощёная дорога и фонари до водопада',{10:5,9:3,coins:420}],
+  market:['Пригласить Лину','Цветочница откроет киоск на площади. Ежедневный заказ на букеты',{25:4,8:2,coins:240}]
 }
 const orders=[
   ['Провизия для команды',{23:1},58],['Рыбный ящик',{4:2},27],['Ремонт паруса',{25:2,14:1},40],
@@ -958,7 +1514,7 @@ const trail=[[-573,-201],[-771,-339],[-974,-520],[-1122,-714],[-837,-738],[-690,
 function init(s,existing=false){
   if(s.version<3){
     s.version=3;s.tools=Object.keys(tools);s.kits={home:1,apple:1}
-    s.seeds.push(0,0)
+
     while(s.bag.length<W.items.length)s.bag.push(0)
     s.beds=W.plots.map(p=>p.slice())
     if(!existing){s.room.fill(null);s.stock.fill(0)}
@@ -971,8 +1527,15 @@ function init(s,existing=false){
     })
     s.rocks=[[-65,205],[-254,405],[317,574],[-525,-246],[-705,-422],[-730,-465],[-1090,-720],[-1300,-722],[-1330,-685],[-627,-895],[-550,-870],[793,485]]
       .filter(([x,y])=>I.walkable(x,y)).map(([x,y])=>({x,y}))
-    s.bugs=[[144,307],[-219,540],[-715,-305],[-806,-444],[-981,-520],[690,590],[-190,-97]].map(([x,y])=>({x,y}))
+    s.bugs=[]
   }
+  while(s.bag.length<W.items.length)s.bag.push(0)
+  while(s.seeds.length<W.crops.length)s.seeds.push(0)
+  while(s.bugs.length<N.sites.length){
+    const [x,y]=N.sites[s.bugs.length];s.bugs.push({x,y})
+  }
+  while(s.stock.length<W.furniture.length)s.stock.push(0)
+  F.init(s);fitRoom(s)
   sync(s)
   return s
 }
@@ -982,6 +1545,7 @@ function sync(s){
   for(const o of s.rocks)blocks.push([o.x,o.y-4,14,12])
   for(const o of s.objects)if(o.id!=='path')blocks.push([o.x,o.y-4,...footprint(o.id)])
   if(s.home)blocks.push([s.home.x,s.home.y-35,65,41])
+  if(s.projects.atelier)blocks.push([0,171,45,33])
   if(s.projects.market)blocks.push([87,-248,38,26])
   if(s.projects.trail)for(const [x,y] of trail)blocks.push([x,y,7,6])
   I.sync(blocks,!!s.projects.bridge)
@@ -1004,20 +1568,20 @@ function trade(s,action,i,t=Date.now()){
   switch(action){
     case 'upgrade':
       if(!s.home||!upgrades[s.level]||!pay(s,upgrades[s.level]))return poor
-      return houses[++s.level]+' · готово!'
+      s.level++;fitRoom(s);return houses[s.level]+' · готово!'
     case 'project':
       if(s.projects[i]||!pay(s,projects[i][2]))return poor
       s.projects[i]=true;sync(s);return 'Готово · '+projects[i][0]
     case 'mill':
       if(s.job)return 'Мельница занята'
       if(!pay(s,mill[i][2]))return poor
-      s.job={i,end:t+mill[i][3]*1000};return 'Заказ принят'
+      s.job={i,end:t+mill[i][3]*(s.staff?.mill?.story?.length===10?750:1000)};return 'Заказ принят'
     case 'collect':
       if(!s.job||s.job.end>t)return 'Заказ ещё в работе'
       i=s.job.i;s.job=null
       break
     case 'sapling':
-      if(!species[i]||!pay(s,{coins:8}))return poor
+      if(!Object.hasOwn(saplings,i)||!pay(s,{coins:saplings[i]}))return poor
       grant(s,i,1);return kits[i]+' +1'
     case 'ship':{
       const [,cost,reward]=i==='market'?['',{26:1},45]:orders[i]
@@ -1056,6 +1620,7 @@ function build(s,at,dir,t=Date.now()){
   if(!at||!(s.hand?.type==='kit'||s.hand?.id==='hoe')||!W.owns(s,s.hand))return 'Нет доступных действий'
   const {id,x,y,reason}=spot(s,at,dir)
   if(reason)return reason
+  if(!W.exert(s,id==='bed'?'hoe':'build'))return 'Перекуси перед работой'
   if(id==='bed'){s.beds.push([x,y]);s.plots.push(null);return 'Грядка готова'}
   if(id==='home')s.home={x,y}
   else if(species[id])s.woods.push({x,y,id,size:1,born:t,next:t+1800000})
@@ -1064,48 +1629,77 @@ function build(s,at,dir,t=Date.now()){
   sync(s)
   return id==='home'?houses[s.level]+' · с новосельем!':kits[id]+' · готово'
 }
+// A partial harvest stays on the branches until the last fruit is picked.
+const dayMs=86400000
+function regrow(v,t){
+  if(!v.stump)return
+  v.regrowAt??=t+dayMs
+  if(v.regrowAt<=t){
+    delete v.stump;delete v.regrowAt;delete v.hits
+    delete v.next;delete v.left
+  }
+}
+function recover(s,t){for(const v of s.woods)regrow(v,t)}
+const capacity={apple:3,pear:3,cherry:3,peach:3,palm:2}
+function remaining(v,t){
+  if(v.stump||v.next>t||(v.born!=null&&t-v.born<1800000))return 0
+  return v.left??capacity[v.id]??1
+}
 function work(s,o,t=Date.now()){
   const tool=s.hand?.type==='tool'?s.hand.id:s.hand?'busy':''
   const idle='Нет доступных действий'
   if(o.group==='beds'){
     if((tool!==''&&tool!=='shovel')||o.i<(s.version>=4?0:9)||s.plots[o.i])return idle
-    s.beds.splice(o.i,1);s.plots.splice(o.i,1);return 'Земля разровнена'
+    W.exert(s,"shovel");s.beds.splice(o.i,1);s.plots.splice(o.i,1);return 'Земля разровнена'
   }
   const list=s[o.group],v=list[o.i]
   if(!v)return idle
   const remove=()=>{list.splice(o.i,1);sync(s)}
   if(o.group==='objects'){
     if(tool!=='hammer')return idle
-    grant(s,v.id,1);remove();return kits[v.id]+' · в рюкзаке'
+    W.exert(s,"build");grant(s,v.id,1);remove();return kits[v.id]+' · в рюкзаке'
   }
   if(o.group==='woods'){
+    regrow(v,t)
     const [label,fruit,wood]=species[v.id]
     if(v.stump){
       if(tool!=='shovel')return idle
-      remove();grant(s,9,1);return 'Пень убран · древесина +1'
+      W.exert(s,"shovel");remove();grant(s,9,1);return 'Пень убран · древесина +1'
     }
-    if(v.born&&t-v.born<1800000){
-      if(tool==='shovel'){remove();grant(s,v.id,1);return 'Саженец в рюкзаке'}
+    if(v.born!=null&&t-v.born<1800000){
+      if(tool==='shovel'){W.exert(s,'shovel');remove();grant(s,v.id,1);return 'Саженец в рюкзаке'}
       return label+' · растёт'
     }
     if(tool==='axe'){
+      if(!W.exert(s,'axe'))return 'Перекуси перед рубкой'
       v.hits=(v.hits||0)+1
       if(v.hits<3)return label+' · '+v.hits+'/3'
-      v.stump=true;grant(s,wood,4);grant(s,15,2)
+      v.stump=true;v.regrowAt=t+dayMs;grant(s,wood,4);grant(s,15,2)
       return W.items[wood]+' +4 · ветки +2'
     }
     if(tool)return idle
-    if(v.next>t)return label+' · ещё '+Math.ceil((v.next-t)/60000)+' мин'
-    v.next=t+1800000;grant(s,fruit,2);return W.items[fruit]+' +2'
+    if(v.next>t){
+      const minutes=Math.ceil((v.next-t)/60000)
+      return label+' · ещё '+(minutes<60?minutes+' мин':Math.floor(minutes/60)+' ч'+(minutes%60?' '+minutes%60+' мин':''))
+    }
+    const left=remaining(v,t)-1
+    if(left>0)v.left=left
+    else{delete v.left;v.next=t+(capacity[v.id]?(v.born!=null?3:6)*3600000:dayMs)}
+    grant(s,fruit,1)
+    return W.items[fruit]+' +1'
   }
   if(v.next>t)return 'Вернись позже'
-  if(o.group==='rocks'&&tool==='pick'){v.next=t+600000;grant(s,10,3);return 'Камень +3'}
-  if(o.group==='bugs'&&tool==='net'){v.next=t+300000;grant(s,21,1)
-    if(s.album)s.album[o.i%3]++
-    return 'Бабочка +1'}
+  if(o.group==='rocks'&&tool==='pick'){if(!W.exert(s,'pick'))return 'Перекуси перед добычей';v.next=t+dayMs;grant(s,10,3);return 'Камень +3'}
+  if(o.group==='bugs'&&tool==='net'){
+    const e=N.insectAt(s,o.i,t)
+    if(!e)return idle
+    W.exert(s,'net');v.next=t+300000;grant(s,e.item,1)
+    if(s.album)s.album[e.index]++
+    return e.name+' +1'
+  }
   return idle
 }
-return {tools,kits,species,houses,upgrades,craft,mill,projects,orders,trail,init,sync,afford,available,pay,trade,spot,build,work,name}
+return {recover,remaining,capacity,saplings,rooms,tools,kits,species,houses,upgrades,craft,mill,projects,orders,trail,init,sync,afford,available,pay,trade,spot,build,work,name}
 })()
 if(typeof module!=='undefined')module.exports=Town
 
@@ -1156,6 +1750,30 @@ function IslandArt(A){
       flower(0,-55,1.1,'#ff9485')
     })
   }
+  function atelier(x,y,sky){
+    group(x,y,1,()=>{
+      const rose='#b64972'
+      oval(0,0,50,9,'#69423a44')
+      box(-41,-62,82,62,7,'#ffd7cb',ink,2)
+      box(-43,-9,86,9,3,rose,ink)
+      for(const a of [-26,26]){
+        box(a-11,-41,22,28,5,sky.m>=540&&sky.m<1260?'#ffe9a7':'#86b4c3',ink)
+        poly([a,-37,a-9,-30,a-5,-26,a-7,-17,a+7,-17,a+5,-26,a+9,-30],a<0?teal:rose,ink,1)
+      }
+      box(-11,-37,22,36,7,'#885045',ink,2);oval(6,-16,2,2,'#ffda78')
+      poly([-47,-54,-35,-82,35,-82,47,-54],rose,ink,2)
+      for(let j=-4;j<=4;j++){
+        const a=j*10
+        box(a-5,-55,10,12,4,j%2?'#ee87a1':cream,ink,1)
+      }
+      box(-30,-80,60,21,6,cream,ink,2);A.label('Ателье',0,-66,12,ink)
+      for(const d of [-1,1]){
+        oval(d*6,-86,5,5,null,ink,3)
+        poly([d*4,-89,d*-9,-102,0,-94],steel,ink)
+      }
+      oval(0,-93,2,2,cream,ink)
+    })
+  }
   function house(x,y,s){
     group(x,y,1,()=>{
       if(!s.level){
@@ -1166,11 +1784,30 @@ function IslandArt(A){
         poly([-7,-45,-14,-2,13,0],'#fff4bf',ink)
         flag(-7,-64,s.flag);return
       }
+      const roof=A.roofs[s.roof]
+      if(s.level===1){
+        oval(0,0,45,9,'#69423a33')
+        for(let i=0;i<6;i++)box(-35,-46+i*8,70,8,4,i%2?'#bd794f':'#d18a52',ink,1.3)
+        poly([-41,-41,0,-77,41,-41],roof,ink,2)
+        poly([-41,-41,0,-77,41,-41],null,cream,4)
+        box(-10,-31,20,32,5,'#805141',ink);oval(5,-13,2,2,cream)
+        for(let a of [-22,22]){box(a-7,-31,14,16,2,steel,ink);box(a-1,-31,2,16,1,cream)}
+        oval(0,-53,7,7,cream,ink);flower(0,-53,1,roof)
+        return
+      }
+      if(s.level===4){
+        for(let d of [-1,1]){
+          box(d*48-15,-87,30,82,5,'#ffe9bb',ink,2)
+          poly([d*48-19,-84,d*48,-122,d*48+19,-84],roof,ink,2)
+          box(d*48-6,-78,12,22,6,steel,ink)
+          oval(d*48,-123,3,3,'#ffce57',ink)
+        }
+      }
       if(s.level>=3)for(const d of [-1,1]){
         box(d*46-14,-46,28,44,4,cream,ink)
         box(d*46-9,-33,18,19,4,steel,ink)
-        box(d*46-18,-53,36,13,5,teal,ink)
-        if(s.level===4)flag(d*49,-53,s.flag)
+        box(d*46-18,-53,36,13,5,roof,ink)
+        if(s.level===3)flag(d*52,-53,s.flag)
       }
       group(0,0,s.level===1?.83:s.level===4?1.13:1,()=>cottage(0,0,s.roof))
     })
@@ -1184,6 +1821,34 @@ function IslandArt(A){
       }
       oval(0,0,21,6,'#5e3a3340')
       if(id==='well')return A.drawWell(0,0,t)
+      if(id.startsWith('gift')){
+        const n=Number(id.slice(4)),rose='#e97b8c'
+        if(n===0||n===4||n===5||n===7)box(-3,-42,6,42,2,wood,ink)
+        if(n===0){
+          poly([-20,-43,12,-43,22,-34,12,-25,-20,-25],teal,ink);flower(0,-34,1.55,cream)
+        }else if(n===1){
+          for(let d of [-1,1])box(d*15-3,-31,6,31,2,teal,ink)
+          for(let a of [-28,-20,-10])box(-20,a,40,7,3,'#f6ce85',ink)
+          for(let a of [-14,-6,9,16])flower(a,-30,1,a%3?rose:cream)
+        }else if(n===2){
+          oval(0,-8,21,10,steel,ink);oval(0,-10,18,7,'#51bcd4',ink)
+          poly([-8,-10,0,-32,8,-10],null,cream,2);flower(9,-9,1.15,rose)
+        }else if(n===3){
+          for(let d of [-1,1])box(d*17-3,-52,6,52,2,cream,ink)
+          box(-24,-56,48,9,3,teal,ink)
+          for(let i=0;i<6;i++)flower(i*8-20,-51+(i%2)*6,1.4,i%2?rose:cream)
+        }else if(n===4){
+          group(0,-40,1,()=>{c.rotate(t);for(let i=0;i<4;i++){c.rotate(Math.PI/2);poly([0,0,1,-17,12,-11],i%2?'#ffdd83':rose,ink)}oval(0,0,3,3,cream,ink)})
+        }else if(n===5){
+          box(-12,-44,24,23,3,'#ffdd83',ink);poly([-16,-42,0,-56,16,-42],teal,ink);oval(0,-33,5,5,ink)
+        }else if(n===6){
+          poly([-13,0,-7,-45,7,-45,13,0],cream,ink);box(-10,-26,20,11,1,rose,ink)
+          box(-9,-54,18,13,2,'#ffdd83',ink);poly([-13,-54,0,-65,13,-54],rose,ink)
+        }else{
+          box(-16,-43,32,24,7,rose,ink);box(-9,-35,18,4,2,ink);flower(8,-23,1,cream)
+        }
+        return
+      }
       if(id==='lamp'){
         box(-3,-48,6,48,2,teal,ink);box(-7,-8,14,9,2,teal,ink)
         box(-9,-58,18,19,5,sky?.light>.3?'#ffe184':cream,ink)
@@ -1276,11 +1941,14 @@ function IslandArt(A){
     }else group(0,id==='path'?0:9,id==='lamp'||id==='well'?.34:.53,()=>object(id,0,0))
   }
   function butterfly(i){
-    const wings=[['#ffb142','#fff693'],['#446db5','#99ddff'],['#b0423c','#ff8356']][i]
+    const {color,accent,rank}=Nature.insects[i]
     for(const d of [-1,1]){
-      oval(d*5,4,4,4,wings[0],ink)
-      oval(d*6,-3,5,6,wings[1],ink)
-      oval(d*7,-4,1.9,1.9,i===2?'#313968':cream)
+      if(i%3===1)poly([d*3,3,d*7,11,d*7,2],color,ink)
+      oval(d*5,4,4,4,color,ink)
+      oval(d*6,-3,5,5+i%3,accent,ink)
+      oval(d*7,-4,2,2,i===2?'#313968':color)
+      if(rank>0)oval(d*5,4,1.5,1.5,cream)
+      if(rank>1)oval(d*7,-4,1,1,'#ffdf67')
     }
     box(-1,-6,2,12,1,ink)
   }
@@ -1346,15 +2014,83 @@ function IslandArt(A){
       }
     })
   }
-  return {square,butterfly,hall,house,object,flags,falls,item}
+  return {atelier,square,butterfly,hall,house,object,flags,falls,item}
 }
+
+</script><script>
+'use strict'
+// Field diary, in the same order as the stable catalogue keys.
+const Observations=(()=>{
+  const lines=[
+    'Однажды на лесном озере у меня с крючка стащили весь хлеб. Это карась! И в реке такой же проказник живёт. Клюёт в любое время.',
+    'На морском дне у берега и у причала есть песчинки с глазами. Приглядишься — камбала! Она там и днём, и ночью.',
+    'В девять вечера я зажигаю лампу над столом, и у причала всплывает вторая луна. Лунную рыбу до пяти утра видно и с морского берега.',
+    'С шести утра до шести вечера линь прячется в траве на лесном озере. Заметишь дорожку пузырьков — попробуй забросить рядом.',
+    'С пяти до девяти утра на лесном озере вода бывает золотой. Однажды это золото вильнуло хвостом. Так я впервые увидела золотого карпа.',
+    'В семь вечера сом выходит из укрытия. До шести утра можно встретить его в реке и на лесном озере. Усы у него длиннее моих шнурков!',
+    'В семь утра у реки начинается парад полосатых окуней. К семи вечера строй распадается и вся компания уплывает.',
+    'Вчера у реки я приняла щуку за корягу, пока та не уплыла. С четырёх дня до десяти вечера смотри внимательнее у самой воды.',
+    'У водопада так шумно, что ручьевую форель не спугнёшь даже песней. Я пробовала! Она клюёт там круглые сутки.',
+    'С пяти утра до двух дня у водопада мелькают крохотные паруса. Это хариусы расправляют спинные плавники против течения.',
+    'Однажды у водопада на закате вспыхнула алая лента. Таймень! Если соберёшься его искать, приходи с шести вечера до полуночи.',
+    'С четырёх утра у причала и вдоль морского берега вода серебрится от сельди. К пяти вечера стаи расходятся.',
+    'С полудня до восьми вечера на морском берегу можно увидеть иглобрюха. Однажды он так раздулся, что чайка бросила свою добычу от удивления.',
+    'Сегодня разглядывала водоросли на морском берегу, а одна вдруг поплыла против волны. Морские коньки держатся там с шести утра до полудня.',
+    'С полудня до девяти вечера у причала охотится тунец. Видишь, как мелочь выпрыгивает из воды? Значит, он совсем рядом.',
+    'С трёх до семи утра звёзды будто падают под причал. Это скат скользит под досками, а на спине у него целое созвездие.',
+    'На лесном озере с двух дня до девяти вечера мелькают красные искры. Краснопёрку сразу узнаешь по плавникам.',
+    'С десяти вечера до пяти утра в реке охотится угорь. Думала, что зацепила мокрую верёвку, а она взяла и выскользнула из рук!',
+    'У водопада радуга бывает даже в пасмурный день. С десяти утра до шести вечера радужный лосось выпрыгивает прямо из пены.',
+    'С шести до одиннадцати вечера у морского берега будто танцует веер. Крылатка распускает плавники перед закатом.',
+    'У ратуши и на поляне с шести утра до семи вечера порхают лимонницы. Издалека я постоянно принимаю их за жёлтые листочки.',
+    'Если с шести утра до девяти вечера над пляжем или у озера мелькнёт кусочек неба, присмотрись. Это голубянка.',
+    'С десяти утра до шести вечера на поляне и в саду за мной будто кто-то наблюдает. А это просто павлиний глаз распахнул крылья!',
+    'С пяти утра до семи вечера белые лепестки в саду и у ратуши летят даже против ветра. Знаешь их секрет? Это капустницы.',
+    'Махаон любит сад, особенно с девяти утра до четырёх дня. На концах крыльев у него два крошечных хвостика.',
+    'С полудня до восьми вечера на поляне и в сосновом бору несёт вахту адмирал. Узнаешь его по красной перевязи.',
+    'С четырёх дня до девяти вечера на пляже блестят не только ракушки. Перламутровка любит греться в последних лучах.',
+    'С пяти утра до пяти вечера в сосновом бору и у озера поищи зелёную хвостатку. Стоит ей сложить крылья — и попробуй отличи её от листа!',
+    'С девяти вечера до четырёх утра в сосновом бору мерцает лунная моль. Долгое время я думала, что кто-то гуляет там с крохотным фонариком.',
+    'С семи вечера до шести утра в саду и у озера слышно тихое жужжание. Это сиреневый бражник зависает над цветами.',
+    'С шести вечера до семи утра ночная совка летает по всему острову. Видела её у ратуши, у озера, на поляне, в саду, в бору и даже на пляже.',
+    'С четырёх до восьми утра на поляне можно поймать сам рассвет. Так я называю бабочку «Розовая заря».',
+    'С шести утра до девяти вечера в сосновом бору мелькает лесная белянка. На тёмной хвое её видно за несколько деревьев.',
+    'С пяти дня до одиннадцати вечера в саду появляется медведица. Нет, за мёд не переживай. Она с крыльями!',
+    'С восьми утра до двух дня у ратуши кружит поликсена. Узор на крыльях такой тонкий, что Ася захотела вышить его на платье.',
+    'С часу до пяти дня у озера порхает морфо. Когда она раскрывает крылья, даже вода кажется бледной.',
+    'С семи утра до трёх дня на поляне и в саду я часто вижу крапивницу. Одна как-то весь путь проделала на полях моей шляпы.',
+    'С девяти утра до двух дня на пляже бывает парусник, которому не нужна вода. Он садится на тёплый песок и раскрывает крылья.',
+    'С часу дня до восьми вечера репейницы перелетают из сада к ратуше. Как-то я дошла за одной до самой площади.',
+    'С четырёх до десяти утра в сосновом бору и у озера ищи стеклянницу. Если смотреть на солнце сквозь её крылья, видны все прожилки.'
+  ]
+  function tell(e,again,last){
+    return (again?'А я всё вспоминаю ту встречу… ':'')+lines[e.key]+
+      (last?' Вот и последняя страничка. Больше даже не знаю, чем тебя удивить!':'')
+  }
+  return {tell,lines}
+})()
+if(typeof module!=='undefined')module.exports=Observations
 
 </script><script>
 'use strict'
 const Life=(()=>{
   const W=typeof module==='undefined'?World:require('./world.js')
   const T=typeof module==='undefined'?Town:require('./town.js')
+  const N=typeof module==='undefined'?Nature:require('./nature.js')
+  const B=typeof module==='undefined'?Bonds:require('./bonds.js')
+  function staffRequest(key,t){return W.request(B.order.indexOf(key),t)}
+  function help(s,key,id,t=Date.now()){
+    if(!jobs[key]||!shift(key,t).open||(key==='atelier'&&!s.projects.atelier))return ''
+    const f=s.staff[key]??={points:0}
+    if(f.quest===W.day(t)||staffRequest(key,t)!==id||!s.bag[id])return ''
+    s.bag[id]--;s.coins+=W.prices[id]+8
+    if(!W.owns(s,s.hand))s.hand=null
+    const award=B.contact(s,f,key,'quest',t,W.day(t))
+    return 'Спасибо! Дружба +3 · +'+(W.prices[id]+8)+' мон.'+(award?' Выбери подарок в дневнике!':'')
+  }
+  const notes=typeof module==='undefined'?Observations:require('./observations.js')
   const jobs={
+    atelier:{title:'Ателье',name:'Ася',role:'Портная',look:[3,3,7,9,0,3],hours:[9,21],door:[0,218],line:'Сшила кое-что по островным эскизам. Примерим?'},
     hall:{title:'Ратуша',name:'Мира',role:'Смотрительница',look:[4,1,1,1],hours:[8,20],door:[108,222],line:'Помогу выбрать участок или расширить дом. Проекты лежат на столе слева, а справа можно сменить флаг.'},
     mill:{title:'Мельница',name:'Федя',role:'Мельник',look:[0,2,3,0],hours:[6,19],door:[-330,206],line:'Жернова крутятся даже ночью. Готовый заказ я приберегу для тебя.'},
     beacon:{title:'Маяк',name:'Ника',role:'Капитан',look:[1,3,2,0],hours:[10,23],door:[756,-218],line:'Корабль забирает по одной партии каждого товара в день. Покажу список грузов.'},
@@ -1366,12 +2102,44 @@ const Life=(()=>{
     const open=h>=start&&h<end
     return {open,hours:clock(start)+'–'+clock(end),status:open?'До '+clock(end):'Закрыто до '+clock(start)}
   }
-  const food={0:8,1:12,2:22,3:14,16:9,17:15,18:15,19:18,23:42,24:46,28:36,29:38,30:32}
+  const food={3:14,16:16,17:19,18:22,19:26,23:42,24:46,28:36,29:38,30:32}
+  for(const a of W.crops)if(a.food)food[a.item]=a.food
   const dishes=[
     [28,1,{2:1,1:1}],[29,1,{4:1,0:1}],[29,1,{5:1,0:1}],[29,1,{6:1,0:1}],
     [30,1,{16:1,17:1,18:1}],[30,1,{19:1,3:1}]
   ]
-  const butterflies=['Лимонница','Голубянка','Павлиний глаз']
+  const butterflies=N.insects.map(e=>e.name)
+  for(const fish of N.fishes.slice(3))dishes.push([29,1,{[fish.item]:1,0:1}])
+  const greetings={
+    hall:['С утра нашла на ступеньках ракушку. Теперь она держит чертежи на моём столе.','Люблю смотреть, как на пустых участках вырастают дома.'],
+    mill:['Слышишь, как скрипит колесо? Я по звуку узнаю, откуда дует ветер.','Сегодня весь этаж пахнет яблочным пирогом. Даже мешки с мукой!'],
+    beacon:['Иногда вахту со мной несёт чайка. Молчит, пока я не открою обед.','Когда море совсем тихое, слышно, как скрипят доски на причале.'],
+    shop:['За прилавком нашёл проросшую тыквенную семечку. Оставлю её в горшочке.','Коржик снова приходил за яблоками. Кажется, кто-то затеял пирог!'],
+    atelier:['Подобрала нитки под цвет заката, а к утру он уже другой.','Из обрезков ткани шью флажки для лодок. На ветру они тихонько поют.']
+  }
+  function staff(s,key,item,time=Date.now(),random=Math.random){
+    if(!jobs[key]||!shift(key,time).open||(key==='atelier'&&!s.projects.atelier))return ''
+    const friend=s.staff[key]??={points:0},today=W.day(time)
+    if(item==null){
+      const decor=B.contact(s,friend,key,'talk',time,today)
+      const lines=key==='beacon'&&s.hints.length===N.entries.length?
+        [greetings.beacon[0],'Вчера у самого горизонта прошла шхуна с зелёными парусами.']:greetings[key]
+      const text=lines[(friend.line||0)%lines.length]
+      friend.line=(friend.line||0)+1
+      return text+(decor?' За 10 дней вместе тебя ждёт подарок в дневнике!':'')
+    }
+    if(friend.gift===today||!s.bag[item])return ''
+    s.bag[item]--
+    const decor=B.contact(s,friend,key,'gift',time,today,item)
+    const thanks=decor?' За 10 дней вместе тебя ждёт подарок в дневнике!':''
+    if(!W.owns(s,s.hand))s.hand=null
+    const response=B.reaction(friend)
+    if(key==='beacon'&&friend.rating>=2){
+      const e=N.clue(s,time,random)
+      if(e)return response+' '+notes.tell(e,s.lastClue.repeat,s.hints.length===N.entries.length)+thanks
+    }
+    return response+thanks
+  }
   function toolKey(hand){
     return hand?.type==='tool'?hand.id:['rod','can'].includes(hand?.type)?hand.type:null
   }
@@ -1398,20 +2166,31 @@ const Life=(()=>{
       s.plots.splice(0,9);s.beds.splice(0,9)
       s.fullness=75;s.album=butterflies.map(()=>0);s.version=4
     }
-    if(s.version<5)s.version=5
+    s.staff??={};s.hints??=[];s.prizes??=0
+    while(s.caught.length<N.fishes.length)s.caught.push(0)
+    while(s.album.length<N.insects.length)s.album.push(0)
+    if(s.version<6){
+      if(s.lastSeen!=null)s.oldCareRate=true
+      s.version=6
+    }
     while(s.bag.length<W.items.length)s.bag.push(0)
     return s
   }
+  const careRate=s=>[20,35,55,80,110][s.level]??20
   const dayMs=86400000
   function settle(s,now){
+    T.recover(s,now)
+    for(const f of [...s.pals,...Object.values(s.staff)])B.refresh(f,now)
     const elapsed=Math.max(0,now-(s.lastSeen??now))
     if(s.lastSeen>now)return 0
+    const rate=s.oldCareRate?10:careRate(s)
+    if(s.oldCareRate)delete s.oldCareRate
     s.lastSeen=now
     const days=Math.floor(elapsed/dayMs)
     if(days){
-      const amount=10*days
+      const amount=rate*days
       s.coins-=amount
-      s.care={days,amount,date:now,total:(s.care?.total||0)+amount}
+      s.care={days,rate,amount,date:now,total:(s.care?.total||0)+amount}
       s.fullness=95
     }
     // A meal lasts about a day. Active play adds a small energy cost.
@@ -1421,12 +2200,15 @@ const Life=(()=>{
   function tick(s,seconds){
     s.fullness=Math.max(0,s.fullness-seconds/72)
   }
+  function nutrition(s,i){
+    return food[i]&&i>=23&&i<=30&&s?.pals[1].story?.length===10?Math.round(food[i]*1.25):food[i]
+  }
   function eat(s,i){
     if(!food[i]||!s.bag[i])return 'Нечего съесть'
     if(s.fullness>=99.5)return 'Сытость уже полная'
     const before=Math.round(s.fullness)
     T.pay(s,{[i]:1})
-    s.fullness=Math.min(100,s.fullness+food[i])
+    s.fullness=Math.min(100,s.fullness+nutrition(s,i))
     return W.items[i]+' · сытость +'+(Math.round(s.fullness)-before)
   }
   function cook(s,i){
@@ -1435,18 +2217,19 @@ const Life=(()=>{
     s.bag[id]+=n
     return W.items[id]+' +'+n
   }
-  function useOf(i){
+  function useOf(i,s){
     const uses=[]
-    if(food[i])uses.push('Сытость +'+food[i])
+    if(food[i])uses.push('Сытость +'+nutrition(s,i))
     if(dishes.some(r=>r[2][i]))uses.push('Кухня')
     if(T.craft.some(r=>r[2][i]))uses.push('Верстак')
     if(T.mill.some(r=>r[2][i]))uses.push('Мельница')
     if(T.orders.some(r=>r[1][i]))uses.push('Маяк')
-    if(i===21)uses.push('Альбом бабочек')
+    if(i===21||N.byItem[i]?.insect)uses.push('Альбом бабочек')
+    if(T.upgrades.some(cost=>cost[i]))uses.push('Стройка')
     if(i===26)uses.push('Киоск Лины')
-    return uses.concat('Подарок',W.prices[i]+' мон.').join(' · ')
+    return uses.concat('Подарок',(s?W.sale(s,i):W.prices[i])+' мон.').join(' · ')
   }
-  return {remember,previous,jobs,shift,food,dishes,butterflies,init,settle,tick,eat,cook,useOf}
+  return {careRate,nutrition,help,staffRequest,staff,remember,previous,jobs,shift,food,dishes,butterflies,init,settle,tick,eat,cook,useOf}
 })()
 if(typeof module!=='undefined')module.exports=Life
 
@@ -1457,6 +2240,7 @@ function Workplaces(A,signs,lighting,state){
   const ink='#613b32',cream='#fff0c8',gold='#ffd163',wood='#b46742'
   const palette={
     hall:['#a6d9c4','#418578','#82503c'],
+    atelier:['#ffdce0','#b9597c','#854053'],
     shop:['#ffd4ab','#de7162','#975b40'],
     beacon:['#a5cfde','#386783','#754b39'],
     mill:['#f5daa2','#ba673b','#8b5138']
@@ -1542,6 +2326,19 @@ function Workplaces(A,signs,lighting,state){
       flower(305,315,2.1,cream)
       hit(301,337,95,124,'emblem',0,251,371)
       signs.plaque(58,385,'Проекты',0);signs.plaque(299,385,'Остров',8)
+    }else if(id==='atelier'){
+      windowAt(180,146,sky,true)
+      for(const x of [70,290]){
+        box(x-38,123,76,6,3,shade,ink)
+        for(const [j,color] of [rug,'#538d94',gold].entries()){
+          const a=x+(j-1)*21
+          poly([a,125,a,137,a-11,144,a+11,144,a,137],null,ink,2)
+          poly([a-6,143,a-13,149,a-9,158,a-7,156,a-9,180,a+9,180,a+7,156,a+9,158,a+13,149,a+6,143],color,ink)
+          flower(a,158,1,cream)
+        }
+        desk(x,374,60)
+        actor(x,328,0,[1,0,x===70?5:9,x===70?4:6,0,2],0,1.21)
+      }
     }else if(id==='shop'){
       shelf(66,[0,1,2,16,17,18,3,19,7]);shelf(294,[22,23,24,10,9,25,8,26,8])
       windowAt(180,151,sky)
@@ -1569,7 +2366,7 @@ function Workplaces(A,signs,lighting,state){
     actor(180,259,0,j.look,t,1.36)
     desk(180,277,125)
     box(151,251,58,22,7,rug,ink);label(j.name,180,266,13,cream)
-    fruit(137,237,({hall:26,shop:3,mill:7,beacon:4})[id],1.15)
+    fruit(137,237,({atelier:8,hall:26,shop:3,mill:7,beacon:4})[id],1.15)
     box(209,232,24,11,2,cream,ink);box(213,235,14,2,1,wood)
     hit(180,228,129,109,'staff',id,180,316)
     for(let x of [50,310])furniture(x,493,2)
@@ -1578,28 +2375,13 @@ function Workplaces(A,signs,lighting,state){
     signs.plaque(180,544,'На остров',8)
     hit(180,535,126,56,'exit',0,180,502)
   }
-  function home(hit){
-    box(29,117,65,105,6,'#ab6544',ink,2)
-    for(const x of [46,77]){
-      box(x-14,125,28,89,6,'#edb573',ink);oval(x,169,10,22,'#acdee0',ink)
-      oval(x+(x<60?10:-10),194,2.8,2.8,gold,ink)
-    }
-    box(24,111,75,10,4,'#d58d5b',ink)
-    signs.plaque(62,222,'Гардероб',8);hit(62,170,85,130,'closet',0,64,307)
-    box(269,157,60,67,6,'#629994',ink,2)
-    box(276,174,46,34,6,'#584449',ink)
-    for(let i=0;i<3;i++)oval(284+15*i,166,3,3,cream)
-    box(262,149,74,10,4,cream,ink)
-    box(281,126,37,25,9,'#eb7654',ink);box(278,125,43,5,2,cream,ink)
-    oval(299,122,6,4,wood,ink)
-    signs.plaque(298,222,'Кухня',2);hit(298,170,85,130,'kitchen',0,296,307)
-  }
-  return {room,home}
+  return {room}
 }
 
 </script><script>
 'use strict'
 function enterWork(key){
+  if(key==='atelier'&&!s.projects.atelier)return
   if(!Life.shift(key).open)return closedWork(key)
   scene.enter(true,key)
 }
@@ -1608,23 +2390,78 @@ function closedWork(key){
   const {title,hours}=Object.assign({},Life.jobs[key],Life.shift(key))
   toast(title+' · закрыто · '+hours,3300)
 }
-function speak(key){
+function bondCard(f){
+  const today=day(Date.now())
+  const card=row('Вместе · '+(f.streak||0)+'/10 дней',[
+    ['talk','Разговор +1'],['quest','Просьба +3'],['gift',f.gift===today&&f.rating!=null?'Подарок +'+f.rating:'Подарок']
+  ].map(([k,text])=>(f[k]===today?(k==='gift'&&!(f.rating>=2)?'× ':'✓ '):'')+text).join(' · '))
+  card.classList.add('bond')
+  meter((f.streak||0)/10)
+  if(f.pending?.length)btn(row('Подарки · '+f.pending.length),'Выбрать',()=>chooseGift(f))
+}
+function chooseGift(f){
+  const who=s.pals.includes(f)?friends[s.pals.indexOf(f)].name:Life.jobs[Object.keys(s.staff).find(k=>s.staff[k]===f)].name
+  openPanel('Подарок · '+who,()=>{
+    note('10 дней вместе! Выбери один подарок или оставь выбор на потом.')
+    const [shirt,decor,kit]=Bonds.choices(s,f)
+    const preview=s.look.slice();preview[2]=shirt
+    const entries=[
+      [Fashion.shirts[shirt],'Наряд · гардероб',lookIcon(preview,2)],
+      [furniture[decor],'Декор · запас дома',sprite('furniture',decor)],
+      [Town.kits[kit],'Участок · рюкзак',sprite('kit',kit)]
+    ]
+    entries.forEach(([name,sub,image],slot)=>{
+      const r=row(name,sub);image.className='thumb';r.prepend(image)
+      const owned=slot===0&&s.wardrobe[2].includes(shirt)
+      btn(r,owned?'Есть':'Взять',()=>{
+        if(!r.isConnected||!Bonds.take(s,f,slot))return
+        close();save(name+' · '+sub)
+      },owned)
+    })
+    btn(row(),'Позже',close)
+  },'bag')
+}
+function speak(key,line){
   if(scene.building!==key||!Life.shift(key).open)return
   const job=Life.jobs[key]
   openPanel(job.name+' · '+job.role,()=>{
     const el=document.createElement('canvas')
     el.width=270;el.height=290;el.className='portrait';body.append(el)
     Painter(el).actor(135,257,0,job.look,0,3.8)
-    note(job.line).className='speech'
+    note(line||job.line).className='speech'
     const [title,fn]={
-      shop:['Торговать',()=>shop()],hall:['Мой дом',()=>townHall()],
+      atelier:['Примерить',()=>boutique()],shop:['Торговать',()=>shop()],hall:['Мой дом',()=>townHall()],
       mill:['Мои заказы',()=>recipes(true)],beacon:['Поставки',()=>shipping()]
     }[key]
     btn(row(),title,fn)
+    const relation=s.staff[key],done=relation?.gift===day(Date.now())
+    bondCard(relation||{});storyCard(relation||{},key,true)
+    if(relation?.quest!==day(Date.now())){
+      const q=Life.staffRequest(key,Date.now())
+      btn(illustrated('item',q,'Просьба · '+items[q],'+3 дружбы и '+(prices[q]+8)+' мон.'),'Отдать',()=>{
+        const msg=Life.help(s,key,q);save();speak(key,msg)
+      },!s.bag[q])
+    }
+    const actions=row('♥ '+(relation?.points||0))
+    btn(actions,'Поболтать',()=>{const text=Life.staff(s,key);save();speak(key,text)})
+    btn(actions,done?'Уже дарили':'Подарить',()=>staffGift(key),done)
     note('Я здесь каждый день с '+Life.shift(key).hours.replace('–',' до ')+'.')
   })
 }
-function journal(page=0){
+function staffGift(key){
+  openPanel('Подарок · '+Life.jobs[key].name,()=>{
+    if(!s.bag.some(Boolean))note('В рюкзаке пока пусто.')
+    s.bag.forEach((n,id)=>{
+      if(n)btn(illustrated('item',id,items[id]+' × '+n),'Подарить',()=>{
+        if(scene.building!==key)return close()
+        const text=Life.staff(s,key,id)
+        save();speak(key,text)
+      })
+    })
+    btn(row(),'Назад',()=>speak(key))
+  })
+}
+function journal(page=0,bugs=false){
   openPanel('Дневник',()=>{
     const pages=['Сегодня','Соседи','Альбом']
     if(typeof OfflineGame!=='undefined')pages.push('Об острове')
@@ -1634,6 +2471,9 @@ function journal(page=0){
       const cover=row(s.title,new Date().toLocaleDateString('ru',{weekday:'long',day:'numeric',month:'long'}))
       cover.classList.add('cover')
       btn(cover,'Счёт',wallet)
+      for(const [name,f] of [...s.pals.map((f,i)=>[friends[i].name,f]),...Object.entries(s.staff).map(([k,f])=>[Life.jobs[k].name,f])]){
+        if(f.pending?.length)btn(row('Подарок · '+name,'10 дней вместе'),'Выбрать',()=>chooseGift(f))
+      }
       if(!s.claimed){
         btn(illustrated('item',0,'Первый урожай · '+Math.min(3,s.harvest)+'/3','Шкаф и 20 монет'),'Забрать',()=>{close();act('reward')},s.harvest<3)
       }
@@ -1646,6 +2486,7 @@ function journal(page=0){
       const shifts=document.createElement('div')
       shifts.className='shifts';shifts.dataset.minute=Math.floor(m);body.append(shifts)
       for(const [key,job] of Object.entries(Life.jobs)){
+        if(key==='atelier'&&!s.projects.atelier)continue
         const shift=Life.shift(key),el=document.createElement('div')
         el.className=shift.open?'on':'off'
         el.innerHTML='<b>'+job.title+'</b><small>'+job.name+' · '+shift.hours+'</small>'
@@ -1662,43 +2503,78 @@ function journal(page=0){
         const sub=document.createElement('small')
         sub.textContent=done?'✓ Просьба выполнена':'Просит · '+items[request(i,Date.now())]
         entry.querySelector('span').append(sub)
-        btn(entry,'Планы',()=>routine(i))
+        btn(entry,'Планы',()=>routine(i));bondCard(pal);storyCard(pal,i,false)
       })
-      note('Просьбы обновляются в полночь. Приходи в гости, когда сосед дома и ещё не спит.')
+      for(const [key,job] of Object.entries(Life.jobs)){
+        if(key==='atelier'&&!s.projects.atelier)continue
+        const f=s.staff[key]||{points:0}
+        row(job.name+' · ♥ '+f.points,job.title+' · '+(f.quest===day(Date.now())?'✓ Просьба выполнена':'Просит · '+items[Life.staffRequest(key,Date.now())]))
+        bondCard(f);storyCard(f,key,false)
+      }
+      note('Разговор, просьба и удачный подарок каждый день в течение 10 дней дадут подарок на выбор. Серия у каждого своя. Пропущенный день сбрасывает серию, за каждые 24 часа без общения теряется 1 ♥.')
     }else{
+      const n=Nature.entries.filter(e=>Nature.count(s,e)).length
+      const prize=Nature.awards[s.prizes]
+      const title=row('Находки · '+n+'/40',prize?'За '+prize[0]+' видов · '+prize[1]+' мон.':'Коллекция собрана!')
+      if(prize&&n>=prize[0])btn(title,'Забрать',()=>{const coins=Nature.claim(s);save('Награда · +'+coins+' мон.');journal(2,bugs)})
+      meter(n/Nature.entries.length)
+      const list=bugs?Nature.insects:Nature.fishes
+      const total=arr=>arr.filter(e=>Nature.count(s,e)).length
+      const picker=row();picker.classList.add('hats')
+      ;[Nature.fishes,Nature.insects].forEach((arr,i)=>{
+        const b=btn(picker,(i?'Бабочки':'Рыбы')+' · '+total(arr)+'/20',()=>journal(2,!!i))
+        b.classList.toggle('selected',arr===list)
+      })
       const grid=document.createElement('div')
       grid.className='album';body.append(grid)
-      ;[...s.caught,...s.album].forEach((n,i)=>{
-        const card=document.createElement('div')
-        const el=sprite('item',i<3?i+4:21)
-        if(i>=3){
-          const a=Painter(el);a.c.clearRect(0,0,144,144)
-          a.group(72,74,5,()=>IslandArt(a).butterfly(i-3))
+      for(const e of list){
+        const caught=Nature.count(s,e),known=caught||s.hints.includes(e.key)
+        const card=document.createElement('div'),image=sprite('item',e.item)
+        const name=document.createElement('b'),sub=document.createElement('small')
+        name.textContent=known?e.name:'№ '+String(e.index+1).padStart(2,'0')+' · ???'
+        sub.textContent=caught?Nature.rarity[e.rank]+' · Поймано '+caught:known?'Пока не поймано':'Неизвестный вид'
+        card.append(image,name,sub)
+        card.classList.toggle('unknown',!known)
+        if(s.hints.includes(e.key)){
+          const tag=document.createElement('small')
+          tag.textContent='✎ '+Nature.detail(e)
+          tag.className='fieldNote'
+          card.append(tag)
         }
-        const title=document.createElement('b'),sub=document.createElement('small')
-        title.textContent=i<3?items[i+4]:Life.butterflies[i-3]
-        sub.textContent=n?'Поймано · '+n:'Ещё не найдено'
-        card.append(el,title,sub);card.classList.toggle('unknown',!n);grid.append(card)
-      })
-      note('Записи остаются в альбоме, даже если подарить или продать находку.')
+        grid.append(card)
+      }
+      note('В альбоме учитываются все пойманные виды, даже если ты их подаришь или продашь.')
     }
   },'book')
 }
 function wallet(){
   openPanel('Счёт островитянина',()=>{
     row(s.coins<0?'Долг · '+(-s.coins)+' мон.':'Баланс · '+s.coins+' мон.','Выручка от продаж и поставок сразу попадает на счёт.')
+    const sales=s.cropRevenue||0,spent=s.seedSpent||0
+    row('Грядки · '+(sales>=spent?'+':'')+(sales-spent)+' мон.','Продажа урожая '+sales+' · покупка семян '+spent+' · с начала учёта')
+    const next=World.crops.find(a=>a.unlock>s.harvest)
+    row('Собрано с грядок · '+s.harvest,next?'Новые семена после '+next.unlock+' сборов':'Все семена доступны')
+    const goals=[]
+    if(Town.upgrades[s.level])goals.push([Town.houses[s.level+1],Town.upgrades[s.level]])
+    for(const [id,[name,,cost]] of Object.entries(Town.projects))if(!s.projects[id])goals.push([name,cost])
+    for(const [name,cost] of goals){
+      const left=Math.max(0,cost.coins-s.coins)
+      row(name+' · '+cost.coins+' мон.',left?'Осталось накопить '+left:'Монет достаточно · '+(Town.afford(s,cost)?'материалы собраны':'собери материалы'))
+      meter(s.coins/cost.coins)
+    }
     if(s.care)row('Уход за '+s.care.days+' сут. · −'+s.care.amount+' мон.',new Date(s.care.date).toLocaleDateString('ru')+' · всего за уход '+s.care.total+' мон.')
-    note('Если тебя нет полные сутки, администрация кормит героя. За каждые полные сутки отсутствия списывается 10 монет. Баланс может стать отрицательным.')
+    row('Уход · '+Life.careRate(s)+' мон. в сутки',Town.houses[s.level]+' · администрация кормит героя за каждые полные сутки отсутствия. Баланс может стать отрицательным.')
+    if(s.level<4)note('После переезда · '+Life.careRate({level:s.level+1})+' мон. в сутки.')
   },'book')
 }
 function meal(){
   openPanel('Перекус',()=>{
-    row('Сытость · '+Math.round(s.fullness)+'%','От 70% герой быстрее ходит. На голодный желудок все действия доступны.')
+    row('Сытость · '+Math.floor(s.fullness)+'%','От 70% герой быстрее ходит. Удар топором −1, валун −3, грядка и улов −2. Для тяжёлой работы нужно поесть. Собирать фрукты и ловить рыбу можно всегда.')
     meter(s.fullness/100)
     let empty=true
     for(const i of Object.keys(Life.food))if(s.bag[i]){
       empty=false
-      btn(illustrated('item',+i,items[i]+' × '+s.bag[i],'Сытость +'+Life.food[i]),'Съесть',()=>{close();save(Life.eat(s,+i))},s.fullness>=99.5)
+      btn(illustrated('item',+i,items[i]+' × '+s.bag[i],'Сытость +'+Life.nutrition(s,i)),'Съесть',()=>{close();save(Life.eat(s,+i))},s.fullness>=99.5)
     }
     if(empty)note('Еды с собой нет. Можно потрясти фруктовое дерево свободной рукой.')
   },'bag')
@@ -1711,11 +2587,12 @@ function kitchen(){
         const msg=Life.cook(s,i);kitchen();save(msg)
       }
       const sub=choices.length===1?requirements(Life.dishes[choices[0]][2]):id===29?'Редис и одна рыба на выбор':'Два сочетания фруктов'
-      const r=illustrated('item',id,items[id]+' · +'+Life.food[id],sub)
+      const r=illustrated('item',id,items[id]+' · +'+Life.nutrition(s,id),sub)
       if(choices.length===1){
         btn(r,'Готовить',()=>make(choices[0]),!Town.afford(s,Life.dishes[choices[0]][2]))
       }else btn(r,'Выбрать',()=>openPanel(items[id],()=>{
-        choices.forEach(i=>{
+        if(id===29&&!Nature.fishes.some(e=>s.bag[e.item]))note('Для ухи нужны редис и рыба.')
+        choices.filter(i=>id!==29||s.bag[Object.keys(Life.dishes[i][2]).at(-1)]).sort((a,b)=>Number(Town.afford(s,Life.dishes[b][2]))-Number(Town.afford(s,Life.dishes[a][2]))).forEach(i=>{
           const cost=Life.dishes[i][2],main=+Object.keys(cost).at(-1)
           btn(illustrated('item',main,items[main],requirements(cost)),'Готовить',()=>make(i),!Town.afford(s,cost))
         })
@@ -1736,11 +2613,45 @@ function guide(){
     btn(row(),'В дневник',()=>journal())
   },'book')
 }
+function storyCard(f,key,here){
+  const event=Stories.status(f,key)
+  const r=row(event.title+' · '+event.index+'/10',event.index===10?event.perk:event.ready?'Есть новая встреча':('Следующая встреча · ♥ '+event.next))
+  if(here&&event.ready)btn(r,'Начать',()=>meeting(f,key,event.index))
+  else if(event.index)btn(r,'Вспомнить',()=>meeting(f,key,0,true))
+}
+function meeting(f,key,index,read=false){
+  const [,title,perk,lines]=Stories.tales[key]
+  const [text,...answers]=lines[index].split('|')
+  const job=Life.jobs[key]
+  openPanel(title,()=>{
+    if(job){
+      const el=lookIcon(job.look,2);el.className='portrait';body.append(el)
+    }else portrait(+key+1)
+    row((job?.name||friends[key].name)+' · Встреча '+(index+1)+'/10')
+    note(text).className='speech'
+    if(read){
+      note('Твой ответ · '+answers[f.story[index]])
+      const r=row()
+      if(index)btn(r,'Назад',()=>meeting(f,key,index-1,true))
+      if(index+1<f.story.length)btn(r,'Дальше',()=>meeting(f,key,index+1,true))
+      return
+    }
+    answers.forEach((answer,i)=>btn(row(),answer,()=>{
+      if(!Stories.answer(f,key,index,i))return
+      save();openPanel(title,()=>{
+        note(text).className='speech'
+        row('Твой ответ',answer)
+        note(index===9?'История завершена · '+perk:'Встреча сохранена в дневнике. Следующая при ♥ '+Stories.status(f,key).next+'.')
+        btn(row(),'Завершить',close)
+      })
+    }))
+  })
+}
 
 </script><script>
 'use strict'
 const hints={
-  axe:'Встань лицом к стволу. Три удара свалят дерево. Пень можно выкопать.',
+  axe:'Встань лицом к стволу. Три удара свалят дерево. Оставь пень на сутки, и дерево вырастет снова.',
   shovel:'Убирает пни и пустые личные грядки. Молодое деревце можно пересадить.',
   hoe:'Вскапывает землю перед тобой. Ищи зелёную клетку за пределами общей территории.',
   pick:'Разбей валун, чтобы получить камни. Через десять минут он восстановится.',
@@ -1770,7 +2681,12 @@ function townHall(tab=0){
       if(s.home){
         note('При переносе все вещи сохранятся. Дом останется на месте до подтверждения.')
         const cost=Town.upgrades[s.level]
-        if(cost)btn(row(Town.houses[s.level+1],requirements(cost)),'Улучшить',()=>exchange('upgrade',0,townHall),!Town.afford(s,cost))
+        if(cost){
+          const [,,cols,rows]=Town.rooms[s.level+1]
+          row(Town.houses[s.level+1]+' · '+cost.coins+' мон.',cols*rows+' мест для мебели · кладовая на '+(12*(s.level+2)+storageBonus())+' предметов')
+          meter(s.coins/cost.coins)
+          btn(row('Для стройки',requirements(cost)),'Улучшить',()=>exchange('upgrade',0,townHall),!Town.afford(s,cost))
+        }else note('Усадьба полностью обустроена.')
       }else note('Иди на запад к мельнице и дальше на северо-запад. За озером сверни с тропы налево, на поляну.')
     }else if(tab===1){
       for(const [id,[name,desc,cost]] of Object.entries(Town.projects)){
@@ -1816,7 +2732,7 @@ function recipes(atMill=false){
     const list=atMill?Town.mill:Town.craft
     if(atMill)note('Смолоть зерно, испечь хлеб или распилить брёвна. За готовым заказом возвращайся сюда.')
     list.forEach(([id,n,cost,sec],i)=>{
-      const r=illustrated(typeof id==='string'?'kit':'item',id,Town.name(id)+(n>1?' × '+n:''),requirements(cost)+(sec?' · '+duration(sec*1000):''))
+      const r=illustrated(typeof id==='string'?'kit':'item',id,Town.name(id)+(n>1?' × '+n:''),requirements(cost)+(sec?' · '+duration(sec*(s.staff.mill?.story?.length===10?750:1000)):''))
       btn(r,atMill?'Заказать':'Создать',()=>exchange(atMill?'mill':'craft',i,back),!Town.afford(s,cost))
     })
   },atMill?'shop':'bag')
@@ -1841,13 +2757,15 @@ function noticeboard(){
     row('Верстак','На юге от ратуши, у площади.')
     row('Мельница на западе',s.job?(s.job.end>Date.now()?'До выдачи · '+duration(s.job.end-Date.now()):'Заказ готов!'):'Мука, выпечка и доски под заказ.')
     row('Маяк на востоке','Морские поставки · сегодня выполнено '+Town.orders.filter((_,i)=>s.shipments[i]===day(Date.now())).length+'/'+Town.orders.length)
+    if(s.projects.atelier)row('Ателье слева от ратуши','Ася · 09:00–21:00')
     if(s.projects.market)row('Киоск Лины','На площади, слева от фонтана.')
     btn(row(),'Просьбы соседей',()=>journal(1))
   },'book')
 }
+function storageBonus(){return s.staff.hall?.story?.length===10?24:0}
 function cupboard(){
   openPanel('Кладовая',()=>{
-    const size=12*(s.level+1),total=Object.values(s.store).reduce((a,b)=>a+b,0)
+    const size=12*(s.level+1)+storageBonus(),total=Object.values(s.store).reduce((a,b)=>a+b,0)
     note('Занято '+total+' из '+size+' мест. С каждым улучшением дома добавится 12 мест.')
     s.bag.forEach((n,i)=>{
       const m=s.store[i]||0
@@ -1882,8 +2800,12 @@ function targetAction(work){
   if(work.group==='woods'&&!v.stump&&id==='shovel'&&!(v.born&&Date.now()-v.born<1800000))return idle
   const label=({axe:'Рубить',shovel:'Выкопать',net:'Поймать',hammer:'Разобрать',pick:'Добыть'})[id]||'Потрясти'
   return [label,()=>{
-    const msg=Town.work(s,work)
-    scene.react('work');save(msg)
+    const now=Date.now()
+    const count=work.group==='woods'&&!s.hand&&Town.capacity[v.id]?Town.remaining(v,now):0
+    const msg=Town.work(s,work,now)
+    if(count&&Town.remaining(v,now)===count-1)scene.shake(v,count-1)
+    else scene.react('work')
+    save(msg)
   }]
 }
 
@@ -2321,7 +3243,7 @@ function Landscape(A,state){
         c.rotate(i*.82-.9)
         poly([0,0,14,-10,31,-8,44,4,27,-1,20,3,19,-1,10,3],i%2?'#7ebb52':'#46a36a','#397a48',1)
       })
-      if(ripe)for(let a of [-6,5])oval(a,-55,6,7,'#ac603b',ink)
+      if(ripe)for(let a of [-6,5].slice(0,ripe))oval(a,-55,6,7,'#ac603b',ink)
     })
   }
   function mill(t){
@@ -2456,7 +3378,7 @@ function Landscape(A,state){
       return
     }
     const age=o.born?now-o.born:Infinity
-    const scale=size*(age<600000?.35:age<1800000?.66:1),ripe=!(o.next>now)
+    const scale=size*(age<600000?.35:age<1800000?.66:1),ripe=Town.remaining(o,now)
     if(id==='pine'||id==='spruce'){
       pine(x,y,scale*(id==='pine'?1.09:.86))
       if(season===0)poly([x-13*scale,y-72*scale,x,y-93*scale,x+13*scale,y-72*scale],'#edfffa')
@@ -2470,7 +3392,7 @@ function Landscape(A,state){
         for(let d of [-1,1])poly([a*12,v+12,a*12+d*19,v-4,a*12+d*28,v,a*12,v+16],'#58a153','#437444')
       }
     })
-    else tree(x,y,ripe&&['cherry','apple','pear','peach'].includes(id),scale,id==='cherry'||season===1&&['pear','peach'].includes(id),t,id,season)
+    else tree(x,y,Town.capacity[id]?ripe:0,scale,id==='cherry'||season===1&&['pear','peach'].includes(id),t,id,season)
     if(o.hits)for(let j=0;j<o.hits;j++)poly([x-5,y-6-j*4,x+4,y-8-j*4],null,cream,2)
   }
   function atlas(canvas,player,mini=false,sky){
@@ -2494,6 +3416,10 @@ function Landscape(A,state){
     if(state.projects.trail)for(const [x,y] of Town.trail)light.glow(x,y,72,sky.light)
     if(state.projects.market)P.flower(87,-243,6,'#ef7c91')
     for(const o of state.objects)if(o.id==='lamp')light.glow(o.x,o.y,64,sky.light)
+    if(state.projects.atelier){
+      P.oval(0,168,41,41,'#bb527a',ink,4)
+      P.poly([-13,145,-31,156,-23,169,-16,165,-16,187,16,187,16,165,23,169,31,156,13,145,0,153],'#fff4d5')
+    }
     if(mini&&state.home)iconsHome(state.home)
     function iconsHome({x,y}){P.oval(x,y,51,51,'#ffb243',ink,5);IslandSigns(P).badge(0,x,y,3.8)}
     if(mini){
@@ -2607,6 +3533,102 @@ function Tent(A,light,signs){
 
 </script><script>
 'use strict'
+function Homes(A,state,signs,lighting){
+  const {c,group,box,oval,poly,label,flower,furniture}=A
+  const ink='#623d34',cream='#fff0c8',gold='#ffd379'
+  function bounds(){
+    const [w,h,cols,rows]=Town.rooms[state.level]
+    const x=180-w/2,y=311-h/2,wall=[0,104,116,132,147][state.level]
+    return {x,y,w,h,cols,rows,top:y+wall,bottom:y+h}
+  }
+  function clamp(x,y){
+    const b=bounds()
+    return [Math.max(b.x+17,Math.min(343-b.x,x)),Math.max(b.top+18,Math.min(b.bottom-12,y))]
+  }
+  function draw(sky,hit){
+    const level=state.level
+    const {x,y,w,h,cols,rows,top,bottom}=bounds()
+    const accent=['','#a35537','#438d82','#6377aa','#9c485b'][level]
+    const wall=['#ffdbab','#bfe1d7','#f2c7ce'][state.wall],floor=['#ecb97c','#ba835e','#f2d6ae'][state.floor]
+    box(x-8,y-7,w+16,h+19,13,'#583832',ink,3)
+    box(x-6,y-6,w+12,h+12,12,level===4?gold:'#d39254',ink,2)
+    box(x,y,w,h,7,wall,ink,2)
+    if(level===1){
+      for(let j=0;j<8;j++)box(x,y+j*13,w,13,4,'#a24e222b','#a15e39',1)
+    }else{
+      for(let a=x+6;a<x+w-6;a+=14)box(a,y+2,4,top-y,2,'#fff6d955')
+      for(let a=x+12;a<x+w;a+=27)if(level>=3)flower(a,y+12,.92,accent)
+    }
+    const step=(bottom-top)/((rows+1)*3)
+    for(let i=0;i<(rows+1)*3;i++){
+      const v=top+i*step
+      box(x,v,w,step,1,floor,'#935e4277',1)
+      for(let a=x+17+(i%3)*24;a<x+w;a+=90)box(a,v,1,step,0,'#80544255')
+    }
+    box(x,top-5,w,7,2,accent,ink)
+    const mid=(top+bottom)/2
+    if(level===1||level===3){
+      oval(180,mid,w*.38,(bottom-top)*.36,accent,cream,3)
+      oval(180,mid,w*.35,(bottom-top)*.32,null,gold,2)
+      if(level===3)for(let d of [-1,1])flower(180+80*d,mid,2,cream)
+    }else{
+      const rw=w*.72,rh=(bottom-top)*.72
+      box(180-rw/2,mid-rh/2,rw,rh,level===2?18:5,accent,cream,4)
+      box(186-rw/2,mid-rh/2+6,rw-12,rh-12,9,null,gold,1.8)
+      for(let a of [-1,1])for(let b of [-1,1])flower(180+a*(rw/2-20),mid+b*(rh/2-20),1.6,cream)
+      if(level===4)for(let r of [44,32])poly([180,mid-r,180+r,mid,180,mid+r,180-r,mid,180,mid-r],null,gold,2)
+    }
+    const wy=(top+y)/2-8
+    for(const wx of level>=3?[131,229]:[180]){
+      const r=level===1?22:27
+      box(wx-r-3,wy-r-4,2*r+6,2*r+10,level===4?25:7,cream,ink,2)
+      box(wx-r,wy-r,2*r,2*r,level===4?22:4,'#99d6dc')
+      lighting.tint(sky,wx-r,wy-r,2*r,2*r)
+      box(wx-2,wy-r,4,2*r,1,cream);box(wx-r,wy-2,2*r,4,1,cream)
+      if(level>1)for(const d of [-1,1]){
+        const a=wx+d*(r+3)
+        poly([a-8,wy-r-6,a+8,wy-r-6,a+3*d,wy+9,a+8,wy+r+4,a-8,wy+r+4,a,wy+9],accent,ink,1)
+        box(a-5,wy+6,11,4,2,gold)
+      }
+    }
+    if(level===4){
+      poly([180,y,180,y+38],null,ink,2)
+      for(let d of [-1,0,1]){oval(180+d*14,y+38-Math.abs(d)*5,6,9,gold,ink);lighting.glow(180+d*14,y+34,30,.6)}
+    }
+    const left=x+36,right=360-left
+    group(left,top-9,level===1?.83:1,()=>{
+      box(-27,-73,54,73,6,'#ad6847',ink,2)
+      for(let d of [-1,1]){
+        box(d*12-11,-68,22,63,4,'#edb573',ink);oval(d*12,-45,8,17,'#acdee0',ink)
+        oval(d*5,-19,2,2,gold,ink)
+      }
+      box(-31,-77,62,8,3,'#da9a56',ink)
+    })
+    group(right,top-7,.89,()=>{
+      box(-28,-48,56,48,6,accent,ink,2);box(-21,-37,42,30,6,'#584449',ink)
+      box(-32,-52,64,7,3,cream,ink);box(-17,-72,34,20,7,'#eb7654',ink)
+      box(-20,-75,40,5,2,cream,ink);oval(0,-78,5,4,ink)
+    })
+    for(const [a,text,key,icon] of [[left,'Гардероб','closet',8],[180,'Интерьер','decor',0],[right,'Кухня','kitchen',2]]){
+      group(a,top-7,level===1?.7:.86,()=>signs.plaque(0,0,text,icon))
+      hit(a,top-43,Math.min(78,w/3),91,key,0,a,top+22)
+    }
+    const dx=(w-14)/cols,dy=(bottom-top-43)/rows
+    state.room.forEach((v,i)=>{
+      const a=x+7+dx*(i%cols+.5),b=top+13+dy*(1+Math.floor(i/cols))
+      if(v===null){oval(a,b-14,10,9,'#fff9dc96');label('+',a,b-10,15)}
+      else furniture(a,b,v)
+      hit(a,b-23,dx-3,dy-1,'place',i,a,b+4)
+    })
+    lighting.tint(sky,x,y,w,h,.17)
+    signs.plaque(180,bottom+16,'На остров',8)
+    hit(180,bottom+15,118,46,'exit',0,180,bottom-12)
+  }
+  return {draw,clamp,bounds}
+}
+
+</script><script>
+'use strict'
 function Scene(canvas,state){
 const A=Painter(canvas),{c,box,oval,poly,label,actor,flower,tree,cottage,stand,fruit,furniture}=A
 c.scale(3,3)
@@ -2629,7 +3651,7 @@ function workTarget(){
   for(const group of groups)state[group].forEach((v,i)=>{
     const [x,y]=group==='beds'?v:[v.x,v.y]
     if(group==='beds'&&(state.plots[i]))return
-    if(group==='bugs'&&v.next>Date.now())return
+    if(group==='bugs'&&!Nature.insectAt(state,i,Date.now()))return
     const dx=x-player.x,dy=y-player.y,d=Math.hypot(dx,dy)
     const dot=dx*dir[0]+dy*dir[1]
     if(d>50||dot< -5)return
@@ -2667,6 +3689,25 @@ function nearby(){
   return spots.filter(a=>!['plot','well','post','focus'].includes(a.key)&&distance(a)<34)
     .sort((a,b)=>distance(a)-distance(b))[0]||(work?{key:'work',work}:null)
 }
+const drops=[]
+function shake(v,index){
+  const start=performance.now()
+  const [x,y]=A.branchPoint(v,index,start/1000,skySeason())
+  drops.push({v,x,y,start,item:Town.species[v.id][1]})
+  react('work')
+}
+function skySeason(){return Math.floor((new Date().getMonth()+1)%12/3)}
+function drawDrops(t){
+  while(drops.length&&t*1000-drops[0].start>=660)drops.shift()
+  for(const drop of drops){
+    const u=Math.max(0,(t*1000-drop.start)/660)
+    const f=Math.min(1,u/.62),b=(1-Math.cos(Math.PI*Math.max(0,u-.62)/.38))/2
+    const x=drop.x+(player.x-drop.x)*b
+    const y=drop.y+(drop.v.y-6-drop.y)*f*f+(player.y-drop.v.y-10)*b-12*Math.sin(b*Math.PI)
+    fruit(x,y,drop.item,.8*drop.v.size*(1-b*.75))
+    if(b>.45)label('+1',x+9,y-12,11,'#fff8c9')
+  }
+}
 function react(key,id){
   effect={key,id,start:performance.now(),x:player.x,y:player.y}
 }
@@ -2695,9 +3736,9 @@ function hero(t){
   }
   if(age<0||age>=1)return
   const e=effect
-  if(e.key==='pick'||e.key==='shake'||e.key==='fish'){
+  if(e.key==='pick'||e.key==='fish'){
     fruit(e.x,e.y-68-22*bounce,e.id,1.45)
-    label(e.key==='shake'?'+2':'+1',e.x+20,e.y-70-22*bounce,12,'#fff8c9')
+    label('+1',e.x+20,e.y-70-22*bounce,12,'#fff8c9')
   }
   if(e.key==='gift'||e.key==='quest'){
     label('♥',e.x,e.y-57-age*36,23,'#e75462')
@@ -2724,7 +3765,7 @@ function drawResident(r,x,y,t){
 function registerHit(x,y,w,h,key,id=0,tx=x,ty=y+20){spots.push({x,y,w,h,key,id,tx,ty})}
 function island(t,now,view,background){
 const hit=background?()=>{}:registerHit
-const season=Math.floor((new Date(now).getMonth()+1)%12/3)
+const season=skySeason()
 land.base(view.x,view.y-extra,season,640+extra*2)
 layers=[]
 function add(x,y,paint,occlusion=68){
@@ -2732,7 +3773,8 @@ function add(x,y,paint,occlusion=68){
     layers.push({x,y,paint,occlusion})
 }
 land.objects(add,t,sky)
-add(-1250,-810,()=>art.falls(t))
+// The entire pool is terrain, including the side banks beside the rocks.
+if(Math.abs(view.x+180-Island.falls[0])<320&&Math.abs(view.y+320-Island.falls[1])<485+extra)art.falls(t)
 hit(-330,108,110,153,'mill',0,-330,206)
 hit(756,-319,90,160,'beacon',0,756,-218)
 if(state.job)add(-330,165,()=>signs.plaque(-330,155,state.job.end<=now?'Готово':'Помол',2))
@@ -2774,6 +3816,10 @@ Island.houses.forEach(([x,y],i)=>{
 add(...well,()=>A.drawWell(...well,t))
 hit(well[0],well[1]-31,55,72,'well',0,well[0]-27,well[1]+10)
 for(const [x,y,index] of Island.posts)hit(x,y-30,91,47,'post',index)
+if(state.projects.atelier){
+  add(0,202,()=>art.atelier(0,202,sky))
+  hit(0,159,92,95,'atelier',0,0,218)
+}
 add(106,202,()=>art.hall(state,sky))
 hit(106,159,110,120,'hall',0,108,222)
 add(258,202,()=>stand(258,202))
@@ -2787,7 +3833,15 @@ function aim(v,group,i,h){
 }
 state.woods.forEach((v,i)=>{
   const {x,y}=v
-  add(x,y,()=>land.plant(v,now,t,season))
+  add(x,y,()=>{
+    const drop=drops.findLast(d=>d.v===v)
+    const u=drop?(t*1000-drop.start)/340:1
+    if(u>=0&&u<1)A.group(x,y,1,()=>{
+      c.rotate(Math.sin(4*Math.PI*u)*.115*(1-u))
+      c.translate(-x,-y);land.plant(v,now,t,season)
+    })
+    else land.plant(v,now,t,season)
+  })
   if(!background&&Math.abs(x-player.x)<=300&&Math.abs(y-player.y)<=540+extra)aim(v,'woods',i,v.stump?18:62)
 })
 state.rocks.forEach((v,i)=>{
@@ -2795,9 +3849,10 @@ state.rocks.forEach((v,i)=>{
   if(Math.abs(v.x-player.x)<255&&Math.abs(v.y-player.y)<475+extra)aim(v,'rocks',i,19)
 })
 state.bugs.forEach((v,i)=>{
-  if(v.next>now)return
+  const bug=Nature.insectAt(state,i,now)
+  if(!bug)return
   add(v.x,v.y,()=>A.group(v.x+9*Math.sin(t*2),v.y-26+Math.sin(t*4)*6,1,()=>{
-    c.scale(.72+Math.sin(t*12)*.28,.83);art.butterfly(i%3)
+    c.scale(.72+Math.sin(t*12)*.28,.83);art.butterfly(bug.index)
   }))
   if(state.hand?.id==='net')aim(v,'bugs',i,40)
 })
@@ -2838,6 +3893,7 @@ for(const layer of layers.sort((a,b)=>a.y-b.y)){
   layer.paint()
   c.globalAlpha=1
 }
+if(!background)drawDrops(t)
 if(spot){
   const {x,y,id,reason}=spot,home=id==='home',color=reason?'#e96156':'#4cba80'
   const w=home?68:20,h=home?54:20,b=home?y-30:y
@@ -2849,7 +3905,10 @@ if(spot){
   c.globalAlpha=1
 }
 }
-const inTent=()=>room&&!building&&host<0&&state.level===0
+const ownHome=()=>room&&!building&&host<0
+const inTent=()=>ownHome()&&state.level===0
+const homes=Homes(A,state,signs,lighting)
+const homeRoom=()=>inTent()?tent:homes
 const tent=Tent(A,lighting,signs)
 function interior(t,hit){
 box(0,-extra,360,640+extra*2,0,'#855640')
@@ -2862,27 +3921,6 @@ for(let x of [22,338])for(let y of [93,529])oval(x,y,3,3,'#f9d38c','#7d4930',1)
 box(13,86,334,450,18,'#503838')
 if(building)return workplaces.room(building,t,sky,hit)
 if(host>=0)return visits.room(host,people[host],t,sky,hit,drawResident)
-box(19,92,322,151,12,['#ffdcb1','#c4e7df','#f7cdda'][state.wall])
-for(let x=26;x<340;x+=18)box(x,95,5,145,2,state.level===1?'#bd794f66':'#ffffff33')
-for(let a of [180]){
-box(a-35,123,70,83,10,'#8acfe2','#9c623f',5)
-lighting.tint(sky,a-32,126,64,77)
-box(a-3,124,6,81,1,'#fff4d4');box(a-34,164,68,6,1,'#fff4d4');box(a-41,202,82,8,2,'#c08554')
-}
-if(state.level>=3)for(let x of [130,230]){
-  box(x-11,115,22,93,9,state.level===3?'#5eafa3':'#bd6f87','#895044',1)
-  box(x-12,166,24,7,2,'#ffde72')
-}
-for(let i=0;i<11;i++)box(19,230+i*27,322,27,2,['#e7af75','#bc825d','#efcd9f'][state.floor],'#94644a',1)
-oval(180,380,121,94,'#da7964','#fff3c9',6);oval(180,380,110,84,null,'#ffc68d',3)
-state.room.forEach((v,i)=>{let x=71+i%3*109,y=289+Math.floor(i/3)*68
-if(v===null){oval(x,y-19,12,12,'#fff9dc96');label('+',x,y-14,16)}else furniture(x,y,v)
-hit(x,y-23,100,66,'place',i,x+(x>180?-51:51),y+9)})
-lighting.tint(sky,19,93,322,431,.26)
-for(const x of [154,206])poly([x,96,x,150],null,'#855640',2)
-workplaces.home(hit)
-signs.plaque(180,156,'Интерьер',0);hit(180,153,95,52,'decor',0,180,302)
-signs.plaque(180,546,'На остров',8);hit(180,540,130,50,'exit',0,180,503)
 }
 let moving=false
 function cancel(){target=null;path=[];waypoint=null;moving=false}
@@ -2900,9 +3938,9 @@ function move(dt,run,axis){
   let [vx,vy]=axis
   const speed=state.fullness>=70?202:185, len=Math.hypot(vx,vy)
   moving=false
-  if(len&&inTent()){
+  if(len&&ownHome()){
     cancel();face(vx,vy)
-    const [x,y]=tent.clamp(player.x+vx/len*dt*speed,player.y+vy/len*dt*speed)
+    const [x,y]=homeRoom().clamp(player.x+vx/len*dt*speed,player.y+vy/len*dt*speed)
     player={x,y};moving=true
   }
   if(len&&building){
@@ -2981,9 +4019,13 @@ function draw(ms,run,axis=[0,0]){
       exterior(t,now,{x:door.x-180,y:door.y-324},true)
       box(0,-extra,360,640+extra*2,0,'#192b412e')
       tent.draw(sky,registerHit)
+    }else if(ownHome()){
+      box(0,-extra,360,640+extra*2,0,'#573d39')
+      for(let i=-extra;i<640+extra;i+=23)box(0,i,360,22,1,'#694740')
+      homes.draw(sky,registerHit)
     }else interior(t,registerHit)
     hero(t)
-    return building?Life.jobs[building].title:host>=0?'В гостях':inTent()?'Палатка':'Дома'
+    return building?Life.jobs[building].title:host>=0?'В гостях':Town.houses[state.level]
   }
   const follow=1-Math.exp(-dt*12)
   camera.x+=(player.x-180-camera.x)*follow
@@ -3039,8 +4081,8 @@ function tap(x,y){
   }
   if(a?.key==='post')go(Island.places[a.id])
   else if(a)travel(a)
-  else if(inTent()){
-    const [tx,ty]=tent.clamp(x,y)
+  else if(ownHome()){
+    const [tx,ty]=homeRoom().clamp(x,y)
     travel({tx,ty})
   }
   else if(building)travel({tx:Math.min(260,Math.max(100,x)),ty:Math.max(300,Math.min(511,y))})
@@ -3051,14 +4093,14 @@ function enter(v,id=-1){
   const outside=doorstep()
   building=v&&typeof id==='string'?id:null
   room=v;host=v&&!building?id:-1;cancel();dir=[0,1]
-  player=v?{x:180,y:inTent()?417:511}:outside
+  player=v?{x:180,y:ownHome()?(inTent()?417:homes.bounds().bottom-12):511}:outside
   camera={x:player.x-180,y:player.y-324}
 }
 function go([name,tx,ty]){
   if(room)enter(false)
   travel({tx,ty},name)
 }
-return {get building(){return building},preview,build(){return Town.build(state,position(),dir)},setLine(value){line=value},draw,tap,cancel,enter,go,nearby,position,react,atlas:(el,mini)=>land.atlas(el,room?doorstep():player,mini,Village.snapshot(Date.now()).sky)}
+return {shake,get building(){return building},preview,build(){return Town.build(state,position(),dir)},setLine(value){line=value},draw,tap,cancel,enter,go,nearby,position,react,atlas:(el,mini)=>land.atlas(el,room?doorstep():player,mini,Village.snapshot(Date.now()).sky)}
 }
 
 </script>
@@ -3119,9 +4161,10 @@ const icon=(()=>{
 'use strict'
 // Distances in the channel are normalized, with zero at the bottom.
 const Fishing=(()=>{
-  function start(spot,random=Math.random){
-    const roll=random()
-    return {spot,phase:'cast',time:0,wait:1.2+random()*2.2,species:roll<.60?0:roll<.91?1:2,
+  const N=typeof module==='undefined'?Nature:require('./nature.js')
+  function start(spot,random=Math.random,now=Date.now(),state){
+    const entry=N.draw(N.fishes,spot.zone||'pier',now,random())
+    return {spot,bonus:state?.pals[2].story?.length===10?.04:0,biteTime:state?.staff.beacon?.story?.length===10?2.5:1.8,phase:'cast',time:0,wait:1.2+random()*2.2,species:entry.index,difficulty:entry.rank,
       fish:.43,goal:.43,zone:.37,speed:0,progress:.36,turn:.6,pressed:false,random}
   }
   function change(f,phase){f.phase=phase;f.time=0}
@@ -3130,15 +4173,15 @@ const Fishing=(()=>{
     else if(f.phase==='wait'){change(f,'early');return}
     if(f.phase==='fight')f.pressed=true
   }
-  const span=f=>[.32,.29,.26][f.species]
+  const span=f=>[.32,.29,.26,.23][f.difficulty]+f.bonus
   const aligned=f=>Math.abs(f.fish-f.zone)<=span(f)/2
   function step(f,dt){
     f.time+=dt
     if(f.phase==='cast'&&f.time>=.48)change(f,'wait')
     else if(f.phase==='wait'&&f.time>=f.wait)change(f,'bite')
-    else if(f.phase==='bite'&&f.time>=1.8)change(f,'miss')
+    else if(f.phase==='bite'&&f.time>=f.biteTime)change(f,'miss')
     else if(f.phase==='fight'){
-      const difficulty=f.species,radius=span(f)/2
+      const difficulty=f.difficulty,radius=span(f)/2
       f.turn-=dt
       if(f.turn<=0){
         f.turn=1.35+f.random()*.95-.19*difficulty
@@ -3171,7 +4214,7 @@ if(typeof module!=='undefined')module.exports=Fishing
 </script><script>
 'use strict'
 // Fishing stays in the scene. The overlay handles only the reel and its controls.
-function Angler(scene,onCatch){
+function Angler(scene,onCatch,state){
   const root=document.querySelector('#angler'),main=root.parentElement
   const control=root.querySelector('#reel'),title=root.querySelector('strong')
   const gauge=root.querySelector('canvas'),status=root.querySelector('small')
@@ -3189,7 +4232,7 @@ function Angler(scene,onCatch){
     if(game||!spot)return
     release()
     document.activeElement?.blur()
-    game=Fishing.start(spot)
+    game=Fishing.start(spot,Math.random,Date.now(),state)
     previous=performance.now();phase=''
     scene.setLine(game)
     main.classList.add('fishing')
@@ -3237,7 +4280,7 @@ function Angler(scene,onCatch){
     box(18,top,42,span*h,10,inside?'#a6ef68de':'#50bb798f',inside?'#fffbd1':'#9afb9b',2)
     for(const k of [top+6,top+span*h-6])box(31,k,16,2,1,'#fcffe6')
     oval(39,y(f.fish)+4,16,7,'#162a3942')
-    fruit(38,y(f.fish),4+f.species,1.56)
+    fruit(38,y(f.fish),Nature.fishes[f.species].item,1.56)
     box(65,32,14,252,7,'#4e302b','#ffd483',1)
     const progress=Math.max(0,Math.min(1,f.progress))
     box(67,282-progress*h,10,progress*h,5,inside?'#c3ef68':'#ffb456')
@@ -3308,6 +4351,101 @@ function Angler(scene,onCatch){
 
 </script><script>
 'use strict'
+function style(){
+  const draft=s.look.slice()
+  openPanel(creating?'Твой герой':'Гардероб',()=>{
+    const canvas=document.createElement('canvas')
+    canvas.width=300;canvas.height=290;canvas.className='portrait';body.append(canvas)
+    const a=Painter(canvas)
+    const input=document.createElement('input');input.value=s.name;input.maxLength=14;row('Имя').append(input)
+    const gender=row();gender.classList.add('hats')
+    ;['Девочка','Мальчик'].forEach((label,i)=>btn(gender,label,()=>{draft[4]=i;update()}))
+    const panel=document.createElement('div')
+    body.append(panel)
+    let tab=0
+    const switcher=row();switcher.classList.add('hats');body.insertBefore(switcher,panel)
+    ;['Внешность','Наряды','Шляпы'].forEach((name,i)=>btn(switcher,name,()=>{tab=i;update()}))
+    function choices(slot,ids,names,colors){
+      const strip=document.createElement('div');strip.className=colors?'swatches':'looks'
+      panel.append(strip)
+      for(const id of ids){
+        const b=btn(strip,'',()=>{draft[slot]=id;update()})
+        b.ariaLabel=names?.[id]||'Оттенок '+(id+1)
+        if(colors)b.style.background=colors[id]
+        else{
+          const look=draft.slice();look[slot]=id
+          if(slot===5)look[3]=3
+          b.append(lookIcon(look,slot))
+        }
+        b.classList.toggle('selected',draft[slot]===id)
+      }
+    }
+    function caption(text){const el=document.createElement('small');el.textContent=text;panel.append(el)}
+    function update(){
+      for(const [strip,index] of [[gender,draft[4]],[switcher,tab]])Array.from(strip.children).forEach((b,i)=>b.classList.toggle('selected',i===index))
+      a.c.clearRect(0,0,300,290);a.actor(150,262,0,draft,0,4)
+      panel.replaceChildren()
+      if(!tab){
+        const cuts=Fashion.haircuts[draft[4]]
+        caption('Причёска · '+cuts[draft[5]])
+        choices(5,cuts.map((_,i)=>i),cuts)
+        caption('Цвет волос')
+        choices(0,a.hair.map((_,i)=>i),null,a.hair)
+        caption('Тон кожи')
+        choices(1,a.skin.map((_,i)=>i),null,a.skin)
+      }else{
+        const slot=tab+1,names=slot===2?Fashion.shirts:Fashion.hats
+        caption(names[draft[slot]])
+        choices(slot,s.wardrobe[slot],names)
+        caption(s.projects.atelier?'Новые вещи ищи у Аси в ателье.':'Ателье можно построить через проекты ратуши.')
+      }
+    }
+    update()
+    btn(row(),creating?'На остров':'Готово',()=>{
+      const first=creating
+      s.name=input.value.trim()||s.name;s.look=draft;creating=false;$('#close').hidden=false
+      if(first)s.lastSeen=Date.now()
+      close();save(first?'Добро пожаловать! План дома в рюкзаке':'Образ сохранён')
+    })
+  },'shirt')
+}
+function lookIcon(look,slot){
+  const el=document.createElement('canvas')
+  el.width=el.height=144
+  const p=Painter(el)
+  p.actor(72,slot===2?132:174,0,look,0,slot===2?2.08:2.86)
+  return el
+}
+function boutique(slot=2,id=Fashion.prices[slot].findIndex(price=>price>0)){
+  if(!s.projects.atelier||scene.building!=='atelier'||!Life.shift('atelier').open)return
+  openPanel('Ателье · '+s.coins+' мон.',()=>{
+    const draft=s.look.slice();draft[slot]=id
+    const names=slot===2?Fashion.shirts:Fashion.hats
+    const image=lookIcon(draft,2);image.className='portrait';body.append(image)
+    const strip=row();strip.classList.add('hats')
+    ;['Одежда','Шляпы'].forEach((text,i)=>btn(strip,text,()=>boutique(i+2)).classList.toggle('selected',i+2===slot))
+    const rack=document.createElement('div');rack.className='looks rack';body.append(rack)
+    Fashion.prices[slot].forEach((price,j)=>{
+      if(!price)return
+      const look=draft.slice();look[slot]=j
+      const b=btn(rack,'',()=>boutique(slot,j))
+      b.ariaLabel=names[j];b.append(lookIcon(look,slot))
+      const label=document.createElement('small')
+      label.textContent=s.wardrobe[slot].includes(j)?'✓':Fashion.cost(s,slot,j)
+      b.append(label);b.classList.toggle('selected',id===j)
+    })
+    const price=Fashion.cost(s,slot,id),owned=s.wardrobe[slot].includes(id)
+    btn(row(names[id],owned?'В гардеробе':'Стоимость · '+price+' мон.'),owned?'Куплено':'Купить',()=>{
+      if(scene.building==='atelier'&&Life.shift('atelier').open&&Fashion.buy(s,slot,id)){
+        save('Покупка в домашнем гардеробе');boutique(slot,id)
+      }
+    },owned||s.coins<price)
+    note('Здесь можно примерить вещи. Переодеться можно дома.')
+  },'shirt')
+}
+
+</script><script>
+'use strict'
 // Included only by the dedicated build. Keep the key stable across releases.
 globalThis.RosyEdition={
   key:'rosy-cove-liza',
@@ -3353,6 +4491,10 @@ try{s=JSON.parse(storage.read())}catch{saveError=true}
 if(s&&s.version<3){
   try{if(!localStorage.getItem(saveKey('before-town')))localStorage.setItem(saveKey('before-town'),JSON.stringify(s))}catch{saveError=true}
 }
+if(s?.version===5){
+  const key=saveKey('before-album')
+  try{if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(s))}catch{saveError=true}
+}
 if(s?.version===4){
   const key=saveKey('before-starter-change')
   try{if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(s))}catch{saveError=true}
@@ -3374,7 +4516,7 @@ if(edition?.patches?.length){
 }
 const away=Life.settle(s,Date.now())
 const scene=Scene(map,s)
-const angler=Angler(scene,f=>act('fish',f.species,f))
+const angler=Angler(scene,f=>act('fish',f.species,f),s)
 // Some standalone iPhones report a dynamic viewport one status bar short.
 function fitIsland(){
   const root=document.documentElement
@@ -3408,14 +4550,13 @@ try{storage.write(s);saveError=false}catch{saveError=true}
 hud();if(msg||saveError)toast(saveError?'Браузер запрещает сохранения':msg)
 }
 function act(key,i,j){
-  const before=s.plots[i],harvest=s.harvest,water=s.water,apples=s.bag[3],points=s.pals[i]?.points
+  const before=s.plots[i],harvest=s.harvest,water=s.water,points=s.pals[i]?.points
   const msg=World.act(s,key,i,Date.now(),j,scene.position())
   if(key==='hold')Life.remember(s)
   if(harvest<s.harvest)scene.react('pick',World.produce(before.id))
   if(key==='plant'&&!before&&s.plots[i])scene.react(key,j)
   if(water!==s.water)scene.react(key)
-  if(key==='shake'&&apples<s.bag[3])scene.react(key,3)
-  if(key==='fish'&&msg)scene.react(key,i+4)
+  if(key==='fish'&&msg)scene.react(key,Nature.fishes[i].item)
   if((key==='quest'||key==='gift')&&s.pals[i].points>points)scene.react(key,i)
   save(msg)
 }
@@ -3426,8 +4567,32 @@ $('#clock').classList.toggle('night',night)
 $('#clock').innerHTML='<span>'+icon(night?'moon':'sun')+'</span><div><b>'+d.toTimeString().slice(0,5)+'</b><small>'+d.toLocaleDateString('ru',{weekday:'short',day:'numeric',month:'short'})+'</small></div>'
 $('#money').innerHTML=icon('coin')+s.coins
 $('#money').classList.toggle('debt',s.coins<0)
-const sat=$('#satiety'),full=Math.round(s.fullness)
-sat.innerHTML='<i><em style="width:'+full+'%"></em></i>'+full+'%'
+const sat=$('#satiety'),full=Math.floor(s.fullness)
+if(sat.dataset.full!==String(full)){
+  sat.dataset.full=full
+  sat.replaceChildren()
+  const gauge=document.createElement('canvas')
+  gauge.width=360;gauge.height=108
+  const a=Painter(gauge)
+  a.group(0,0,3,()=>{
+    a.box(3,5,114,27,13,'#895238','#58342c',1.8)
+    a.box(3,3,114,26,13,'#fff0c1','#683b2d',1.6)
+    a.box(16,6,98,20,10,'#684133')
+    for(let i=0;i<5;i++){
+      const x=26+i*12,n=Math.min(1,Math.max(0,full/20-i))
+      a.box(x,9,10,14,4,'#452f29')
+      if(n){
+        a.box(x,23-14*n,10,14*n,4,full<25?'#ff785e':full<70?'#ffc458':'#a7d95f')
+        if(n>.4)a.box(x+2,25-14*n,6,2,1,'#fff5b4')
+      }
+    }
+    a.oval(14,16,13,13,'#ffcb71','#603e40',1.6)
+    a.oval(14,16,10.6,10.6,'#fff7cf')
+    a.fruit(14,17,3,.85)
+    a.label(full+'%',99,20,10,'#fff4d8')
+  })
+  sat.append(gauge)
+}
 sat.ariaLabel='Сытость '+full+'% · перекус'
 sat.classList.toggle('hungry',full<25)
 const quick=$('#quick'),prev=Life.previous(s)
@@ -3448,7 +4613,7 @@ if(s.hand){
   hand.replaceChildren(sprite(type,id),count)
   hand.ariaLabel='В руке · '+handName(type,id)+' '+count.textContent
 }
-$('#book').classList.toggle('ready',s.harvest>=3&&!s.claimed)
+$('#book').classList.toggle('ready',s.harvest>=3&&!s.claimed||[...s.pals,...Object.values(s.staff)].some(f=>f.pending?.length)||Nature.awards[s.prizes]?.[0]<=Nature.entries.filter(e=>Nature.count(s,e)).length)
 }
 function close(){if(creating&&!modal.hidden)return;modal.hidden=true;toast('')}
 function openPanel(title,fn,art=''){
@@ -3534,7 +4699,7 @@ function actionAtFeet(){
     }
   }
   if(['well','pump'].includes(near.key))return s.hand?.type==='can'?['Набрать',()=>act('refill'),'can']:idle
-  const labels={stash:'Запасы',staff:'Говорить',projects:'Проекты',emblem:'Символы',closet:'Гардероб',kitchen:'Готовить',table:'Создать',hall:'Войти',mill:'Войти',beacon:'Войти',board:'Новости',market:'Киоск',visit:'В гости',tree:'Яблоки',home:'Войти',exit:'Выйти',shop:'Войти',friend:'Говорить',place:'Мебель',decor:'Интерьер'}
+  const labels={atelier:'Войти',stash:'Запасы',staff:'Говорить',projects:'Проекты',emblem:'Символы',closet:'Гардероб',kitchen:'Готовить',table:'Создать',hall:'Войти',mill:'Войти',beacon:'Войти',board:'Новости',market:'Киоск',visit:'В гости',tree:'Яблоки',home:'Войти',exit:'Выйти',shop:'Войти',friend:'Говорить',place:'Мебель',decor:'Интерьер'}
   return [labels[near.key],()=>actions[near.key](near.id)]
 }
 function interact(){
@@ -3552,20 +4717,45 @@ function refreshAction(){
   else el.innerHTML=icon(art||'use')
   const label=document.createElement('b');label.textContent=name;el.append(label)
 }
-function shop(tab=0){openPanel('Лавка · '+s.coins+' мон.',()=>{
-  tabs(['Семена','Продать','Мебель'],tab,shop)
-  if(!tab)crops.forEach((a,i)=>btn(illustrated('seed',i,a.name+' × '+s.seeds[i],a.minutes+' мин'),'Купить · '+a.cost,()=>{act('buy',i);shop(0)},s.coins<a.cost))
-  if(!tab)for(const id of Object.keys(Town.species)){
-    btn(illustrated('kit',id,Town.kits[id],'В запасе × '+(s.kits[id]||0)),'Купить · 8',()=>exchange('sapling',id,()=>shop()),s.coins<8)
+function shop(tab=0,offset=0){
+  function offer(type,id,name,sub,price,buy,locked=false){
+    const r=illustrated(type,id,name,sub)
+    r.classList.add('goods')
+    btn(r,(locked?'Цена':'Купить')+' · '+price,()=>{
+      const y=body.scrollTop
+      buy()
+      shop(tab,y)
+    },locked||s.coins<price)
   }
-  if(tab===1)inventory(true)
-  if(tab===2)furniture.forEach((a,i)=>btn(illustrated('furniture',i,a,'В запасе × '+s.stock[i]),'Купить · '+costs[i],()=>{act('order',i);shop(2)},s.coins<costs[i]))
-},'shop')}
+  openPanel('Лавка · '+s.coins+' мон.',()=>{
+    tabs(['Семена','Саженцы','Продать','Мебель'],tab,shop)
+    body.lastElementChild.classList.add('shelves')
+    if(tab===0)World.seedOrder.forEach((i,k)=>{
+      const a=crops[i],locked=s.harvest<a.unlock
+      if(k%5===0){
+        const title=['Первые грядки','Огород','Ферма','Большой урожай'][k/5]
+        note(title+(locked?' · собрано '+s.harvest+' из '+a.unlock:' · доступно')).className='tier'
+      }
+      const time=a.minutes<60?a.minutes+' мин':Math.floor(a.minutes/60)+' ч'+(a.minutes%60?' '+a.minutes%60+' мин':'')
+      const value=World.sale(s,a.item)
+      offer('seed',i,a.name+' × '+s.seeds[i],time+' · продажа '+value+' мон. (+'+(value-a.cost)+')',a.cost,()=>act('buy',i),locked)
+    })
+    if(tab===1)for(const [id,price] of Object.entries(Town.saplings)){
+      const [name,item]=Town.species[id]
+      if(id==='birch'||id==='apple')note(id==='apple'?'Плодовые деревья':'Деревья и бамбук').className='tier'
+      const sub=items[item]+' · '+World.sale(s,item)+' мон.'+(Life.food[item]?' · сытость +'+Life.nutrition(s,item)+' · каждые 3 ч':' · раз в сутки')
+      offer('kit',id,name+' × '+(s.kits[id]||0),sub,price,()=>save(Town.trade(s,'sapling',id)))
+    }
+    if(tab===2)inventory(true)
+    if(tab===3)costs.forEach((price,i)=>offer('furniture',i,furniture[i],'В запасе × '+s.stock[i],price,()=>act('order',i)))
+  },'shop')
+  body.scrollTop=offset
+}
 function inventory(sell,tab){
   if(sell){
     if(!s.bag.some(Boolean))note('Здесь пока пусто. Собери яблоки или забрось удочку на пирсе.')
     s.bag.forEach((n,i)=>{
-      if(n)btn(illustrated('item',i,items[i]+' × '+n,prices[i]+' мон. за шт.'),'Продать',()=>{act('sell',i);shop(1)})
+      if(n)btn(illustrated('item',i,items[i]+' × '+n,World.sale(s,i)+' мон. за шт.'),'Продать',()=>{act('sell',i);shop(2,body.scrollTop)})
     })
     return
   }
@@ -3615,7 +4805,7 @@ function inventory(sell,tab){
       info.textContent='Встань на клетку с ростком и нажми «Полить». Воду можно набрать у колодца у ратуши.'
 
     }else{
-      info.textContent=type==='seed'?'Возьми семена, встань на грядку и нажми «Посадить». Рост · '+crops[id].minutes+' мин.':Life.useOf(id)
+      info.textContent=type==='seed'?'Возьми семена, встань на грядку и нажми «Посадить». Рост · '+crops[id].minutes+' мин.':Life.useOf(id,s)
       visit.disabled=s.fullness>=99.5
       visit.onclick=()=>{close();save(Life.eat(s,id))}
     }
@@ -3651,16 +4841,15 @@ function goodbye(i){
 function friend(i,first=false){
 let f=s.pals[i],a=friends[i],now=Date.now(),r=Village.resident(i,now),today=day(now),q=request(i,now)
 let welcome=first&&f.talk!==today
-if(welcome)act('talk',i)
+if(first)act('talk',i)
 openPanel(a.name+' · ♥ '+f.points,()=>{
 portrait(i+1);note(s.name+'! '+r.line).className='speech'
 if(welcome)note('♥ +1 за первую беседу сегодня')
-if(f.points>=5&&!f.keepsake)btn(row('Награда за дружбу',furniture[i+2]),'Забрать',()=>{close();act('keepsake',i)})
-else if(!f.keepsake)note('При ♥ 5 получишь подарок для дома · '+furniture[i+2])
+bondCard(f);storyCard(f,i,true)
 if(f.quest===today)note('Спасибо за помощь! Завтра у меня будет новая просьба.')
 else btn(illustrated('item',q,'Просьба · '+items[q],'+3 дружбы и '+(prices[q]+8)+' мон.'),'Отдать',()=>{close();act('quest',i,q)},!s.bag[q])
-if(f.gift===today)note('Подарок получен ♥')
-else btn(illustrated('item',a.fav,'Любимое · '+items[a.fav]),'Подарить',()=>openPanel('Подарок · '+a.name,()=>{
+if(f.gift===today)note(f.rating==null?'Подарок получен':Bonds.reaction(f))
+else btn(row('Подарок дня'),'Подарить',()=>openPanel('Подарок · '+a.name,()=>{
 if(!s.bag.some(Boolean))note('В рюкзаке пусто.')
 s.bag.forEach((n,j)=>{if(n)btn(illustrated('item',j,items[j]+' × '+n),'Подарить',()=>{close();act('gift',i,j)})})
 }))
@@ -3676,29 +4865,8 @@ btn(row('Запасы дома'),'Кладовая',cupboard)
 for(let [key,name,n] of [['wall','Обои',3],['floor','Пол',3],['roof','Крыша',4]])if(key!=='roof'||s.level)btn(row(name+' · '+(s[key]+1)),'Сменить',()=>{s[key]=(s[key]+1)%n;save();decor()})
 note('Нажми на мебель или на свободное место в комнате, чтобы сделать перестановку.')
 },'home')}
-function style(){
-let draft=s.look.slice()
-openPanel(creating?'Твой герой':'Гардероб',()=>{
-portrait(0);let a=Painter($('#body canvas'))
-let input=document.createElement('input');input.value=s.name;input.maxLength=14;row('Имя').append(input)
-function update(){a.c.clearRect(0,0,270,290);a.actor(135,257,0,draft,0,3.8)}
-;[a.hair,a.skin,a.shirts,['Берет','Панама','Цветок','Нет']].forEach((colors,i)=>{
-let r=row(['Волосы','Кожа','Наряд',''][i])
-if(i===3)r.classList.add('hats')
-colors.forEach((v,j)=>{
-let b=btn(r,i===3?v:'',()=>{draft[i]=j;r.querySelector('.selected')?.classList.remove('selected');b.classList.add('selected');update()})
-if(i<3){b.className='dot';b.style.background=v;b.ariaLabel='Цвет '+(j+1)}
-if(draft[i]===j)b.classList.add('selected')
-})
-})
-btn(row(),creating?'На остров':'Готово',()=>{
-  const first=creating
-  s.name=input.value.trim()||s.name;s.look=draft;creating=false;$('#close').hidden=false
-  if(first)s.lastSeen=Date.now()
-  close();save(first?'Добро пожаловать! План дома в рюкзаке':'Образ сохранён')
-})
-},'shirt')}
 const actions={
+  atelier:()=>enterWork('atelier'),
   hall:()=>enterWork('hall'),mill:()=>enterWork('mill'),beacon:()=>enterWork('beacon'),shop:()=>enterWork('shop'),
   staff:speak,projects:()=>townHall(1),emblem:()=>townHall(2),closed:closedWork,closet:style,kitchen,
   market:()=>shipping(true),table:()=>recipes(),board:noticeboard,pump:()=>{},visit:visitHouse,goodbye,
@@ -3738,7 +4906,7 @@ map.onpointermove=e=>{
   const len=Math.hypot(dx,dy)
   if(len>9){
     pointer.drag=true;stick=[dx,dy]
-    if(!['Дома','В гостях'].includes($('#atlas b').textContent)){
+    if(![...Town.houses,'В гостях'].includes($('#atlas b').textContent)){
       pad.hidden=false
       const k=Math.min(1,map.clientWidth*.065/len)
       pad.style.setProperty('--dx',dx*k+'px');pad.style.setProperty('--dy',dy*k+'px')
