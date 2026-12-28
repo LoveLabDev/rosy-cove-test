@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" data-release="1.0.2802bad4"><head>
+<html lang="ru" data-release="1.0.ec22f67d"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#214b49">
@@ -45,9 +45,9 @@ small{display:block;font:400 3.45cqw/1.26 Rubik,system-ui;color:#855e45;margin-t
 #clock small{font-weight:bold;font-size:2.9cqw;white-space:nowrap;margin:0}
 #money{right:3.5cqw;top:1.2cqw;padding:0 3.7cqw 0 9cqw;min-width:22cqw;height:9.6cqw;justify-content:center}
 #money svg{position:absolute;left:-3.4cqw;width:12cqw;filter:drop-shadow(0 .6cqw #975231)}
-#atlas{bottom:max(7.5cqw,env(safe-area-inset-bottom));left:4cqw;width:23cqw;aspect-ratio:1;border-radius:50%;border:var(--edge);background:#ffd888;padding:1cqw;box-shadow:inset 0 .7cqw #fff6c9,0 1cqw #ab6543,0 1.5cqw #754536,0 2cqw 2cqw #452b3044}
+#atlas{bottom:max(7.5cqw,env(safe-area-inset-bottom));left:4cqw;width:23cqw;height:23cqw;min-height:0;appearance:none;-webkit-appearance:none;border-radius:50%;border:var(--edge);background:#ffd888;padding:1cqw;box-shadow:inset 0 .7cqw #fff6c9,0 1cqw #ab6543,0 1.5cqw #754536,0 2cqw 2cqw #452b3044}
 #atlas:before{content:'✦';position:absolute;top:-2cqw;right:1cqw;border:var(--edge);border-radius:50%;background:#fff3c9;color:#da5e46;font-size:5cqw;width:6cqw;line-height:6cqw}
-#radar{width:100%;height:100%;border-radius:50%;display:block;border:.36cqw solid #99633d;background:#70d0d5}
+#radar{width:100%;height:auto;aspect-ratio:1;border-radius:50%;display:block;border:.36cqw solid #99633d;background:#70d0d5}
 #atlas b{position:absolute;bottom:-3.2cqw;left:50%;transform:translateX(-50%) rotate(-3deg);border:var(--edge);color:var(--paper);font-size:3.2cqw;line-height:1.05;padding:1cqw 2cqw;min-width:21cqw;max-width:29cqw;width:max-content;background:#985634;border-radius:2cqw;box-shadow:inset 0 .5cqw #cd8856,0 .6cqw #653525;text-shadow:0 .4cqw #683424}
 nav{top:auto;bottom:max(4cqw,env(safe-area-inset-bottom));height:32cqw}
 nav button{width:14cqw;aspect-ratio:1;border-radius:50%;background:linear-gradient(#fff9de,#ffd790);border:var(--edge);box-shadow:inset 0 .8cqw white,inset 0 -1cqw #edaf60,0 .9cqw #9e5935,0 1.35cqw #653929,0 2cqw 2cqw #44231240;padding:1.2cqw}
@@ -78,7 +78,7 @@ p{margin:2.7cqw 0;line-height:1.4;font-weight:400;font-size:3.85cqw}
 .portrait{width:27cqw;height:29cqw;margin:auto;background:radial-gradient(circle,#fff6c4,#f6d490);border-radius:50%;border:1cqw solid #fffdf2;box-shadow:0 .7cqw #e3b675}
 #body .dot{width:10cqw;min-height:10cqw;border:.6cqw solid #fff8df;box-shadow:0 .45cqw #ac7758}
 #body .selected{outline:.6cqw solid #744942;outline-offset:.25cqw}
-#overview{width:100%;height:auto;border-radius:4cqw;cursor:default;box-shadow:0 0 0 .6cqw #ba8c57,0 1cqw #fff}
+#overview{width:100%;height:auto;aspect-ratio:936/798;flex:none;border-radius:4cqw;cursor:default;box-shadow:0 0 0 .6cqw #ba8c57,0 1cqw #fff}
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw}
 #body .tabs button,#body .hats button{font-size:3.55cqw;line-height:1.1;padding:1cqw;background:#ffedbb;box-shadow:inset 0 .55cqw #fff7de,0 .65cqw #b67943;border-color:#c58850;color:#6b432e;text-shadow:none;border-radius:3cqw}
 #body .tabs button:disabled,#body .hats .selected{background:#bf7047;color:#fff4d1;box-shadow:inset 0 .6cqw #a35636;border-color:#884c2e}
@@ -116,6 +116,7 @@ p{margin:2.7cqw 0;line-height:1.4;font-weight:400;font-size:3.85cqw}
 #body .details{margin-bottom:3cqw}
 #toast{bottom:27%;max-width:84%}
 main.fishing :is(nav,header,#atlas,#held,#toast){display:none}
+#angler,#angler *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #angler{position:absolute;inset:0;touch-action:none;background:linear-gradient(#19393855,transparent 25%,transparent 73%,#17333966)}
 #angler>div{position:absolute;top:max(5cqw,env(safe-area-inset-top));left:4cqw;width:77cqw;padding:2.5cqw 3cqw;border:var(--edge);background:#fff2cf;border-radius:4cqw;box-shadow:0 1cqw #97552f;text-align:center}
 #angler strong{font-size:4.3cqw}
@@ -123,7 +124,7 @@ main.fishing :is(nav,header,#atlas,#held,#toast){display:none}
 #angler small:empty{display:none}
 #angler canvas{position:absolute;right:3cqw;top:50%;width:25cqw;transform:translateY(-50%);filter:drop-shadow(0 1cqw 1cqw #35261955)}
 #angler canvas.left{right:auto;left:3cqw}
-#angler button{position:absolute;border:var(--edge);box-shadow:inset 0 .9cqw #fff9,0 1.15cqw #894c30,0 1.7cqw #563426;border-radius:14cqw;touch-action:none;-webkit-touch-callout:none}
+#angler button{position:absolute;border:var(--edge);box-shadow:inset 0 .9cqw #fff9,0 1.15cqw #894c30,0 1.7cqw #563426;border-radius:14cqw;touch-action:none}
 #leave{top:max(5cqw,env(safe-area-inset-top));right:4cqw;width:12cqw;aspect-ratio:1;font-size:8cqw;line-height:1;background:#ec7856;color:#fff4d4}
 #reel{bottom:max(8cqw,env(safe-area-inset-bottom));right:6cqw;width:49cqw;height:19cqw;background:linear-gradient(#fff1a7,#ffa549);font-size:5.7cqw}
 #reel:disabled{opacity:0}
@@ -3238,12 +3239,28 @@ function Angler(scene,onCatch){
   control.onpointerdown=e=>{
     if(!e.isPrimary||e.button!==0)return
     e.preventDefault();pointer=e.pointerId
-    control.setPointerCapture(pointer);down()
+    // WebKit can cancel capture while a finger moves off the reel.
+    try{control.setPointerCapture(pointer)}catch(error){
+      if(error.name!=='NotFoundError')throw error
+    }
+    down()
   }
-  control.onpointerup=control.onpointercancel=control.onlostpointercapture=e=>{
+  function releasePointer(e){
     if(e.pointerId===pointer)up()
   }
-  control.oncontextmenu=e=>e.preventDefault()
+  control.onlostpointercapture=releasePointer
+  window.addEventListener('pointerup',releasePointer,true)
+  window.addEventListener('pointercancel',releasePointer,true)
+  // Last-finger fallback if iOS consumes the pointer event during a gesture.
+  function touchEnded(e){
+    if(pointer!==null&&!e.touches.length)up()
+  }
+  window.addEventListener('touchend',touchEnded,true)
+  window.addEventListener('touchcancel',touchEnded,true)
+  window.addEventListener('pagehide',up)
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)up()})
+  root.onselectstart=root.ondblclick=e=>e.preventDefault()
+  root.oncontextmenu=e=>{e.preventDefault();up()}
   root.querySelector('#leave').onclick=()=>{up();finish()}
   window.addEventListener('keydown',e=>{
     if(!game)return
