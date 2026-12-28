@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" data-release="1.0.5ea113f7"><head>
+<html lang="ru" data-release="1.0.1d280a77"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#214b49">
@@ -178,6 +178,10 @@ main.fishing :is(nav,header,#atlas,#held,#toast){display:none}
 #body .tier{margin:3cqw 0 2cqw;padding:1.6cqw 2cqw;border-radius:2cqw;background:#f6dfa7;color:#764729;font-size:3.5cqw}
 #body .goods small{font-size:3.25cqw}
 #body .goods button{font-size:3.45cqw;padding-inline:2cqw}
+#body .shelves:has(button:nth-child(5)){grid-template-columns:repeat(5,minmax(0,1fr));gap:.65cqw}
+#body .shelves:has(button:nth-child(5)) button{font-size:2.9cqw;padding-inline:0}
+#body .shelves:has(button:last-child:nth-child(2)){grid-template-columns:1fr 1fr}
+#curtain{position:absolute;inset:0;background:#191829;z-index:10;opacity:0}
 </style>
 <script type="text/plain" id="Rubik-license">Rubik — Copyright (c) 2015 by Hubert & Fischer. All rights reserved. Hebrew characters (c) 2016 by Meir Sadan.
 # SIL Open Font
@@ -659,9 +663,18 @@ const values=[3,4,2,5,3,6,1,6,8,11,14,4,9,26,42,58,9,38,5,84,34,32]
 materials.forEach((name,i)=>{items[9+i]=name;prices[9+i]=values[i]})
 for(const e of N.entries){items[e.item]=e.name;prices[e.item]=e.price}
 for(const a of crops){items[a.item]=a.name;prices[a.item]=a.value}
+const fruits=[3,16,17,18,19]
+const hungry='Нет сил. Сначала перекуси'
+const exhausted=s=>s.fullness<=0
+function speedFactor(s){
+ if(exhausted(s))return .2
+ if(s.fullness<30)return .6
+ return s.fullness>=70?1.09:1
+}
 const effort={axe:1,pick:3,hoe:2,shovel:1.5,net:1,fish:2,water:.5,plant:.5,pickCrop:.5,build:1,refill:.5}
 function exert(s,action){
  if(s.fullness==null)return true
+ if(exhausted(s))return false
  const cost=effort[action]*(['water','plant'].includes(action)&&s.pals[0].story?.length===10 ? .5 : 1)
  if(['axe','pick','hoe'].includes(action)&&s.fullness<cost)return false
  s.fullness=Math.max(0,s.fullness-cost)
@@ -716,6 +729,7 @@ function act(s,action,i,t=Date.now(),j=0,at=null){
 }
 function apply(s,action,i,t,j,at){
  if(['plant','pick','water'].includes(action)&&(i<0||cell(at,s.beds)!==i))return 'Встань на нужную грядку' 
+ if(exhausted(s)&&!['hold','talk','gift','quest','reward','buyFruit','sell'].includes(action))return hungry
  const p=s.plots[i],f=s.pals[i],today=day(t)
  function spend(n){if(s.coins<n)return false;s.coins-=n;return true}
  const poor='Не хватает монет'
@@ -749,6 +763,11 @@ function apply(s,action,i,t,j,at){
  const fish=N.fishes[i]
  if(!fish)return ''
  exert(s,'fish');j.claimed=true;s.bag[fish.item]=(s.bag[fish.item]||0)+1;s.caught[i]=(s.caught[i]||0)+1;return fish.name+' +1'
+ case 'buyFruit':
+   if(!fruits.includes(i))return 'Такого фрукта нет'
+   if(!spend(sale(s,i)))return poor
+   s.bag[i]++
+   return items[i]+' +1'
  case 'buy':{
    const a=crops[i]
    if(!a||s.harvest<a.unlock)return 'Эти семена пока недоступны'
@@ -783,7 +802,7 @@ function apply(s,action,i,t,j,at){
  s.claimed=1;s.coins+=20;s.stock[5]++;return 'Шкаф и 20 монет!'
  }
 }
-return {seedOrder,cropByItem,sale,effort,exert,owns,produce,farmAction,fresh,restore,cell,plots,well,atWell,capacity,act,day,request,crops,items,prices,friends,furniture,costs}
+return {fruits,hungry,exhausted,speedFactor,seedOrder,cropByItem,sale,effort,exert,owns,produce,farmAction,fresh,restore,cell,plots,well,atWell,capacity,act,day,request,crops,items,prices,friends,furniture,costs}
 })()
 if(typeof module!=='undefined')module.exports=World
 
@@ -1088,12 +1107,12 @@ function tree(x,y,ripe,s=1,bloom=false,t=0,id,season){
     })
   })
 }
-function cottage(x,y,color){group(x,y,1,()=>{
+function cottage(x,y,color,power=0){group(x,y,1,()=>{
 shadow(0,-2,55);box(-43,-58,86,56,6,'#ffe2ac',ink,2);box(-44,-10,88,9,3,'#bb7953',ink)
 box(21,-90,12,31,2,'#bc7155',ink);box(18,-91,18,6,2,milk,ink)
 box(-13,-36,26,34,[12,12,0,0],'#975637',ink)
 oval(0,-26,6,6,'#ffda79',ink);oval(8,-13,2,2,'#ffd85e')
-for(let a of [-29,29]){box(a-9,-34,18,19,4,'#94d4dd',ink);poly([a,-34,a,-15],null,milk,2);poly([a-8,-25,a+8,-25],null,milk,2);box(a-11,-16,22,5,2,'#ae6848',ink);for(let b of [-6,0,6])flower(a+b,-18,.72,b?milk:pink)}
+for(let a of [-29,29]){box(a-9,-34,18,19,4,'#94d4dd',ink);box(a-8,-33,16,17,3,'rgba(255,229,125,'+power+')');poly([a,-34,a,-15],null,milk,2);poly([a-8,-25,a+8,-25],null,milk,2);box(a-11,-16,22,5,2,'#ae6848',ink);for(let b of [-6,0,6])flower(a+b,-18,.72,b?milk:pink)}
 for(let j=0;j<4;j++){let w=49-j*8,v=-44-j*11;poly([-w,v,-w+10,v-16,w-10,v-16,w,v],roofs[color],ink,2);for(let i=-w+5;i<w;i+=10)oval(i,v-2,5,3,'#ffffff33')}
 box(-18,-92,36,7,3,roofs[color],ink);oval(0,-61,11,11,milk,ink);flower(0,-61,1.6,roofs[color]);box(-17,-3,34,6,2,'#e1aa78',ink)
 })}
@@ -1461,7 +1480,20 @@ function IslandSigns(A){
       label(text,6,1,11,bark)
     })
   }
-  return {post,mailbox,resident,plaque,badge}
+  function closed(x,y){
+    group(x,y,1,()=>{
+      poly([-19,-5,0,-15,19,-5],null,bark,2.4)
+      poly([-19,-5,0,-15,19,-5],null,honey,1)
+      oval(0,-15,2,2,honey,bark,1)
+      c.rotate(-.045)
+      box(-29,-7,58,18,4,edge,bark,1.3)
+      box(-29,-9,58,18,4,'#a43d3c',bark,1.5)
+      box(-27,-7,54,14,3,null,'#ffb27b',1)
+      for(const d of [-1,1])oval(d*24,0,1.15,1.15,honey)
+      label('Закрыто',0,3.3,9.5,pale)
+    })
+  }
+  return {post,mailbox,resident,plaque,badge,closed}
 }
 
 </script>
@@ -1566,6 +1598,7 @@ function pay(s,cost){
 function grant(s,id,n){const bag=typeof id==='string'?s.kits:s.bag;bag[id]=(bag[id]||0)+n}
 const name=id=>typeof id==='string'?kits[id]:W.items[id]
 function trade(s,action,i,t=Date.now()){
+  if(W.exhausted(s))return W.hungry
   const poor='Не хватает материалов или монет'
   switch(action){
     case 'upgrade':
@@ -1648,6 +1681,7 @@ function remaining(v,t){
   return v.left??capacity[v.id]??1
 }
 function work(s,o,t=Date.now()){
+  if(W.exhausted(s))return W.hungry
   const tool=s.hand?.type==='tool'?s.hand.id:s.hand?'busy':''
   const idle='Нет доступных действий'
   if(o.group==='beds'){
@@ -1724,7 +1758,8 @@ function IslandArt(A){
       box(-55,-64,110,62,5,cream,ink,2)
       box(-57,-10,114,10,3,'#c98259',ink)
       for(let x of [-39,39]){
-        box(x-10,-41,20,25,9,sky.light>.4?'#ffe281':steel,ink)
+        box(x-10,-41,20,25,9,steel,ink)
+        box(x-9,-40,18,23,8,'rgba(255,226,129,'+sky.light+')')
         box(x-1,-40,2,23,1,cream);box(x-9,-31,18,2,1,cream)
         box(x-13,-17,26,6,2,wood,ink)
         for(let i of [-8,0,8])flower(x+i,-17,.92,i?'#ff8b79':'white')
@@ -2096,7 +2131,7 @@ const Life=(()=>{
     hall:{title:'Ратуша',name:'Мира',role:'Смотрительница',look:[4,1,1,1],hours:[8,20],door:[108,222],line:'Помогу выбрать участок или расширить дом. Проекты лежат на столе слева, а справа можно сменить флаг.'},
     mill:{title:'Мельница',name:'Федя',role:'Мельник',look:[0,2,3,0],hours:[6,19],door:[-330,206],line:'Жернова крутятся даже ночью. Готовый заказ я приберегу для тебя.'},
     beacon:{title:'Маяк',name:'Ника',role:'Капитан',look:[1,3,2,0],hours:[10,23],door:[756,-218],line:'Корабль забирает по одной партии каждого товара в день. Покажу список грузов.'},
-    shop:{title:'Лавка',name:'Лёва',role:'Лавочник',look:[3,0,4,3],hours:[7,22],door:[256,217],line:'Свежие семена, саженцы и мебель уже на полках. Что сегодня на продажу?'}
+    shop:{title:'Лавка',name:'Лёва',role:'Лавочник',look:[3,0,4,3],hours:[7,22],door:[256,217],line:'Сегодня привезли свежие фрукты! Что тебе подобрать?'}
   }
   const clock=h=>String(h).padStart(2,'0')+':00'
   function shift(key,now=Date.now()){
@@ -2205,7 +2240,7 @@ const Life=(()=>{
   function nutrition(s,i){
     return food[i]&&i>=23&&i<=30&&s?.pals[1].story?.length===10?Math.round(food[i]*1.25):food[i]
   }
-  const satiety=s=>s.fullness>=99.5?100:Math.floor(s.fullness)
+  const satiety=s=>s.fullness>=99.5?100:W.exhausted(s)?0:Math.max(1,Math.floor(s.fullness))
   function eat(s,i){
     if(!food[i]||!s.bag[i])return 'Нечего съесть'
     if(satiety(s)===100)return 'Сытость уже полная'
@@ -2215,6 +2250,7 @@ const Life=(()=>{
     return W.items[i]+' · сытость +'+(satiety(s)-before)
   }
   function cook(s,i){
+    if(W.exhausted(s))return W.hungry
     const [id,n,cost]=dishes[i]
     if(!T.pay(s,cost))return 'Не хватает продуктов'
     s.bag[id]+=n
@@ -2387,6 +2423,7 @@ function enterWork(key){
   if(key==='atelier'&&!s.projects.atelier)return
   if(!Life.shift(key).open)return closedWork(key)
   scene.enter(true,key)
+  save()
 }
 function closedWork(key){
   close()
@@ -2436,7 +2473,7 @@ function speak(key,line){
       atelier:['Примерить',()=>boutique()],shop:['Торговать',()=>shop()],hall:['Мой дом',()=>townHall()],
       mill:['Мои заказы',()=>recipes(true)],beacon:['Поставки',()=>shipping()]
     }[key]
-    btn(row(),title,fn)
+    if(key==='shop'||!World.exhausted(s))btn(row(),title,fn)
     const relation=s.staff[key],done=relation?.gift===day(Date.now())
     bondCard(relation||{});storyCard(relation||{},key,true)
     if(relation?.quest!==day(Date.now())){
@@ -2584,7 +2621,7 @@ function wallet(){
 }
 function meal(){
   openPanel('Перекус',()=>{
-    const status=row('Сытость · '+Life.satiety(s)+'%','От 70% герой быстрее ходит. Удар топором −1, валун −3, грядка и улов −2. Для тяжёлой работы нужно поесть. Собирать фрукты и ловить рыбу можно всегда.')
+    const status=row('Сытость · '+Life.satiety(s)+'%','От 70% шаг быстрее. Ниже 30% скорость падает на 40%, при 0% — на 80%. Без сил можно заходить в здания и общаться. Чтобы вернуться к работе, перекуси.')
     const fill=meter(s.fullness/100)
     const buttons=new Map()
     for(const id of Object.keys(Life.food).map(Number))if(s.bag[id]){
@@ -2599,7 +2636,7 @@ function meal(){
       },Life.satiety(s)===100)
       buttons.set(id,button)
     }
-    if(!buttons.size)note('Еды с собой нет. Можно потрясти фруктовое дерево свободной рукой.')
+    if(!buttons.size)note('Еды с собой нет. Фрукты продаёт Лёва в лавке с 07:00 до 22:00.')
   },'bag')
 }
 function kitchen(){
@@ -2988,18 +3025,9 @@ function Lighting(A){
       const power=sky.lamps[i]
       glow(a,b-36,71,power*.8)
       if(power){
-        box(a-7,b-60,14,16,3,'rgba(255,242,161,'+power+')')
         oval(a,b+1,28,8,'rgba(255,209,94,'+.19*power+')')
       }
     })
-    for(const [i,[a,b]] of [[106,202],...Island.houses].entries()){
-      const power=i?sky.windows[i-1]:sky.light
-      for(const sign of [-1,1]){
-        glow(a+sign*(i?29:39),b-25,46,power*.76)
-        for(let u of [-4,4])for(let v of [-4,4])
-          box(a+sign*(i?29:39)+u-3,b-28+v,6,6,1,'rgba(255,229,125,'+power+')')
-      }
-    }
     for(const [a,b] of [[219,850],[150,-192],[756,-380]])glow(a,b,78,sky.light)
     glow(258,174,70,sky.light*Math.max(0,Math.min(1,(1320-sky.m)/20,(sky.m-390)/20)))
     for(let i=0;i<580;i++){
@@ -3151,7 +3179,7 @@ function Visits(A,signs,lighting){
 </script><script>
 'use strict'
 function Landscape(A,state){
-  const signs=IslandSigns(A)
+  const signs=IslandSigns(A),lighting=Lighting(A)
   const {shore,river,bridges,roads,grove,houses}=Island
   const {c,group,oval,box,poly,label,flower,tree,cottage}=A
   const ink='#734535',cream='#fff0c8'
@@ -3331,14 +3359,15 @@ function Landscape(A,state){
     }
     poly(cord,null,ink,1.3)
   }
-  function objects(add,t,sky){
+  function objects(add,t,sky,now){
     add(150,-249,()=>garland(47,-249,206,t))
     add(699,198,()=>garland(633,198,125,t))
-    for(const [x,y] of Island.lamps)add(x,y,()=>{
+    for(const [i,[x,y]] of Island.lamps.entries())add(x,y,()=>{
       oval(x,y,10,4,'#64472842')
       box(x-3,y-47,6,48,2,'#49685c',ink)
       box(x-6,y-8,12,8,2,'#49685c',ink)
       box(x-8,y-62,16,19,4,'#b7bda9',ink)
+      box(x-7,y-60,14,16,3,'rgba(255,242,161,'+sky.lamps[i]+')')
       poly([x-11,y-60,x,y-70,x+11,y-60],'#427468',ink)
     })
     for(const [x,y,i,dir] of Island.posts){
@@ -3373,10 +3402,19 @@ function Landscape(A,state){
       })
     }
     for(const [i,[x,y,r]] of houses.entries())add(x,y,()=>{
-      cottage(x,y,r)
+      cottage(x,y,r,sky.windows[i])
+      for(const dx of [-29,29])lighting.glow(x+dx,y-25,46,sky.windows[i]*.76)
       signs.mailbox(x+79,y+6,i)
     })
-    add(-330,160,()=>mill(t));add(756,-260,()=>beacon(t,sky.light));add(150,-188,()=>fountain(t))
+    add(-330,160,()=>{
+      mill(t)
+      if(!Life.shift('mill',now).open)signs.closed(-330,143)
+    })
+    add(756,-260,()=>{
+      beacon(t,sky.light)
+      if(!Life.shift('beacon',now).open)signs.closed(756,-276)
+    })
+    add(150,-188,()=>fountain(t))
     for(const [x,y] of Island.benches){
       add(x,y,()=>{
         for(let j of [-21,18])box(x+j,y-22,5,25,1,ink)
@@ -3700,10 +3738,10 @@ let dir=[0,1],focus=null,building=null
 function face(x,y){
   if(x||y)dir=Math.abs(x)>Math.abs(y)?[Math.sign(x),0]:[0,Math.sign(y)]
 }
-function placing(){return state.hand?.type==='kit'||state.hand?.id==='hoe'}
+function placing(){return !World.exhausted(state)&&(state.hand?.type==='kit'||state.hand?.id==='hoe')}
 function preview(){return placing()&&!room&&!target?Town.spot(state,player,dir):null}
 function workTarget(){
-  if(!position())return
+  if(!position()||World.exhausted(state))return
   const tool=state.hand?.type==='tool'?state.hand.id:state.hand?'busy':''
   const groups=({axe:['woods'],shovel:['woods','beds'],hammer:['objects'],net:['bugs'],pick:['rocks']})[tool]||(!tool?['woods']:[])
   let best,score=Infinity
@@ -3730,8 +3768,12 @@ function doorstep(){
   return {x,y:y+20}
 }
 function position(){return room||target?null:player}
+function canVisit(key){
+  return ['home','exit','shop','hall','mill','beacon','atelier','visit','friend','staff'].includes(key)
+}
 function nearby(){
   if(target)return {key:'walking'}
+  if(World.exhausted(state))return nearestSpot(true)||{key:'hungry'}
   if(!room&&placing())return {key:'build'}
   const work=workTarget()
   if(work&&state.hand)return {key:'work',work}
@@ -3744,9 +3786,12 @@ function nearby(){
     if(spot)return {key:'cast',spot}
   }
   if(work&&focus?.v===work.v)return {key:'work',work}
+  return nearestSpot(false)||(work?{key:'work',work}:null)
+}
+function nearestSpot(tired){
   const distance=a=>a.key==='friend'?Math.max(0,Math.hypot(player.x-a.x,player.y-a.y-31)-18):Math.hypot(player.x-a.tx,player.y-a.ty)
-  return spots.filter(a=>!['plot','well','post','focus'].includes(a.key)&&distance(a)<34)
-    .sort((a,b)=>distance(a)-distance(b))[0]||(work?{key:'work',work}:null)
+  return spots.filter(a=>!['plot','well','post','focus'].includes(a.key)&&(!tired||canVisit(a.key))&&distance(a)<34)
+    .sort((a,b)=>distance(a)-distance(b))[0]
 }
 const drops=[]
 function shake(v,index){
@@ -3850,7 +3895,7 @@ function add(x,y,paint,occlusion=68){
   if(x>view.x-115&&x<view.x+475&&y>view.y-45-extra&&y<view.y+875+extra)
     layers.push({x,y,paint,occlusion})
 }
-land.objects(add,t,sky)
+land.objects(add,t,sky,now)
 const [fx,fy]=Island.falls
 if(Math.abs(view.x+180-fx)<320&&Math.abs(view.y+320-fy)<485+extra){
   // Sort at the foot of the cliff, not at the front of the pool.
@@ -3859,7 +3904,7 @@ if(Math.abs(view.x+180-fx)<320&&Math.abs(view.y+320-fy)<485+extra){
 }
 hit(-330,108,110,153,'mill',0,-330,206)
 hit(756,-319,90,160,'beacon',0,756,-218)
-if(state.job)add(-330,165,()=>signs.plaque(-330,155,state.job.end<=now?'Готово':'Помол',2))
+if(state.job)add(-330,165,()=>signs.plaque(-330,Life.shift('mill',now).open?155:178,state.job.end<=now?'Готово':'Помол',2))
 if(state.projects.market){
   add(87,-222,()=>{
     A.group(87,-222,1,()=>{
@@ -3888,7 +3933,10 @@ item(89,292,'table');item(267,385,'board')
 for(const v of state.objects)item(v.x,v.y,v.id,v.id==='table'?'table':v.id==='well'?'pump':null)
 if(!background&&state.home){
   const {x,y}=state.home
-  add(x,y,()=>art.house(x,y,state))
+  add(x,y,()=>{
+    art.house(x,y,state)
+    lighting.glow(x,y-28,68,sky.light)
+  })
   hit(x,y-40,105,95,'home',0,x,y+20)
 }
 Island.houses.forEach(([x,y],i)=>{
@@ -3899,12 +3947,22 @@ add(...well,()=>A.drawWell(...well,t))
 hit(well[0],well[1]-31,55,72,'well',0,well[0]-27,well[1]+10)
 for(const [x,y,index] of Island.posts)hit(x,y-30,91,47,'post',index)
 if(state.projects.atelier){
-  add(0,202,()=>art.atelier(0,202,sky))
+  add(0,202,()=>{
+    art.atelier(0,202,sky)
+    if(!Life.shift('atelier',now).open)signs.closed(0,184)
+  })
   hit(0,159,92,95,'atelier',0,0,218)
 }
-add(106,202,()=>art.hall(state,sky))
+add(106,202,()=>{
+  art.hall(state,sky)
+  for(const x of [67,145])lighting.glow(x,173,46,sky.light*.76)
+  if(!Life.shift('hall',now).open)signs.closed(106,182)
+})
 hit(106,159,110,120,'hall',0,108,222)
-add(258,202,()=>stand(258,202))
+add(258,202,()=>{
+  stand(258,202)
+  if(!Life.shift('shop',now).open)signs.closed(258,149)
+})
 hit(258,174,88,79,'shop',0,256,217)
 function aim(v,group,i,h){
   if(background)return
@@ -4018,7 +4076,7 @@ function travel(a,name){
 }
 function move(dt,run,axis){
   let [vx,vy]=axis
-  const speed=state.fullness>=70?202:185, len=Math.hypot(vx,vy)
+  const factor=World.speedFactor(state),speed=185*factor, len=Math.hypot(vx,vy)
   moving=false
   if(len&&ownHome()){
     cancel();face(vx,vy)
@@ -4039,7 +4097,7 @@ function move(dt,run,axis){
     if(Island.walkable(player.x,player.y+dy))player.y+=dy
     moving=true
   }
-  let remaining=(waypoint?245:200)*(state.fullness>=70?1.09:1)*dt
+  let remaining=(waypoint?245:200)*factor*dt
   while(target&&path.length&&remaining>0){
     const [x,y]=path[0],dx=x-player.x,dy=y-player.y,d=Math.hypot(dx,dy)
     face(dx,dy)
@@ -4052,6 +4110,7 @@ function move(dt,run,axis){
   if(target&&!path.length){
     const a=target
     cancel()
+    if(a.key&&World.exhausted(state)&&!canVisit(a.key))return run('hungry')
     if(a.key==='focus'){
       focus=a.id;face(focus.v.x-player.x,focus.v.y-player.y);return
     }
@@ -4072,7 +4131,6 @@ function exterior(t,now,view,background=false){
   island(t,now,view,background)
   lighting.outside(sky,view.x,view.y-extra,640+extra*2,t)
   if(sky.light){
-    if(!background&&state.home)lighting.glow(state.home.x,state.home.y-28,68,sky.light)
     if(state.projects.trail)for(const [x,y] of Town.trail)lighting.glow(x,y-41,81,sky.light)
     for(const o of state.objects)if(o.id==='lamp')lighting.glow(o.x,o.y-40,75,sky.light)
   }
@@ -4083,10 +4141,6 @@ function draw(ms,run,axis=[0,0]){
   let dt=Math.min(.06,(ms-last)/1000);last=ms
   const t=ms/1000,now=Date.now()
   ;({sky,people}=Village.snapshot(now))
-  if(building&&!Life.shift(building,now).open){
-    const key=building
-    enter(false);run('closed',key)
-  }
   if(host>=0&&(!people[host].home||people[host].sleeping)){
     const id=host
     enter(false);run('goodbye',id)
@@ -4312,6 +4366,7 @@ function Angler(scene,onCatch,state){
   }
   function start(spot){
     if(game||!spot)return
+    if(World.exhausted(state))return toast(World.hungry)
     release()
     document.activeElement?.blur()
     game=Fishing.start(spot,Math.random,Date.now(),state)
@@ -4371,6 +4426,7 @@ function Angler(scene,onCatch,state){
   }
   function tick(t){
     if(!game)return
+    if(World.exhausted(state))return finish(World.hungry)
     const dt=Math.max(0,Math.min(.1,(t-previous)/1000))
     previous=t
     if(document.hidden)return
@@ -4602,6 +4658,9 @@ if(edition?.patches?.length){
 }
 const away=Life.settle(s,Date.now())
 const scene=Scene(map,s)
+if(Object.hasOwn(Life.jobs,s.workVisit)&&(s.workVisit!=='atelier'||s.projects.atelier)){
+  scene.enter(true,s.workVisit)
+}
 const angler=Angler(scene,f=>act('fish',f.species,f),s)
 // Some standalone iPhones report a dynamic viewport one status bar short.
 function fitIsland(){
@@ -4632,6 +4691,8 @@ function toast(msg,d=2300){
   toastTimer=setTimeout(()=>el.textContent='',d)
 }
 function save(msg){
+if(scene.building)s.workVisit=scene.building
+else delete s.workVisit
 try{storage.write(s);saveError=false}catch{saveError=true}
 hud();if(msg||saveError)toast(saveError?'Браузер запрещает сохранения':msg)
 }
@@ -4668,7 +4729,7 @@ if(sat.dataset.full!==String(full)){
       const x=26+i*12,n=Math.min(1,Math.max(0,full/20-i))
       a.box(x,9,10,14,4,'#452f29')
       if(n){
-        a.box(x,23-14*n,10,14*n,4,full<25?'#ff785e':full<70?'#ffc458':'#a7d95f')
+        a.box(x,23-14*n,10,14*n,4,full<30?'#ff785e':full<70?'#ffc458':'#a7d95f')
         if(n>.4)a.box(x+2,25-14*n,6,2,1,'#fff5b4')
       }
     }
@@ -4680,7 +4741,7 @@ if(sat.dataset.full!==String(full)){
   sat.append(gauge)
 }
 sat.ariaLabel='Сытость '+full+'% · перекус'
-sat.classList.toggle('hungry',full<25)
+sat.classList.toggle('hungry',full<30)
 const quick=$('#quick'),prev=Life.previous(s)
 quick.disabled=!prev
 quick.title=quick.ariaLabel=prev?'Взять · '+handName(prev.type,prev.id):'Нет предыдущего инструмента'
@@ -4767,6 +4828,7 @@ const idle=['',()=>toast('Нет доступных действий')]
 function actionAtFeet(){
   const near=scene.nearby()
   if(!near)return idle
+  if(near.key==='hungry')return ['Перекус',meal]
   if(near.key==='walking')return ['Стоп',scene.cancel]
   if(near.key==='build'){
     const id=s.hand.id
@@ -4787,6 +4849,7 @@ function actionAtFeet(){
     }
   }
   if(['well','pump'].includes(near.key))return s.hand?.type==='can'?['Набрать',()=>act('refill'),'can']:idle
+  if(Object.hasOwn(Life.jobs,near.key)&&!Life.shift(near.key).open)return ['Закрыто',()=>closedWork(near.key)]
   const labels={atelier:'Войти',stash:'Запасы',staff:'Говорить',projects:'Проекты',emblem:'Символы',closet:'Гардероб',kitchen:'Готовить',table:'Создать',hall:'Войти',mill:'Войти',beacon:'Войти',board:'Новости',market:'Киоск',visit:'В гости',tree:'Яблоки',home:'Войти',exit:'Выйти',shop:'Войти',friend:'Говорить',place:'Мебель',decor:'Интерьер'}
   return [labels[near.key],()=>actions[near.key](near.id)]
 }
@@ -4805,7 +4868,7 @@ function refreshAction(){
   else el.innerHTML=icon(art||'use')
   const label=document.createElement('b');label.textContent=name;el.append(label)
 }
-function shop(tab=0,offset=0){
+function shop(tab='Семена',offset=0){
   function offer(type,id,name,sub,price,buy,locked=false){
     const r=illustrated(type,id,name,sub)
     r.classList.add('goods')
@@ -4816,9 +4879,11 @@ function shop(tab=0,offset=0){
     },locked||s.coins<price)
   }
   openPanel('Лавка · '+s.coins+' мон.',()=>{
-    tabs(['Семена','Саженцы','Продать','Мебель'],tab,shop)
+    const pages=World.exhausted(s)?['Фрукты','Продать']:['Семена','Саженцы','Фрукты','Продать','Мебель']
+    if(!pages.includes(tab))tab=pages[0]
+    tabs(pages,pages.indexOf(tab),i=>shop(pages[i]))
     body.lastElementChild.classList.add('shelves')
-    if(tab===0)World.seedOrder.forEach((i,k)=>{
+    if(tab==='Семена')World.seedOrder.forEach((i,k)=>{
       const a=crops[i],locked=s.harvest<a.unlock
       if(k%5===0){
         const title=['Первые грядки','Огород','Ферма','Большой урожай'][k/5]
@@ -4828,23 +4893,30 @@ function shop(tab=0,offset=0){
       const value=World.sale(s,a.item)
       offer('seed',i,a.name+' × '+s.seeds[i],time+' · продажа '+value+' мон. (+'+(value-a.cost)+')',a.cost,()=>act('buy',i),locked)
     })
-    if(tab===1)for(const [id,price] of Object.entries(Town.saplings)){
+    if(tab==='Саженцы')for(const [id,price] of Object.entries(Town.saplings)){
       const [name,item]=Town.species[id]
       if(id==='birch'||id==='apple')note(id==='apple'?'Плодовые деревья':'Деревья и бамбук').className='tier'
       const sub=items[item]+' · '+World.sale(s,item)+' мон.'+(Life.food[item]?' · сытость +'+Life.nutrition(s,item)+' · каждые 3 ч':' · раз в сутки')
       offer('kit',id,name+' × '+(s.kits[id]||0),sub,price,()=>save(Town.trade(s,'sapling',id)))
     }
-    if(tab===2)inventory(true)
-    if(tab===3)costs.forEach((price,i)=>offer('furniture',i,furniture[i],'В запасе × '+s.stock[i],price,()=>act('order',i)))
+    if(tab==='Фрукты'){
+      for(const id of World.fruits){
+        const value=World.sale(s,id)
+        offer('item',id,items[id]+' × '+s.bag[id],'Сытость +'+Life.nutrition(s,id),value,()=>act('buyFruit',id))
+      }
+      btn(row(),'Перекусить',meal)
+    }
+    if(tab==='Продать')inventory(true)
+    if(tab==='Мебель')costs.forEach((price,i)=>offer('furniture',i,furniture[i],'В запасе × '+s.stock[i],price,()=>act('order',i)))
   },'shop')
   body.scrollTop=offset
 }
 
 function inventory(sell,tab){
   if(sell){
-    if(!s.bag.some(Boolean))note('Здесь пока пусто. Собери яблоки или забрось удочку на пирсе.')
+    if(!s.bag.some(Boolean))note('Здесь пока пусто.')
     s.bag.forEach((n,i)=>{
-      if(n)btn(illustrated('item',i,items[i]+' × '+n,World.sale(s,i)+' мон. за шт.'),'Продать',()=>{act('sell',i);shop(2,body.scrollTop)})
+      if(n)btn(illustrated('item',i,items[i]+' × '+n,World.sale(s,i)+' мон. за шт.'),'Продать',()=>{act('sell',i);shop('Продать',body.scrollTop)})
     })
     return
   }
@@ -4978,23 +5050,24 @@ for(let [key,name,n] of [['wall','Обои',3],['floor','Пол',3],['roof','К�
 note('Нажми на мебель или на свободное место в комнате, чтобы сделать перестановку.')
 },'home')}
 const actions={
+  hungry:()=>toast(World.hungry),
   atelier:()=>enterWork('atelier'),
   hall:()=>enterWork('hall'),mill:()=>enterWork('mill'),beacon:()=>enterWork('beacon'),shop:()=>enterWork('shop'),
   staff:speak,projects:()=>townHall(1),emblem:()=>townHall(2),closed:closedWork,closet:style,kitchen,
   market:()=>shipping(true),table:()=>recipes(),board:noticeboard,pump:()=>{},visit:visitHouse,goodbye,
   gone:()=>toast('Сосед уже вернулся домой'),home:()=>{toast('');scene.enter(true)},
-  exit:()=>scene.enter(false),stash:cupboard,decor,place,friend:i=>friend(i,true)
+  exit:()=>{scene.enter(false);save()},stash:cupboard,decor,place,friend:i=>friend(i,true)
 }
 const held=new Set()
 let pointer=null,stick=[0,0]
 const input=()=>{
-  if(angler.active||!modal.hidden)return [0,0]
+  if(closing||angler.active||!modal.hidden)return [0,0]
   const key=(a,b)=>Number(held.has(a)||held.has(b))
   return [stick[0]+key('ArrowRight','KeyD')-key('ArrowLeft','KeyA'),
     stick[1]+key('ArrowDown','KeyS')-key('ArrowUp','KeyW')]
 }
 window.addEventListener('keydown',e=>{
-  if(angler.active||!modal.hidden||e.metaKey||e.ctrlKey||e.altKey)return
+  if(closing||angler.active||!modal.hidden||e.metaKey||e.ctrlKey||e.altKey)return
   if(e.code==='KeyE'){if(!e.repeat)interact();return}
   if(e.code==='KeyM'){showAtlas();return}
   if(e.code.startsWith('Arrow'))e.preventDefault()
@@ -5106,8 +5179,44 @@ setInterval(()=>{
 },1000)
 if(saveError)toast('Сохранения недоступны')
 
+// Drive the fade with visible frames only. iOS may suspend or discard the page.
+const curtain=document.createElement('div')
+curtain.id='curtain'
+curtain.hidden=true
+$('main').append(curtain)
+let closing=null
+function checkClosing(t){
+  if(!closing){
+    const key=scene.building
+    if(!key||Life.shift(key).open)return
+    release();scene.cancel();close()
+    $('main').inert=true
+    curtain.hidden=false
+    closing={key,elapsed:0,last:t}
+  }
+  const f=closing
+  f.elapsed+=Math.min(60,t-f.last)
+  f.last=t
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+  const age=f.elapsed*(reduced?5:1)
+  const opacity=Math.max(0,Math.min(1,(age-380)/530,(1570-age)/530))
+  curtain.style.opacity=opacity*opacity*(3-2*opacity)
+  if(age>=910&&scene.building){
+    scene.enter(false);save()
+    lastDraw=lastRadar=-1000
+  }
+  if(age>=1570){
+    closing=null
+    curtain.hidden=true
+    $('main').inert=false
+    closedWork(f.key)
+  }
+}
 let lastDraw=-100,lastRadar=-200
-function frame(t){angler.tick(t);if(t-lastDraw>=32&&(modal.hidden||t-lastDraw>200)){const title=scene.draw(t,(key,i)=>actions[key](i),input())
+function frame(t){
+if(document.hidden){requestAnimationFrame(frame);return}
+checkClosing(t)
+angler.tick(t);if(t-lastDraw>=32&&(modal.hidden||t-lastDraw>200)){const title=scene.draw(t,(key,i)=>actions[key](i),input())
 refreshAction()
 if($('#atlas b').textContent!==title)$('#atlas b').textContent=title
 if(!angler.active&&t-lastRadar>140&&modal.hidden){scene.atlas($('#radar'),true);lastRadar=t}
