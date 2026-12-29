@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" data-release="1.0.7cee6a02"><head>
+<html lang="ru" data-release="1.0.511cdf2f"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#214b49">
@@ -1891,10 +1891,7 @@ function work(s,o,t=Date.now()){
       if(tool==='shovel'){W.exert(s,'shovel');remove();grant(s,v.id,1);return 'Саженец в рюкзаке'}
       return label+' · растёт'
     }
-    const reserved=n=>n>0&&capacity[v.id]&&s.fallen.length&&fruitCount(s,t)-n<4*s.fallen.length
-    const collectFirst='Сначала подбери упавший фрукт'
     if(tool==='axe'){
-      if(v.hits>=2&&reserved(remaining(v,t)))return collectFirst
       if(!W.exert(s,'axe'))return 'Перекуси перед рубкой'
       v.hits=(v.hits||0)+1
       if(v.hits<3)return label+' · '+v.hits+'/3'
@@ -1906,7 +1903,6 @@ function work(s,o,t=Date.now()){
       const minutes=Math.ceil((v.next-t)/60000)
       return label+' · ещё '+(minutes<60?minutes+' мин':Math.floor(minutes/60)+' ч'+(minutes%60?' '+minutes%60+' мин':''))
     }
-    if(reserved(1))return collectFirst
     if(!W.exert(s,'shake'))return W.hungry
     removeFruit(v,t)
     grant(s,fruit,1)
