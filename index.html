@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" data-release="1.0.511cdf2f"><head>
+<html lang="ru" data-release="1.0.91bcd855"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#214b49">
@@ -1700,6 +1700,7 @@ function init(s,existing=false){
   return s
 }
 const footprint=id=>id==='home'?[68,54]:id==='path'?[17,17]:id==='bench'||id==='fence'?[19,10]:[15,15]
+let festival=null
 function sync(s){
   const blocks=s.woods.map(o=>[o.x,o.y-5,13,12])
   for(const o of s.rocks)blocks.push([o.x,o.y-4,14,12])
@@ -1708,6 +1709,17 @@ function sync(s){
   if(s.projects.atelier)blocks.push([0,171,45,33])
   if(s.projects.market)blocks.push([87,-248,38,26])
   if(s.projects.trail)for(const [x,y] of trail)blocks.push([x,y,7,6])
+  // Older saves can have a house or crops north of the plaza.
+  festival=null
+  if([11,0,1].includes(new Date().getMonth())){
+    festival=[[150,-348],[150,-402],[85,-365],[205,-365],[150,-270]].find(([x,y])=>
+      !blocks.some(([a,b,w,h])=>Math.abs(a-x)<w+62&&Math.abs(b-y)<h+24)&&
+      !s.beds.some(([a,b])=>Math.abs(a-x)<82&&Math.abs(b-y)<44))
+    if(festival){
+      const [x,y]=festival
+      blocks.push([x,y-4,21,11],[x+45,y+5,18,11])
+    }
+  }
   I.sync(blocks,!!s.projects.bridge)
 }
 function available(s,id){return id==='coins'?s.coins:s.bag[id]}
@@ -1769,7 +1781,7 @@ function spot(s,at,dir){
     if(!I.terrain(a,b)||I.water(a,b)||b>790&&a>=180&&a<=260)reason='Нужна ровная суша'
     if(I.roadDistance(a,b)<23)reason='Здесь проходит дорога'
   }
-  if(I.blocks.some(r=>touches(...r))||touches(150,-185,144,99)||touches(158,310,215,196)||
+  if((festival&&touches(...festival,62,24))||I.blocks.some(r=>touches(...r))||touches(150,-185,144,99)||touches(158,310,215,196)||
     touches(-326,210,210,150)||touches(702,290,210,165)||touches(I.river(65),65,84,38)||
     trail.some(([a,b])=>touches(a,b,10,10))||I.places.some(([,a,b])=>touches(a,b,16,16)))reason='Общая территория'
   if(s.home&&id!=='home'&&touches(s.home.x,s.home.y-30,68,id==='path'?40:54)||
@@ -1919,7 +1931,7 @@ function work(s,o,t=Date.now()){
   }
   return idle
 }
-return {fruitTime,fruitCount,windfall,pickup,recover,remaining,capacity,saplings,rooms,tools,kits,species,houses,upgrades,craft,mill,projects,orders,trail,init,sync,afford,available,pay,trade,spot,build,work,name}
+return {get festival(){return festival},fruitTime,fruitCount,windfall,pickup,recover,remaining,capacity,saplings,rooms,tools,kits,species,houses,upgrades,craft,mill,projects,orders,trail,init,sync,afford,available,pay,trade,spot,build,work,name}
 })()
 if(typeof module!=='undefined')module.exports=Town
 
@@ -3619,7 +3631,7 @@ function Landscape(A,state,lighting,signs){
     season=s;version=bridges.length+Number(!!state.projects.trail)
     let seed=97
     const rand=()=> (seed=seed*16807%2147483647)/2147483647
-    const grass=['#cde8dc','#afe081','#a6d96e','#dbcf76'][s]
+    const grass=['#e3f2fb','#afe081','#a6d96e','#dbcf76'][s]
     B.box(-1750,-1450,2900,2450,0,'#52c3d0')
     for(let i=0;i<3900;i++)B.box(rand()*2900-1750,rand()*2450-1450,rand()*16+4,2,1,'#92e2e4')
     for(const [w,col] of [[74,'#75dbd7'],[39,'#9eeae0'],[20,'#fffada'],[10,'#edbb77']])B.poly(coast,'#ffe0a2',col,w)
@@ -3628,6 +3640,7 @@ function Landscape(A,state,lighting,signs){
     B.poly(coast,grass,'#ffe0a2',96)
     for(let i=0;i<11600;i++){
       const x=rand()*2700-1650,y=rand()*2250-1350
+      if(s===0){B.oval(x,y,3,1.4,i%3?'#ffffff':'#c6dfef');continue}
       B.poly([x-3,y-3,x,y,x+2,y-3],null,'#64863840',1.4)
       if(i%12===1)for(let j=0;j<3;j++)B.flower(x+j*8,y+rand()*12,.55+rand()*.45,j===1?'#ff9b98':'#fffad0')
     }
@@ -3765,6 +3778,93 @@ function Landscape(A,state,lighting,signs){
       oval(0,-127,9,11,'#fffdda')
     })
   }
+  function festiveTree(t,sky,x,y){
+    group(x,y,1,()=>{
+      const gold='#ffcf54',red='#ed4953',pine='#204944'
+      oval(0,0,58,14,'#7096ba50')
+      oval(0,-4,45,11,'#f8ffff','#bbd8eb')
+      box(-18,-31,36,32,5,'#b56338',ink,2)
+      box(-20,-12,40,6,2,gold,ink)
+      for(let i=0;i<4;i++){
+        const w=60-i*10,h=-24-i*29
+        group(0,h,1,()=>{
+          c.beginPath()
+          c.moveTo(0,-65)
+          for(const d of [1,-1]){
+            if(d===-1)c.moveTo(0,-65)
+            c.bezierCurveTo(d*w*.35,-46,d*w*.5,-25,d*w,-9)
+            c.quadraticCurveTo(d*w*1.12,-1,d*w*.66,-3)
+            c.quadraticCurveTo(d*w*.65,7,d*w*.28,2)
+            c.quadraticCurveTo(d*w*.19,9,0,8)
+          }
+          c.fillStyle=['#216559','#267963','#318766','#49a474'][i];c.fill()
+          c.strokeStyle=pine;c.lineWidth=2.2;c.stroke()
+          for(const d of [-1,1]){
+            const a=d*w
+            c.beginPath();c.moveTo(a*.44,-33)
+            c.quadraticCurveTo(a*.67,-21,a*.97,-10)
+            c.quadraticCurveTo(a*.93,-4,a*.74,-10)
+            c.quadraticCurveTo(a*.64,-4,a*.54,-13)
+            c.quadraticCurveTo(a*.39,-11,a*.44,-33)
+            c.fillStyle='#edffff';c.fill()
+          }
+          const cord=[],n=10-2*i
+          for(let j=0;j<=n;j++){
+            const u=2*j/n-1
+            cord.push(u*w*(i===3?.55:.66),-13-9*u*u+4*u*(i%2?1:-1))
+          }
+          poly(cord,null,'#69432d',2.4);poly(cord,null,gold,1.2)
+          for(let j=0;j<=n;j++){
+            const a=cord[j*2],b=cord[j*2+1]
+            if(j%2){
+              box(a-1.6,b,3.2,5,1,gold,ink,1)
+              oval(a,b+7,5,5,[red,'#5ad5ef',gold,'#f888ac'][(i+(j>>1))%4],ink,1.5)
+              oval(a-1.5,b+5,1.6,1.4,'#fffada')
+            }else{
+              const pulse=.72+.27*Math.sin(t*2+j*4+i)
+              oval(a,b,3,3,gold);oval(a,b,2*pulse,2*pulse,'#fffbee')
+              lighting.source(x+a,y+h+b,21,pulse*sky.light)
+            }
+          }
+        })
+      }
+      const star=[]
+      for(let j=0;j<10;j++){
+        const r=j%2?9:18,a=j*Math.PI/5
+        star.push(r*Math.sin(a),-176-r*Math.cos(a))
+      }
+      poly(star,gold,'#a3582d',2.5)
+      group(0,-176,.63,()=>poly(star.map((v,j)=>j%2?v+176:v),'#fff7ad'))
+      lighting.source(x,y-176,54,.55+.25*Math.sin(t*2))
+    })
+  }
+  function present(t,x,y){
+    group(x,y,1,()=>{
+      oval(0,0,24,6,'#61709855')
+      box(-17,-25,34,26,4,'#cd344b',ink,2)
+      box(-15,-21,23,19,2,'#ee5356')
+      box(-5,-23,10,23,1,'#ffcb50',ink,1.3)
+      box(-19,-31,38,10,3,'#ff7164',ink,2)
+      box(-6,-30,12,8,1,'#ffe584')
+      for(const d of [-1,1])group(d*8,-36,1,()=>{
+        c.rotate(-d*.45);oval(0,0,9,6,'#ffcd4c',ink,2)
+        oval(-d*2,1,5,2,'#ba622b')
+      })
+      box(-5,-38,10,9,3,'#ffe991',ink)
+      group(19,-36,.68+.32*Math.sin(t*3),()=>poly([0,-8,2,-2,6,0,2,2,0,8,-2,2,-6,0,-2,-2],'#fff9ac'))
+      lighting.source(x,y-24,36,.48)
+    })
+  }
+  function snowfall(t,x,y,height){
+    const wrap=(v,m)=>(v%m+m)%m
+    for(let i=0;i<112;i++){
+      const depth=i%5/4,speed=19+depth*23+i%7
+      const a=wrap((i*157.3+i*i*31.31)+t*6+13*Math.sin(t*.7+i)-x,392)-16
+      const b=wrap((i*317.7+i*i*17.27)+t*speed-y,height+20)-10
+      const r=.8+depth*1.45
+      oval(x+a,y+b,r,r,depth<.5?'#ffffff90':'#fffffff0')
+    }
+  }
   function fountain(t){
     group(150,-188,1,()=>{
       oval(0,0,57,32,'#996e57',ink)
@@ -3886,6 +3986,11 @@ function Landscape(A,state,lighting,signs){
     add(756,-260,()=>{
       beacon(t,sky.light,staff.beacon)
     })
+    if(Town.festival){
+      const [x,y]=Town.festival
+      add(x,y,()=>festiveTree(t,sky,x,y),192)
+      add(x+45,y+10,()=>present(t,x+45,y+10),43)
+    }
     add(150,-188,()=>fountain(t))
     for(const [x,y] of Island.benches){
       add(x,y,()=>{
@@ -4009,7 +4114,7 @@ function Landscape(A,state,lighting,signs){
     if(state.home)iconsHome(state.home)
     P.oval(player.x,player.y,29,29,'#e45a45','#fff',10)
   }
-  return {base,objects,atlas,plant}
+  return {snowfall,base,objects,atlas,plant}
 }
 
 </script><script>
@@ -4650,12 +4755,15 @@ function exterior(t,now,view,background=false){
   island(t,now,view,background)
   if(!background)lighting.shade(player.x,player.y)
   lighting.outside(sky,view.x,view.y-extra,640+extra*2,t)
+  if(skySeason()===0)land.snowfall(t,view.x,view.y-extra,640+extra*2)
   if(!background&&line)drawLine(t)
   c.restore()
 }
+let currentSeason=skySeason()
 function draw(ms,run,axis=[0,0]){
   let dt=Math.min(.06,(ms-last)/1000);last=ms
   const t=ms/1000,now=Date.now()
+  if(currentSeason!==skySeason()){currentSeason=skySeason();Town.sync(state)}
   ;({sky,people}=Village.snapshot(now))
   if(host>=0&&(!people[host].home||people[host].sleeping)){
     const id=host
